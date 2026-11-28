@@ -8,7 +8,8 @@ const paths = ["/", "/privacy", "/terms"];
 const browser = await chromium.launch();
 let failed = false;
 for (const p of paths) {
-  const page = await browser.newPage();
+  const context = await browser.newContext();
+  const page = await context.newPage();
   await page.goto(base + p);
   const { violations } = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
