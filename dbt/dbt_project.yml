@@ -1,0 +1,16 @@
+name: kitchen_guide
+version: "0.1.0"
+config-version: 2
+profile: kitchen_guide
+model-paths: ["models"]
+models:
+  kitchen_guide:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: view
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts

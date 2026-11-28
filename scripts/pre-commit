@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Blocks commits that contain secrets. Optional: install with
+#   ln -sf ../../scripts/pre-commit .git/hooks/pre-commit
+# Requires gitleaks (brew install gitleaks).
+set -euo pipefail
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "gitleaks not installed; skipping secret scan (CI will still run it)" >&2
+  exit 0
+fi
+exec gitleaks protect --staged --redact --config "$(git rev-parse --show-toplevel)/.gitleaks.toml"

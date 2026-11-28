@@ -1,0 +1,6 @@
+version: 2
+models:
+  - name: fct_price_daily
+    columns:
+      - name: price_id
+        tests: [not_null, unique]

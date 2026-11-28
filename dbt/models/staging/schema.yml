@@ -1,0 +1,6 @@
+version: 2
+models:
+  - name: stg_kroger__prices
+    columns:
+      - name: price_id
+        tests: [not_null, unique]
