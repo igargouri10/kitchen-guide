@@ -2,5 +2,18 @@ version: 2
 models:
   - name: fct_price_daily
     columns:
-      - name: price_id
+      - name: price_day_id
         tests: [not_null, unique]
+      - name: median_price
+        tests: [not_null, positive]
+      - name: n_observations
+        tests: [positive]
+  - name: mart_cheapest_by_region
+    columns:
+      - name: cheapest_id
+        tests: [not_null, unique]
+      - name: cheapest_price
+        tests: [not_null, positive]
+      - name: savings_vs_median
+        tests:
+          - between: {arguments: {min_value: 0, max_value: 100000}}

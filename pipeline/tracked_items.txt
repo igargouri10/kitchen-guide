@@ -1,0 +1,63 @@
+# Staple search terms for the daily Kroger price job (one per line).
+# Each term = 1 products call per sampled store, first page only (up to PAGE_SIZE products).
+# 60 terms x 20 stores = 1,200 calls/day, well inside the 10,000/day quota.
+milk
+eggs
+butter
+cheddar cheese
+mozzarella
+yogurt
+heavy cream
+bread
+flour
+sugar
+brown sugar
+white rice
+brown rice
+spaghetti
+penne pasta
+oats
+cereal
+chicken breast
+chicken thighs
+ground beef
+pork chops
+bacon
+salmon
+canned tuna
+tofu
+black beans
+chickpeas
+lentils
+canned tomatoes
+tomato paste
+olive oil
+vegetable oil
+salt
+black pepper
+garlic
+onions
+potatoes
+carrots
+tomatoes
+bananas
+apples
+lemons
+limes
+avocado
+spinach
+lettuce
+broccoli
+bell pepper
+cucumber
+cilantro
+ginger
+jalapeno
+tortillas
+peanut butter
+honey
+chicken broth
+soy sauce
+vinegar
+cumin
+coffee

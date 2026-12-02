@@ -48,6 +48,19 @@ jobs:
         run: supabase start
       - name: pgTAP tests (RLS guard, anon smoke, isolation, constraints, API cap)
         run: supabase test db
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r dbt/requirements.txt
+      - name: dbt build on synthetic fixture (models + DQ tests)
+        env:
+          PGURL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+        run: |
+          psql "$PGURL" -v ON_ERROR_STOP=1 -q -f dbt/ci/fixture.sql
+          scripts/dbt.sh build
+          out=$(psql "$PGURL" -v ON_ERROR_STOP=1 -tA -f dbt/ci/assertions.sql)
+          if [ -n "$out" ]; then echo "$out"; exit 1; fi
+          supabase test db
       - if: always()
         run: supabase stop --no-backup
 

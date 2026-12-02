@@ -4,3 +4,26 @@ models:
     columns:
       - name: price_id
         tests: [not_null, unique]
+      - name: product_id
+        tests:
+          - not_null
+          - relationships: {arguments: {to: "source('marts', 'dim_product')", field: id}}
+      - name: store_id
+        tests:
+          - not_null
+          - relationships: {arguments: {to: "source('marts', 'dim_store')", field: id}}
+      - name: source
+        tests:
+          - accepted_values: {arguments: {values: ['kroger_api', 'receipt']}}
+      - name: chain
+        tests:
+          - accepted_values: {arguments: {values: ['kroger']}}
+  - name: int_price_flags
+    columns:
+      - name: price_id
+        tests: [not_null, unique]
+      - name: dq_reason
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['non_positive_price', 'outside_median_band', 'zscore_gt_3']

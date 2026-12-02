@@ -1,0 +1,29 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: kroger_products
+        description: One row per (store, UPC, day); payload = Kroger /products item JSON.
+        loaded_at_field: ingested_at
+        freshness:
+          warn_after: {count: 36, period: hour}
+          error_after: {count: 72, period: hour}
+        columns:
+          - name: upc
+            tests: [not_null]
+      - name: kroger_locations
+  - name: marts
+    description: Canonical dims, migration-owned (app tables reference them), upserted by ingestion.
+    schema: marts
+    tables:
+      - name: dim_product
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: upc
+            tests: [unique]
+      - name: dim_store
+        columns:
+          - name: id
+            tests: [unique, not_null]

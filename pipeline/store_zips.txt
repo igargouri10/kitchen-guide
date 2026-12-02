@@ -1,0 +1,22 @@
+# One ZIP per Kroger-family market; the job keeps the nearest store to each.
+# Covers banners: Kroger, Ralphs, King Soopers, Fred Meyer, Smith's, Fry's, QFC, Pick 'n Save, Harris Teeter.
+45202
+30303
+77002
+75201
+80202
+84101
+97201
+90012
+46204
+43215
+37203
+40202
+48226
+23219
+85004
+98101
+38103
+53202
+72201
+28202

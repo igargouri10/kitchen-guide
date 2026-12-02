@@ -3,14 +3,23 @@ version: "0.1.0"
 config-version: 2
 profile: kitchen_guide
 model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
 models:
   kitchen_guide:
     staging:
       +materialized: view
       +schema: staging
     intermediate:
-      +materialized: view
+      +materialized: table   # tables, not views: keeps mart queries under Supabase's 2 min statement_timeout
       +schema: staging
+      +post-hook: "{{ enable_rls() }}"
+    dq:
+      +materialized: table
+      +schema: dq
+      +post-hook: "{{ enable_rls() }}"
     marts:
       +materialized: table
       +schema: marts
+      +post-hook: "{{ enable_rls() }}"

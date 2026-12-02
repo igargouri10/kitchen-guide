@@ -1,0 +1,8 @@
+version: 2
+models:
+  - name: price_quarantine
+    columns:
+      - name: price_id
+        tests: [not_null, unique]
+      - name: dq_reason
+        tests: [not_null]

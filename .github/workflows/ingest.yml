@@ -1,0 +1,34 @@
+name: ingest-kroger
+on:
+  schedule:
+    - cron: "17 9 * * *"   # daily, 09:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ingest-kroger
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e pipeline -r dbt/requirements.txt
+      - name: Ingest Kroger prices (capped: 1,500 calls/run, 9,000/day kill switch)
+        env:
+          KROGER_CLIENT_ID: ${{ secrets.KROGER_CLIENT_ID }}
+          KROGER_CLIENT_SECRET: ${{ secrets.KROGER_CLIENT_SECRET }}
+        run: python pipeline/ingest_kroger.py --no-dry-run
+      - name: dbt build (models + DQ tests)
+        run: scripts/dbt.sh build
+      - name: Source freshness
+        run: scripts/dbt.sh source freshness

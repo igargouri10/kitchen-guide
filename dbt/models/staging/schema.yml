@@ -1,6 +1,22 @@
 version: 2
 models:
   - name: stg_kroger__prices
+    description: Typed Kroger prices, one row per store x UPC x day.
     columns:
       - name: price_id
         tests: [not_null, unique]
+      - name: price
+        tests: [not_null, positive]
+      - name: regular_price
+        tests:
+          - not_null
+          - between: {arguments: {min_value: 0.01, max_value: 2000}}
+      - name: base_unit
+        tests:
+          - accepted_values: {arguments: {values: ['g', 'ml', 'each']}}
+      - name: stock_level
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['HIGH', 'LOW', 'TEMPORARILY_OUT_OF_STOCK']
+              config: {severity: warn}

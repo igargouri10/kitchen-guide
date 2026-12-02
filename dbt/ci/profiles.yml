@@ -1,0 +1,15 @@
+# Copy to ~/.dbt/profiles.yml (or use --profiles-dir ci). Values come from env; never commit real ones.
+# scripts/dbt.sh derives the DBT_* vars from SUPABASE_DB_URL.
+kitchen_guide:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DBT_HOST', 'localhost') }}"
+      port: "{{ env_var('DBT_PORT', '54322') | as_number }}"
+      user: "{{ env_var('DBT_USER', 'postgres') }}"
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      dbname: "{{ env_var('DBT_DBNAME', 'postgres') }}"
+      schema: staging
+      threads: 4
+      sslmode: "{{ env_var('DBT_SSLMODE', 'prefer') }}"

@@ -5,7 +5,7 @@ import ingest_kroger as k
 
 
 def test_caps_exist_and_sane():
-    assert 0 < k.MAX_CALLS_PER_RUN <= 1000
+    assert 0 < k.MAX_CALLS_PER_RUN <= k.DAILY_CAP < 10_000
     assert 0 < k.MAX_PAGES <= 20
 
 
@@ -40,3 +40,69 @@ def test_pagination_bounded_by_max_pages():
     items = client.fetch_products("milk", "L1", "tok")
     assert len(responses.calls) == k.MAX_PAGES
     assert len(items) == k.MAX_PAGES * k.PAGE_SIZE
+
+
+@responses.activate
+def test_budget_kill_switch_stops_before_request():
+    responses.add(responses.GET, f"{k.BASE_URL}/products", json={"data": []}, status=200)
+    allowed = iter([True, False])
+    client = k.KrogerClient(budget=lambda: next(allowed))
+    client.fetch_products("milk", "L1", "tok")
+    with pytest.raises(k.BudgetExhausted):
+        client.fetch_products("eggs", "L1", "tok")
+    assert len(responses.calls) == 1
+
+
+@responses.activate
+def test_429_maps_to_budget_exhausted():
+    responses.add(responses.GET, f"{k.BASE_URL}/products", status=429)
+    with pytest.raises(k.BudgetExhausted):
+        k.KrogerClient().fetch_products("milk", "L1", "tok")
+
+
+def _prod(upc, regular):
+    return {"upc": upc, "items": [{"price": {"regular": regular}, "size": "1 gal"}]}
+
+
+def test_priced_products_filters_bad_rows():
+    rows = k.priced_products([
+        _prod("0001111041700", 3.29),
+        _prod("0001111041700", 3.29),   # duplicate UPC
+        _prod("abc", 1.0),              # bad UPC
+        _prod("0001111041600", 0),      # no price at this store
+        {"upc": "0001111040101"},       # no items
+    ])
+    assert [r["upc"] for r in rows] == ["0001111041700"]
+
+
+def test_store_row_maps_banner_and_validates_state():
+    row = k.store_row({"locationId": "70300022", "chain": "RALPHS",
+                       "address": {"city": "Los Angeles", "state": "ca"},
+                       "geolocation": {"latitude": 34.05, "longitude": -118.24}})
+    assert row["chain"] == "kroger" and row["banner"] == "Ralphs" and row["state"] == "CA"
+    assert k.store_row({"locationId": "1", "address": {"state": "XYZ"}})["state"] is None
+
+
+def test_term_and_zip_lists_load():
+    assert len(k.read_list(k.HERE / "tracked_items.txt")) >= 50
+    assert len(k.read_list(k.HERE / "store_zips.txt")) >= 10
+
+
+def test_dry_run_budget_within_caps(capsys):
+    k.main([])
+    out = capsys.readouterr().out
+    planned = int(out.split("at most ")[1].split(" ")[0])
+    assert planned <= k.MAX_CALLS_PER_RUN
+
+
+@responses.activate
+def test_401_refreshes_token_once_and_retries():
+    responses.add(responses.POST, k.TOKEN_URL, json={"access_token": "t1"})
+    responses.add(responses.POST, k.TOKEN_URL, json={"access_token": "t2"})
+    responses.add(responses.GET, f"{k.BASE_URL}/products", status=401)
+    responses.add(responses.GET, f"{k.BASE_URL}/products", json={"data": []})
+    client = k.KrogerClient()
+    client.get_token("id", "secret")
+    assert client.fetch_products("milk", "L1", "ignored") == []
+    assert client.token == "t2"
+    assert responses.calls[-1].request.headers["Authorization"] == "Bearer t2"
