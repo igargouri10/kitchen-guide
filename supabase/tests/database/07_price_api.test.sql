@@ -3,7 +3,7 @@
 -- `dbt build` on the fixture (mart exists: the functions must return real rows).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(6);
+select plan(10);
 
 create temp table built on commit drop as
   select to_regclass('marts.mart_cheapest_by_region') is not null as yes;
@@ -30,6 +30,18 @@ end;
 select case when (select yes from built) then
   ok(((app.cheapest_by_region(((app.price_products() -> 0) ->> 'product_id')::uuid) -> 0)
        ->> 'region') is not null, 'cheapest_by_region rows carry a region')
+else
+  skip('mart not built yet', 1)
+end;
+select is(app.price_search('m'), '[]'::jsonb, 'price_search ignores one-letter queries');
+select is(app.price_search('%%'), '[]'::jsonb, 'price_search treats % literally');
+select case when (select yes from built) then
+  is((app.price_search('milk') -> 0) ->> 'name', 'Test Milk Gallon', 'price_search finds a product by name')
+else
+  is(app.price_search('milk'), '[]'::jsonb, 'price_search returns [] before the mart is built')
+end;
+select case when (select yes from built) then
+  is(jsonb_array_length(app.price_search('test', 1)), 1, 'price_search honors the limit')
 else
   skip('mart not built yet', 1)
 end;

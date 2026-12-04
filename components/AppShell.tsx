@@ -1,0 +1,64 @@
+"use client";
+
+import NextLink from "next/link";
+import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
+import { Theme } from "@astryxdesign/core/theme";
+import { LinkProvider, Link } from "@astryxdesign/core/Link";
+import { Layout, LayoutContent } from "@astryxdesign/core/Layout";
+import { TopNav, TopNavHeading, TopNavItem } from "@astryxdesign/core/TopNav";
+import { VStack, HStack } from "@astryxdesign/core/Stack";
+import { Text } from "@astryxdesign/core/Text";
+import { themes, defaultThemeSlug } from "@/astryx-themes";
+
+const NAV = [
+  { href: "/recipes", label: "Recipes" },
+  { href: "/pantry", label: "Cook from what I have" },
+  { href: "/prices", label: "Grocery prices" },
+];
+
+export default function AppShell({ children }: { children: ReactNode }) {
+  const path = usePathname() ?? "/";
+  return (
+    <Theme theme={themes[defaultThemeSlug]}>
+      <LinkProvider component={NextLink}>
+        <a className="skip-link" href="#main">Skip to main content</a>
+        <Layout
+          height="auto"
+          contentWidth={1100}
+          defaultHasDividers
+          header={
+            <TopNav
+              label="Main"
+              heading={<TopNavHeading heading="Kitchen Guide" headingHref="/" />}
+              startContent={NAV.map((n) => (
+                <TopNavItem key={n.href} label={n.label} href={n.href}
+                  isSelected={path === n.href || path.startsWith(`${n.href}/`)} />
+              ))}
+            />
+          }
+          content={
+            <LayoutContent role="main" label="Main content" padding={8} isScrollable={false}>
+              <span id="main" tabIndex={-1} />
+              {children}
+            </LayoutContent>
+          }
+          footer={
+            <LayoutContent padding={6} isScrollable={false} label="Site footer">
+              <VStack gap={2}>
+                <Text type="supporting" color="secondary">
+                  A portfolio project by Ismail Gargouri. Prices come from the Kroger Public API;
+                  recipes are written for this site. Not affiliated with Kroger.
+                </Text>
+                <HStack gap={4}>
+                  <Link href="/privacy">Privacy</Link>
+                  <Link href="/terms">Terms</Link>
+                </HStack>
+              </VStack>
+            </LayoutContent>
+          }
+        />
+      </LinkProvider>
+    </Theme>
+  );
+}
