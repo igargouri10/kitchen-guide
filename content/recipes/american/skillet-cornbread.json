@@ -1,0 +1,127 @@
+{
+  "slug": "skillet-cornbread",
+  "cuisine": "american",
+  "title": "Skillet Cornbread",
+  "description": "Golden cornbread with a crisp edge from a hot cast-iron skillet. Lightly sweet and tender inside.",
+  "servings": 4,
+  "prep_minutes": 10,
+  "cook_minutes": 25,
+  "diet_tags": [
+    "vegetarian"
+  ],
+  "allergens": [
+    "milk",
+    "egg",
+    "wheat"
+  ],
+  "ingredients": [
+    {
+      "name": "yellow cornmeal",
+      "amount": 1,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "all-purpose flour",
+      "amount": 1,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "granulated sugar",
+      "amount": 3,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "baking powder",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 0.75,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "buttermilk",
+      "amount": 1,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "large egg",
+      "amount": 2,
+      "unit": "each",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "unsalted butter",
+      "amount": 6,
+      "unit": "tbsp",
+      "note": "divided",
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Heat the oven to 220°C (425°F) and put a 10-inch cast-iron skillet inside.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Melt 4 tablespoons of butter and let it cool slightly.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Whisk the cornmeal, flour, sugar, baking powder and salt in a bowl.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Whisk the buttermilk, eggs and melted butter in a second bowl.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Stir the wet mixture into the dry until just combined.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Carefully take the hot skillet out and add the remaining 2 tablespoons of butter. Swirl until melted.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Pour in the batter and spread it evenly.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Bake until golden and a toothpick comes out clean.",
+      "timer_minutes": 20
+    },
+    {
+      "body": "Cool for 5 minutes, then slice and serve.",
+      "timer_minutes": 5
+    }
+  ],
+  "video": {
+    "yt_video_id": "FF9wj4cGMLI",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

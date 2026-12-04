@@ -1,0 +1,146 @@
+{
+  "slug": "classic-meatloaf",
+  "cuisine": "american",
+  "title": "Classic Meatloaf",
+  "description": "A tender beef meatloaf with a sweet and tangy ketchup glaze. Good hot with mashed potatoes or cold in a sandwich.",
+  "servings": 4,
+  "prep_minutes": 15,
+  "cook_minutes": 60,
+  "diet_tags": [],
+  "allergens": [
+    "milk",
+    "egg",
+    "wheat"
+  ],
+  "ingredients": [
+    {
+      "name": "ground beef",
+      "amount": 680,
+      "unit": "g",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "yellow onion",
+      "amount": 1,
+      "unit": "each",
+      "note": "finely diced",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 2,
+      "unit": "clove",
+      "note": "minced",
+      "optional": false
+    },
+    {
+      "name": "breadcrumbs",
+      "amount": 0.75,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "whole milk",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "large egg",
+      "amount": 1,
+      "unit": "each",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "worcestershire sauce",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ketchup",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": "divided",
+      "optional": false
+    },
+    {
+      "name": "brown sugar",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Heat the oven to 175°C (350°F).",
+      "timer_minutes": null
+    },
+    {
+      "body": "Stir the breadcrumbs and milk in a large bowl and let them soak for 5 minutes.",
+      "timer_minutes": 5
+    },
+    {
+      "body": "Add the beef, onion, garlic, egg, Worcestershire, salt, pepper and 1/4 cup ketchup.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Mix gently with your hands until just combined.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Shape the mixture into a loaf on a foil-lined baking sheet.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Stir the remaining ketchup with the brown sugar and spread half over the loaf.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Bake for 40 minutes.",
+      "timer_minutes": 40
+    },
+    {
+      "body": "Spread on the rest of the glaze and bake until the center reaches 71°C (160°F).",
+      "timer_minutes": 15
+    },
+    {
+      "body": "Rest for 10 minutes before slicing.",
+      "timer_minutes": 10
+    }
+  ],
+  "video": {
+    "yt_video_id": "BPP-AxFcTtw",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

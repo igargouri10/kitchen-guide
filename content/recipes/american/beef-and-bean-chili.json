@@ -1,0 +1,159 @@
+{
+  "slug": "beef-and-bean-chili",
+  "cuisine": "american",
+  "title": "Beef and Bean Chili",
+  "description": "A hearty pot of ground beef, beans and tomatoes with warm chili spices. It tastes even better the next day.",
+  "servings": 4,
+  "prep_minutes": 15,
+  "cook_minutes": 60,
+  "diet_tags": [
+    "dairy-free",
+    "gluten-free"
+  ],
+  "allergens": [],
+  "ingredients": [
+    {
+      "name": "vegetable oil",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "yellow onion",
+      "amount": 1,
+      "unit": "each",
+      "note": "diced",
+      "optional": false
+    },
+    {
+      "name": "green bell pepper",
+      "amount": 1,
+      "unit": "each",
+      "note": "diced",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 3,
+      "unit": "clove",
+      "note": "minced",
+      "optional": false
+    },
+    {
+      "name": "ground beef",
+      "amount": 450,
+      "unit": "g",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "chili powder",
+      "amount": 3,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ground cumin",
+      "amount": 2,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "canned diced tomato",
+      "amount": 1,
+      "unit": "can",
+      "note": "14.5 oz can",
+      "optional": false
+    },
+    {
+      "name": "tomato sauce",
+      "amount": 1,
+      "unit": "can",
+      "note": "15 oz can",
+      "optional": false
+    },
+    {
+      "name": "canned kidney bean",
+      "amount": 2,
+      "unit": "can",
+      "note": "15 oz can, drained and rinsed",
+      "optional": false
+    },
+    {
+      "name": "beef broth",
+      "amount": 1,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Heat the oil in a large pot over medium heat.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cook the onion and bell pepper until soft, about 5 minutes.",
+      "timer_minutes": 5
+    },
+    {
+      "body": "Stir in the garlic and cook for 30 seconds.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the beef and break it into small pieces. Cook until no pink remains and it reaches 71°C (160°F) inside.",
+      "timer_minutes": 8
+    },
+    {
+      "body": "Stir in the chili powder and cumin and cook for 1 minute.",
+      "timer_minutes": 1
+    },
+    {
+      "body": "Add the tomatoes, tomato sauce, beans, broth, salt and pepper.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Bring to a boil, then reduce the heat to low and cover partly.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Simmer for 40 minutes, stirring now and then, until thick.",
+      "timer_minutes": 40
+    },
+    {
+      "body": "Taste and add more salt if needed. Serve hot.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "omTahAFlxsI",
+    "step_starts": [
+      null,
+      79,
+      null,
+      44,
+      135,
+      195,
+      null,
+      null,
+      null
+    ]
+  }
+}

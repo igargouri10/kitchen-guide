@@ -8,9 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "axe": "node scripts/axe-check.mjs"
+    "axe": "node scripts/axe-check.mjs",
+    "test": "vitest run"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"
@@ -23,6 +25,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "playwright": "^1.65.1",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^3.2.7"
   }
 }

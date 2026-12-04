@@ -1,0 +1,168 @@
+{
+  "slug": "aloo-gobi",
+  "cuisine": "indian",
+  "title": "Aloo Gobi",
+  "description": "Potato and cauliflower cooked dry with turmeric, cumin and ginger. A simple weeknight side that goes with anything.",
+  "servings": 4,
+  "prep_minutes": 15,
+  "cook_minutes": 30,
+  "diet_tags": [
+    "vegetarian",
+    "vegan",
+    "gluten-free",
+    "dairy-free"
+  ],
+  "allergens": [],
+  "ingredients": [
+    {
+      "name": "vegetable oil",
+      "amount": 3,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "cumin seed",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "yellow onion",
+      "amount": 1,
+      "unit": "each",
+      "note": "chopped",
+      "optional": false
+    },
+    {
+      "name": "fresh ginger",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": "grated",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 3,
+      "unit": "clove",
+      "note": "minced",
+      "optional": false
+    },
+    {
+      "name": "yukon gold potato",
+      "amount": 3,
+      "unit": "each",
+      "note": "medium, peeled and cut into 2 cm cubes",
+      "optional": false
+    },
+    {
+      "name": "cauliflower",
+      "amount": 1,
+      "unit": "each",
+      "note": "medium head, cut into small florets",
+      "optional": false
+    },
+    {
+      "name": "ground turmeric",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ground coriander",
+      "amount": 2,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kashmiri chili powder",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "tomato",
+      "amount": 1,
+      "unit": "each",
+      "note": "chopped",
+      "optional": false
+    },
+    {
+      "name": "garam masala",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "fresh cilantro",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": "chopped",
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Heat the oil in a large lidded skillet over medium heat.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the cumin seed and cook for 30 seconds until fragrant.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the onion and cook until soft.",
+      "timer_minutes": 5
+    },
+    {
+      "body": "Stir in the ginger and garlic for 1 minute.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the potatoes, turmeric, coriander, chili powder and salt. Stir to coat and cook.",
+      "timer_minutes": 3
+    },
+    {
+      "body": "Add the cauliflower and tomato. Stir well and add 2 tbsp water.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cover and cook on medium-low, stirring occasionally, until the potatoes are tender when pierced with a knife.",
+      "timer_minutes": 18
+    },
+    {
+      "body": "Uncover and cook to dry out any liquid.",
+      "timer_minutes": 3
+    },
+    {
+      "body": "Sprinkle with garam masala and cilantro, then serve.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "6tLdObQwnuc",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

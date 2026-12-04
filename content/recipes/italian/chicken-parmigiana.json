@@ -1,0 +1,141 @@
+{
+  "slug": "chicken-parmigiana",
+  "cuisine": "italian",
+  "title": "Chicken Parmigiana",
+  "description": "Crisp breaded chicken cutlets topped with tomato sauce and melted mozzarella. A crowd-pleasing baked dinner.",
+  "servings": 4,
+  "prep_minutes": 25,
+  "cook_minutes": 35,
+  "diet_tags": [],
+  "allergens": [
+    "wheat",
+    "egg",
+    "milk"
+  ],
+  "ingredients": [
+    {
+      "name": "chicken breast",
+      "amount": 1.5,
+      "unit": "lb",
+      "note": "about 2 large, sliced in half horizontally into 4 cutlets",
+      "optional": false
+    },
+    {
+      "name": "all-purpose flour",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "large egg",
+      "amount": 2,
+      "unit": "each",
+      "note": "beaten",
+      "optional": false
+    },
+    {
+      "name": "breadcrumbs",
+      "amount": 1.5,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "parmesan cheese",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": "grated",
+      "optional": false
+    },
+    {
+      "name": "olive oil",
+      "amount": 0.33,
+      "unit": "cup",
+      "note": "for frying",
+      "optional": false
+    },
+    {
+      "name": "marinara sauce",
+      "amount": 2,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "mozzarella cheese",
+      "amount": 8,
+      "unit": "oz",
+      "note": "shredded",
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "fresh basil",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": "torn",
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Heat the oven to 220°C (425°F).",
+      "timer_minutes": null
+    },
+    {
+      "body": "Pound the cutlets to an even 1/2 inch thickness and season both sides with salt and pepper.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Set up three shallow dishes: flour; beaten eggs; breadcrumbs mixed with the parmesan.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Dredge each cutlet in flour, then egg, then the breadcrumb mixture, pressing so it sticks.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Heat the olive oil in a large skillet over medium-high heat. Fry the cutlets in batches until golden on both sides.",
+      "timer_minutes": 8
+    },
+    {
+      "body": "Place the cutlets on a baking sheet. Spoon marinara over each, then top with mozzarella.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Bake until the cheese is bubbling and the chicken reaches 74°C / 165°F internal.",
+      "timer_minutes": 15
+    },
+    {
+      "body": "Rest for 5 minutes, scatter with basil, and serve.",
+      "timer_minutes": 5
+    }
+  ],
+  "video": {
+    "yt_video_id": "4f5p90Adb5Y",
+    "step_starts": [
+      null,
+      32,
+      277,
+      277,
+      469,
+      538,
+      null,
+      null
+    ]
+  }
+}

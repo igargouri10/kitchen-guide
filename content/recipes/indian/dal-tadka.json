@@ -1,0 +1,154 @@
+{
+  "slug": "dal-tadka",
+  "cuisine": "indian",
+  "title": "Dal Tadka",
+  "description": "Soft red lentils simmered until creamy, then finished with a sizzling topping of ghee, cumin, garlic and chili.",
+  "servings": 4,
+  "prep_minutes": 10,
+  "cook_minutes": 30,
+  "diet_tags": [
+    "vegetarian",
+    "gluten-free"
+  ],
+  "allergens": [
+    "milk"
+  ],
+  "ingredients": [
+    {
+      "name": "red lentil",
+      "amount": 1.5,
+      "unit": "cup",
+      "note": "rinsed until water runs clear",
+      "optional": false
+    },
+    {
+      "name": "water",
+      "amount": 4.5,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ground turmeric",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "canned crushed tomato",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ghee",
+      "amount": 3,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "cumin seed",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 5,
+      "unit": "clove",
+      "note": "thinly sliced",
+      "optional": false
+    },
+    {
+      "name": "dried red chili",
+      "amount": 2,
+      "unit": "each",
+      "note": "whole",
+      "optional": true
+    },
+    {
+      "name": "kashmiri chili powder",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "lemon juice",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "fresh cilantro",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": "chopped",
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Combine the lentils, water, turmeric and salt in a medium pot.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Bring to a boil, then skim off any foam from the top.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Lower the heat, add the tomato and simmer partly covered until the lentils are completely soft.",
+      "timer_minutes": 20
+    },
+    {
+      "body": "Whisk the dal to a creamy texture. Add a splash of water if it is too thick.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Heat the ghee in a small pan over medium heat until shimmering.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the cumin seed and let it sizzle for 15 seconds.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the garlic and dried chili. Cook until the garlic is golden.",
+      "timer_minutes": 1
+    },
+    {
+      "body": "Remove from the heat and stir in the chili powder. Pour the hot mixture over the dal.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Stir in the lemon juice, top with cilantro and serve.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "EnxugULqoc0",
+    "step_starts": [
+      13,
+      null,
+      null,
+      null,
+      567,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

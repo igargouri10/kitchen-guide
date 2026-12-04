@@ -1,0 +1,159 @@
+{
+  "slug": "chicken-cacciatore",
+  "cuisine": "italian",
+  "title": "Chicken Cacciatore",
+  "description": "Chicken thighs braised with peppers, onions, tomatoes and herbs until tender. Serve with crusty bread or polenta.",
+  "servings": 4,
+  "prep_minutes": 15,
+  "cook_minutes": 55,
+  "diet_tags": [
+    "gluten-free",
+    "dairy-free"
+  ],
+  "allergens": [],
+  "ingredients": [
+    {
+      "name": "bone-in chicken thigh",
+      "amount": 2.5,
+      "unit": "lb",
+      "note": "skin-on",
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "olive oil",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "yellow onion",
+      "amount": 1,
+      "unit": "each",
+      "note": "sliced",
+      "optional": false
+    },
+    {
+      "name": "red bell pepper",
+      "amount": 1,
+      "unit": "each",
+      "note": "sliced",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 4,
+      "unit": "clove",
+      "note": "minced",
+      "optional": false
+    },
+    {
+      "name": "dry white wine",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "canned diced tomato",
+      "amount": 14.5,
+      "unit": "oz",
+      "note": "14.5 oz can",
+      "optional": false
+    },
+    {
+      "name": "dried oregano",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "fresh rosemary",
+      "amount": 1,
+      "unit": "tsp",
+      "note": "chopped",
+      "optional": false
+    },
+    {
+      "name": "cremini mushroom",
+      "amount": 8,
+      "unit": "oz",
+      "note": "halved",
+      "optional": false
+    },
+    {
+      "name": "fresh parsley",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": "chopped",
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Pat the chicken dry and season with the salt and pepper.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Heat the olive oil in a large Dutch oven over medium-high heat and brown the chicken skin-side down, then flip.",
+      "timer_minutes": 10
+    },
+    {
+      "body": "Move the chicken to a plate and pour off all but 1 tablespoon of fat.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cook the onion, pepper and mushrooms in the pot until softened.",
+      "timer_minutes": 7
+    },
+    {
+      "body": "Add the garlic, oregano and rosemary and stir for 30 seconds.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Pour in the wine and scrape up the browned bits, then simmer until reduced by half.",
+      "timer_minutes": 3
+    },
+    {
+      "body": "Add the tomatoes and return the chicken to the pot with the skin above the liquid.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cover and simmer gently until the chicken reaches 74°C / 165°F, though thighs are best tender at about 85°C / 185°F.",
+      "timer_minutes": 30
+    },
+    {
+      "body": "Sprinkle with parsley and serve hot.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "KT65SOxyHzY",
+    "step_starts": [
+      82,
+      82,
+      null,
+      192,
+      null,
+      300,
+      310,
+      null,
+      420
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "slug": "caprese-salad",
+  "cuisine": "italian",
+  "title": "Caprese Salad",
+  "description": "Ripe tomatoes, fresh mozzarella and basil dressed with good olive oil. Needs no cooking and is best in summer.",
+  "servings": 4,
+  "prep_minutes": 10,
+  "cook_minutes": 0,
+  "diet_tags": [
+    "vegetarian",
+    "gluten-free"
+  ],
+  "allergens": [
+    "milk"
+  ],
+  "ingredients": [
+    {
+      "name": "tomato",
+      "amount": 4,
+      "unit": "each",
+      "note": "large and ripe, sliced 1/2 inch thick",
+      "optional": false
+    },
+    {
+      "name": "fresh mozzarella cheese",
+      "amount": 16,
+      "unit": "oz",
+      "note": "sliced",
+      "optional": false
+    },
+    {
+      "name": "fresh basil",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": "whole leaves",
+      "optional": false
+    },
+    {
+      "name": "extra virgin olive oil",
+      "amount": 3,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "balsamic vinegar",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": "optional",
+      "optional": true
+    },
+    {
+      "name": "kosher salt",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": "flaky if possible",
+      "optional": false
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.25,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Pat the tomato and mozzarella slices dry with paper towels.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Arrange the tomato and mozzarella slices in alternating overlapping rows on a platter.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Tuck the basil leaves between the slices.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Drizzle with the olive oil and the balsamic vinegar if using.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Sprinkle with salt and pepper and serve at room temperature.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "riTriHkenjs",
+    "step_starts": [
+      null,
+      299,
+      null,
+      null,
+      462
+    ]
+  }
+}

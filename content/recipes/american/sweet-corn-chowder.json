@@ -1,0 +1,147 @@
+{
+  "slug": "sweet-corn-chowder",
+  "cuisine": "american",
+  "title": "Sweet Corn Chowder",
+  "description": "A creamy, clam-free chowder with potatoes and sweet corn. Comforting and meatless.",
+  "servings": 4,
+  "prep_minutes": 15,
+  "cook_minutes": 30,
+  "diet_tags": [
+    "vegetarian"
+  ],
+  "allergens": [
+    "milk",
+    "wheat"
+  ],
+  "ingredients": [
+    {
+      "name": "unsalted butter",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "yellow onion",
+      "amount": 1,
+      "unit": "each",
+      "note": "diced",
+      "optional": false
+    },
+    {
+      "name": "celery",
+      "amount": 2,
+      "unit": "each",
+      "note": "stalks, diced",
+      "optional": false
+    },
+    {
+      "name": "all-purpose flour",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "vegetable broth",
+      "amount": 3,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "russet potato",
+      "amount": 2,
+      "unit": "each",
+      "note": "peeled and cut in 1/2-inch cubes",
+      "optional": false
+    },
+    {
+      "name": "frozen corn",
+      "amount": 4,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "whole milk",
+      "amount": 1,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "fresh chive",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": "chopped",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "body": "Melt the butter in a large pot over medium heat.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cook the onion and celery until soft, about 5 minutes.",
+      "timer_minutes": 5
+    },
+    {
+      "body": "Stir in the flour and cook for 1 minute.",
+      "timer_minutes": 1
+    },
+    {
+      "body": "Slowly pour in the broth while stirring, then add the potatoes.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Simmer until the potatoes are tender.",
+      "timer_minutes": 12
+    },
+    {
+      "body": "Add the corn and cook for 5 minutes.",
+      "timer_minutes": 5
+    },
+    {
+      "body": "Blend about a third of the soup with an immersion blender, or mash with a potato masher, for a creamy body.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Stir in the milk, salt and pepper and heat gently without boiling.",
+      "timer_minutes": 3
+    },
+    {
+      "body": "Ladle into bowls and top with chives.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "XjBBqQqT5DA",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

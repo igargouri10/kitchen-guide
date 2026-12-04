@@ -1,0 +1,120 @@
+{
+  "slug": "herb-roast-chicken",
+  "cuisine": "american",
+  "title": "Herb Roast Chicken",
+  "description": "A whole chicken with crisp golden skin, rubbed with butter, garlic and thyme. A simple Sunday dinner.",
+  "servings": 4,
+  "prep_minutes": 15,
+  "cook_minutes": 85,
+  "diet_tags": [
+    "gluten-free"
+  ],
+  "allergens": [
+    "milk"
+  ],
+  "ingredients": [
+    {
+      "name": "whole chicken",
+      "amount": 1.8,
+      "unit": "kg",
+      "note": "about 4 lb, patted dry",
+      "optional": false
+    },
+    {
+      "name": "unsalted butter",
+      "amount": 3,
+      "unit": "tbsp",
+      "note": "softened",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 4,
+      "unit": "clove",
+      "note": "minced",
+      "optional": false
+    },
+    {
+      "name": "fresh thyme",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": "chopped",
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 2,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "black pepper",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "lemon",
+      "amount": 1,
+      "unit": "each",
+      "note": "halved",
+      "optional": false
+    },
+    {
+      "name": "yellow onion",
+      "amount": 1,
+      "unit": "each",
+      "note": "quartered",
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Heat the oven to 220°C (425°F).",
+      "timer_minutes": null
+    },
+    {
+      "body": "Mix the butter, garlic, thyme, salt and pepper in a small bowl.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Rub the butter mixture all over the chicken, including under the skin of the breast.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Put the lemon and onion inside the chicken cavity.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Set the chicken breast-side up in a roasting pan or large oven-safe skillet.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Roast for 20 minutes, then lower the oven to 190°C (375°F).",
+      "timer_minutes": 20
+    },
+    {
+      "body": "Roast for another 55 to 65 minutes, until the thickest part of the thigh reaches 74°C (165°F).",
+      "timer_minutes": 60
+    },
+    {
+      "body": "Rest the chicken on a board for 15 minutes before carving.",
+      "timer_minutes": 15
+    }
+  ],
+  "video": {
+    "yt_video_id": "mH8uaWnr4FA",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

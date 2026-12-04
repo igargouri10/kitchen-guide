@@ -1,0 +1,121 @@
+{
+  "slug": "pasta-al-pomodoro",
+  "cuisine": "italian",
+  "title": "Pasta al Pomodoro",
+  "description": "A quick, bright tomato sauce built from canned tomatoes, garlic and basil. Simple enough for any weeknight.",
+  "servings": 4,
+  "prep_minutes": 10,
+  "cook_minutes": 30,
+  "diet_tags": [
+    "vegetarian"
+  ],
+  "allergens": [
+    "wheat",
+    "milk"
+  ],
+  "ingredients": [
+    {
+      "name": "penne",
+      "amount": 450,
+      "unit": "g",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "olive oil",
+      "amount": 3,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 3,
+      "unit": "clove",
+      "note": "thinly sliced",
+      "optional": false
+    },
+    {
+      "name": "canned whole tomato",
+      "amount": 28,
+      "unit": "oz",
+      "note": "28 oz can",
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1,
+      "unit": "tsp",
+      "note": "plus 2 tbsp for pasta water",
+      "optional": false
+    },
+    {
+      "name": "granulated sugar",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": "optional, to balance acidity",
+      "optional": true
+    },
+    {
+      "name": "fresh basil",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": "torn leaves",
+      "optional": false
+    },
+    {
+      "name": "parmesan cheese",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": "grated",
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Heat the olive oil in a large skillet over medium heat.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the garlic and cook until fragrant but not browned.",
+      "timer_minutes": 1
+    },
+    {
+      "body": "Pour in the tomatoes with their juice and crush them with a wooden spoon.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add 1 teaspoon of salt and the sugar, then simmer gently, stirring occasionally, until the sauce thickens.",
+      "timer_minutes": 20
+    },
+    {
+      "body": "Meanwhile, boil a large pot of water with 2 tablespoons of salt.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cook the penne until al dente, then reserve 1/2 cup of pasta water and drain.",
+      "timer_minutes": 11
+    },
+    {
+      "body": "Toss the penne with the sauce over low heat, adding pasta water to loosen it.",
+      "timer_minutes": 1
+    },
+    {
+      "body": "Stir in half of the basil. Serve topped with parmesan and the remaining basil.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "NIgKvlAYOdU",
+    "step_starts": [
+      160,
+      null,
+      null,
+      null,
+      null,
+      440,
+      562,
+      671
+    ]
+  }
+}

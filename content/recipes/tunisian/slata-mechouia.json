@@ -1,0 +1,135 @@
+{
+  "slug": "slata-mechouia",
+  "cuisine": "tunisian",
+  "title": "Slata Mechouia",
+  "description": "A smoky salad of charred peppers and tomatoes mashed with garlic, olive oil and caraway. Serve it as a dip or a side.",
+  "servings": 4,
+  "prep_minutes": 15,
+  "cook_minutes": 30,
+  "diet_tags": [
+    "vegetarian",
+    "vegan",
+    "gluten-free",
+    "dairy-free"
+  ],
+  "allergens": [],
+  "ingredients": [
+    {
+      "name": "green bell pepper",
+      "amount": 3,
+      "unit": "each",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "jalapeno",
+      "amount": 2,
+      "unit": "each",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "roma tomato",
+      "amount": 4,
+      "unit": "each",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "yellow onion",
+      "amount": 0.5,
+      "unit": "each",
+      "note": "peeled, in thick slices",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 3,
+      "unit": "clove",
+      "note": "minced",
+      "optional": false
+    },
+    {
+      "name": "ground caraway",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "lemon",
+      "amount": 1,
+      "unit": "each",
+      "note": "juiced",
+      "optional": false
+    },
+    {
+      "name": "olive oil",
+      "amount": 3,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "canned tuna",
+      "amount": 1,
+      "unit": "can",
+      "note": "5 oz can, drained",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "body": "Heat the broiler to high. Line a baking sheet with foil.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Place the peppers, tomatoes and onion slices on the sheet.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Broil, turning every few minutes, until the skins are blackened and blistered all over.",
+      "timer_minutes": 20
+    },
+    {
+      "body": "Put the peppers in a bowl and cover with a plate. Let them steam so the skins loosen.",
+      "timer_minutes": 10
+    },
+    {
+      "body": "Peel the peppers, tomatoes and onion, then remove the stems and seeds.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Chop everything finely, almost to a rough paste, and drain off the excess liquid.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Stir in the garlic, caraway, salt, lemon juice and olive oil.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Taste and adjust the seasoning. Top with tuna if using, and serve at room temperature or chilled.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "EEmONXNi5m8",
+    "step_starts": [
+      102,
+      102,
+      102,
+      null,
+      254,
+      null,
+      318,
+      null
+    ]
+  }
+}

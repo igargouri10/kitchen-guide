@@ -1,0 +1,161 @@
+{
+  "slug": "palak-paneer",
+  "cuisine": "indian",
+  "title": "Palak Paneer",
+  "description": "Cubes of mild paneer in a vibrant, gently spiced spinach sauce. Rich and green without being heavy.",
+  "servings": 4,
+  "prep_minutes": 15,
+  "cook_minutes": 25,
+  "diet_tags": [
+    "vegetarian",
+    "gluten-free"
+  ],
+  "allergens": [
+    "milk"
+  ],
+  "ingredients": [
+    {
+      "name": "fresh spinach",
+      "amount": 450,
+      "unit": "g",
+      "note": "about 2 large bunches, washed",
+      "optional": false
+    },
+    {
+      "name": "ghee",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "paneer",
+      "amount": 300,
+      "unit": "g",
+      "note": "cut into 2 cm cubes",
+      "optional": false
+    },
+    {
+      "name": "cumin seed",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "yellow onion",
+      "amount": 1,
+      "unit": "each",
+      "note": "finely chopped",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 4,
+      "unit": "clove",
+      "note": "minced",
+      "optional": false
+    },
+    {
+      "name": "fresh ginger",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": "grated",
+      "optional": false
+    },
+    {
+      "name": "green chili",
+      "amount": 1,
+      "unit": "each",
+      "note": "chopped",
+      "optional": false
+    },
+    {
+      "name": "ground coriander",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ground turmeric",
+      "amount": 0.25,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "garam masala",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "heavy cream",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Boil a large pot of water. Add the spinach and cook until wilted.",
+      "timer_minutes": 1
+    },
+    {
+      "body": "Drain the spinach and rinse under cold water. Squeeze out the extra water.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Blend the spinach with the green chili and a splash of water until smooth.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Heat 1 tbsp ghee in a skillet over medium heat. Fry the paneer until golden on two sides, then set aside.",
+      "timer_minutes": 4
+    },
+    {
+      "body": "Add the remaining ghee and the cumin seed. Cook for 30 seconds.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the onion and cook until soft and light golden.",
+      "timer_minutes": 7
+    },
+    {
+      "body": "Stir in the garlic and ginger for 1 minute, then add the coriander and turmeric.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Pour in the spinach puree and salt. Simmer gently, stirring now and then.",
+      "timer_minutes": 6
+    },
+    {
+      "body": "Stir in the paneer, garam masala and cream. Warm through and serve.",
+      "timer_minutes": 2
+    }
+  ],
+  "video": {
+    "yt_video_id": "-rPNmeRkNSE",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

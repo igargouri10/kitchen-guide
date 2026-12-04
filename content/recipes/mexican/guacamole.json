@@ -1,0 +1,104 @@
+{
+  "slug": "guacamole",
+  "cuisine": "mexican",
+  "title": "Classic Guacamole",
+  "description": "Creamy mashed avocado with lime, onion, cilantro and a little heat. Leave it chunky or make it smooth, whichever you like.",
+  "servings": 4,
+  "prep_minutes": 15,
+  "cook_minutes": 0,
+  "diet_tags": [
+    "vegetarian",
+    "vegan",
+    "gluten-free",
+    "dairy-free"
+  ],
+  "allergens": [],
+  "ingredients": [
+    {
+      "name": "avocado",
+      "amount": 3,
+      "unit": "each",
+      "note": "ripe",
+      "optional": false
+    },
+    {
+      "name": "lime",
+      "amount": 1,
+      "unit": "each",
+      "note": "juiced",
+      "optional": false
+    },
+    {
+      "name": "white onion",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": "finely diced",
+      "optional": false
+    },
+    {
+      "name": "jalapeno",
+      "amount": 1,
+      "unit": "each",
+      "note": "seeded and minced",
+      "optional": false
+    },
+    {
+      "name": "fresh cilantro",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": "chopped",
+      "optional": false
+    },
+    {
+      "name": "roma tomato",
+      "amount": 1,
+      "unit": "each",
+      "note": "seeded and diced",
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Cut the avocados in half, remove the pits, and scoop the flesh into a bowl.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the lime juice and salt, then mash with a fork to your preferred texture.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Stir in the onion, jalapeno and cilantro.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Fold in the diced tomato gently.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Taste and adjust the salt and lime.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Serve right away, or press plastic wrap directly onto the surface to keep it from browning.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "SOb4_IUt3SM",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

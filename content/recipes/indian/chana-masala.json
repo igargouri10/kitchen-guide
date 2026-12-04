@@ -1,0 +1,182 @@
+{
+  "slug": "chana-masala",
+  "cuisine": "indian",
+  "title": "Chana Masala",
+  "description": "A hearty chickpea curry in a tangy, spiced tomato gravy. Pantry-friendly and ready in about 35 minutes.",
+  "servings": 4,
+  "prep_minutes": 10,
+  "cook_minutes": 25,
+  "diet_tags": [
+    "vegetarian",
+    "vegan",
+    "gluten-free",
+    "dairy-free"
+  ],
+  "allergens": [],
+  "ingredients": [
+    {
+      "name": "vegetable oil",
+      "amount": 3,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "cumin seed",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "yellow onion",
+      "amount": 1,
+      "unit": "each",
+      "note": "finely chopped",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 4,
+      "unit": "clove",
+      "note": "minced",
+      "optional": false
+    },
+    {
+      "name": "fresh ginger",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": "grated",
+      "optional": false
+    },
+    {
+      "name": "green chili",
+      "amount": 1,
+      "unit": "each",
+      "note": "minced",
+      "optional": true
+    },
+    {
+      "name": "ground coriander",
+      "amount": 2,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ground turmeric",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kashmiri chili powder",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "canned crushed tomato",
+      "amount": 1,
+      "unit": "can",
+      "note": "14.5 oz can",
+      "optional": false
+    },
+    {
+      "name": "canned chickpea",
+      "amount": 2,
+      "unit": "can",
+      "note": "15 oz cans, drained and rinsed",
+      "optional": false
+    },
+    {
+      "name": "water",
+      "amount": 1,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "garam masala",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "lemon juice",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "fresh cilantro",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": "chopped",
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Heat the oil in a large pot over medium heat.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the cumin seed and cook for 30 seconds until it sizzles and smells toasty.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the onion and cook, stirring often, until deep golden.",
+      "timer_minutes": 8
+    },
+    {
+      "body": "Stir in the garlic, ginger and green chili. Cook for 1 minute.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the coriander, turmeric and chili powder. Stir for 30 seconds.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Pour in the crushed tomato and cook until it darkens and the oil begins to separate.",
+      "timer_minutes": 6
+    },
+    {
+      "body": "Add the chickpeas, water and salt. Bring to a simmer.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cover partly and simmer. Mash a few chickpeas against the pot to thicken the gravy.",
+      "timer_minutes": 12
+    },
+    {
+      "body": "Stir in the garam masala and lemon juice. Top with cilantro and serve.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "muyq3vjYyvc",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "slug": "chicken-tortilla-soup",
+  "cuisine": "mexican",
+  "title": "Chicken Tortilla Soup",
+  "description": "A brothy, tomato-chili soup with tender chicken and crunchy baked tortilla strips. Top with avocado and lime for a cozy, fresh finish.",
+  "servings": 4,
+  "prep_minutes": 15,
+  "cook_minutes": 35,
+  "diet_tags": [
+    "dairy-free"
+  ],
+  "allergens": [],
+  "ingredients": [
+    {
+      "name": "vegetable oil",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "white onion",
+      "amount": 1,
+      "unit": "each",
+      "note": "diced",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 3,
+      "unit": "clove",
+      "note": "minced",
+      "optional": false
+    },
+    {
+      "name": "jalapeno",
+      "amount": 1,
+      "unit": "each",
+      "note": "seeded and minced",
+      "optional": false
+    },
+    {
+      "name": "chili powder",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ground cumin",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "canned diced tomato",
+      "amount": 1,
+      "unit": "can",
+      "note": "14.5 oz can, undrained",
+      "optional": false
+    },
+    {
+      "name": "chicken broth",
+      "amount": 6,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "chicken breast",
+      "amount": 450,
+      "unit": "g",
+      "note": "boneless, skinless",
+      "optional": false
+    },
+    {
+      "name": "corn tortilla",
+      "amount": 4,
+      "unit": "each",
+      "note": "cut into thin strips",
+      "optional": false
+    },
+    {
+      "name": "lime",
+      "amount": 2,
+      "unit": "each",
+      "note": "1 juiced, 1 cut into wedges",
+      "optional": false
+    },
+    {
+      "name": "avocado",
+      "amount": 1,
+      "unit": "each",
+      "note": "diced",
+      "optional": false
+    },
+    {
+      "name": "fresh cilantro",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": "chopped",
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Heat the oven to 200°C (400°F).",
+      "timer_minutes": null
+    },
+    {
+      "body": "Toss the tortilla strips with a little oil and a pinch of salt on a baking sheet. Bake until crisp and golden, stirring once.",
+      "timer_minutes": 10
+    },
+    {
+      "body": "Heat the oil in a large pot over medium heat. Cook the onion and jalapeno until soft.",
+      "timer_minutes": 6
+    },
+    {
+      "body": "Add the garlic, chili powder and cumin and stir for 30 seconds.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Pour in the tomatoes and broth, add the salt, and bring to a boil.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Lower the heat, add the chicken breasts, and simmer until they reach 74°C (165°F) internal.",
+      "timer_minutes": 20
+    },
+    {
+      "body": "Lift the chicken out, shred it with two forks, and return it to the pot.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Stir in the lime juice and taste for salt.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Ladle the soup into bowls and top with tortilla strips, avocado, cilantro and lime wedges.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "-mnjzc8PQPM",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

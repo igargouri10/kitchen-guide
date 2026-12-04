@@ -1,0 +1,144 @@
+{
+  "slug": "chicken-enchiladas-verdes",
+  "cuisine": "mexican",
+  "title": "Chicken Enchiladas Verdes",
+  "description": "Corn tortillas rolled around shredded chicken and cheese, then baked under tangy green salsa. Comforting, cheesy and easy to assemble.",
+  "servings": 4,
+  "prep_minutes": 25,
+  "cook_minutes": 35,
+  "diet_tags": [
+    "gluten-free"
+  ],
+  "allergens": [
+    "milk"
+  ],
+  "ingredients": [
+    {
+      "name": "chicken thigh",
+      "amount": 570,
+      "unit": "g",
+      "note": "boneless, skinless",
+      "optional": false
+    },
+    {
+      "name": "chicken broth",
+      "amount": 1,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "salsa verde",
+      "amount": 2,
+      "unit": "cup",
+      "note": "jarred, mild or medium",
+      "optional": false
+    },
+    {
+      "name": "sour cream",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "corn tortilla",
+      "amount": 12,
+      "unit": "each",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "vegetable oil",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "monterey jack cheese",
+      "amount": 2,
+      "unit": "cup",
+      "note": "shredded",
+      "optional": false
+    },
+    {
+      "name": "white onion",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": "finely chopped",
+      "optional": false
+    },
+    {
+      "name": "fresh cilantro",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": "chopped",
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Place the chicken, broth and salt in a pot. Bring to a simmer over medium heat, then cover.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cook until the chicken reaches 74°C (165°F) internal.",
+      "timer_minutes": 20
+    },
+    {
+      "body": "Heat the oven to 200°C (400°F).",
+      "timer_minutes": null
+    },
+    {
+      "body": "Shred the chicken with two forks and moisten it with a few spoonfuls of the broth.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Stir the salsa verde and sour cream together in a bowl. Spread 1/2 cup of it in a 9x13 inch baking dish.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Warm the oil in a skillet and fry each tortilla about 10 seconds per side, just until pliable. Drain on paper towels.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Fill each tortilla with chicken and a little cheese, roll it up, and set it seam-side down in the dish.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Pour the remaining sauce over the enchiladas and scatter the rest of the cheese on top.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Bake until the cheese is melted and the edges bubble.",
+      "timer_minutes": 20
+    },
+    {
+      "body": "Top with onion and cilantro and serve hot.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "chn3D8i4Ktg",
+    "step_starts": [
+      24,
+      null,
+      null,
+      null,
+      null,
+      355,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

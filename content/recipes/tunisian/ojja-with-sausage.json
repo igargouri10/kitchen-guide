@@ -1,0 +1,160 @@
+{
+  "slug": "ojja-with-sausage",
+  "cuisine": "tunisian",
+  "title": "Ojja with Sausage",
+  "description": "A spicy tomato and pepper skillet with browned sausage, finished with scrambled-style eggs. Merguez is traditional, but any spicy sausage works.",
+  "servings": 4,
+  "prep_minutes": 10,
+  "cook_minutes": 30,
+  "diet_tags": [
+    "dairy-free"
+  ],
+  "allergens": [
+    "egg"
+  ],
+  "ingredients": [
+    {
+      "name": "olive oil",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "merguez",
+      "amount": 12,
+      "unit": "oz",
+      "note": "or any spicy fresh sausage, sliced; substitute spicy Italian sausage",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 5,
+      "unit": "clove",
+      "note": "minced",
+      "optional": false
+    },
+    {
+      "name": "red bell pepper",
+      "amount": 1,
+      "unit": "each",
+      "note": "sliced",
+      "optional": false
+    },
+    {
+      "name": "tomato paste",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "harissa",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ground caraway",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ground cumin",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "canned crushed tomato",
+      "amount": 1,
+      "unit": "can",
+      "note": "14.5 oz can",
+      "optional": false
+    },
+    {
+      "name": "water",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "large egg",
+      "amount": 6,
+      "unit": "each",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "fresh parsley",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": "chopped",
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Heat the olive oil in a large skillet over medium heat.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the sausage slices and brown on both sides.",
+      "timer_minutes": 8
+    },
+    {
+      "body": "Add the garlic and bell pepper. Cook, stirring, until the pepper softens.",
+      "timer_minutes": 5
+    },
+    {
+      "body": "Stir in the tomato paste, harissa, caraway and cumin. Cook for 1 minute.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the crushed tomatoes, water and salt. Simmer until thick and saucy.",
+      "timer_minutes": 10
+    },
+    {
+      "body": "Check that the sausage is cooked through to 71°C (160°F) in the center.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Crack the eggs over the sauce and break the yolks with a spoon. Stir gently.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cover and cook on low until the eggs are fully set with no runny liquid.",
+      "timer_minutes": 4
+    },
+    {
+      "body": "Sprinkle with parsley and serve with bread.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "VZGwbemGZS0",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

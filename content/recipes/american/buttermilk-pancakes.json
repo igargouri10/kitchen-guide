@@ -1,0 +1,129 @@
+{
+  "slug": "buttermilk-pancakes",
+  "cuisine": "american",
+  "title": "Buttermilk Pancakes",
+  "description": "Tall, fluffy griddle pancakes with a slight tang from buttermilk. Serve with butter and maple syrup.",
+  "servings": 4,
+  "prep_minutes": 10,
+  "cook_minutes": 15,
+  "diet_tags": [
+    "vegetarian"
+  ],
+  "allergens": [
+    "milk",
+    "egg",
+    "wheat"
+  ],
+  "ingredients": [
+    {
+      "name": "all-purpose flour",
+      "amount": 2,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "granulated sugar",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "baking powder",
+      "amount": 2,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "baking soda",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "buttermilk",
+      "amount": 1.75,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "large egg",
+      "amount": 2,
+      "unit": "each",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "unsalted butter",
+      "amount": 4,
+      "unit": "tbsp",
+      "note": "melted, plus more for the pan",
+      "optional": false
+    },
+    {
+      "name": "maple syrup",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": "for serving",
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Whisk the flour, sugar, baking powder, baking soda and salt in a large bowl.",
+      "timer_minutes": null
+    },
+    {
+      "body": "In another bowl, whisk the buttermilk, eggs and melted butter.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Pour the wet mixture into the dry and stir until just combined. A few lumps are fine.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Let the batter rest for 5 minutes.",
+      "timer_minutes": 5
+    },
+    {
+      "body": "Heat a skillet or griddle over medium heat and rub it with a little butter.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Pour 1/4 cup of batter per pancake and cook until bubbles form and the edges look set.",
+      "timer_minutes": 3
+    },
+    {
+      "body": "Flip and cook until golden and cooked through.",
+      "timer_minutes": 2
+    },
+    {
+      "body": "Repeat with the remaining batter and serve warm with syrup.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "pn1gFPMRCO4",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "slug": "carne-asada-tacos",
+  "cuisine": "mexican",
+  "title": "Carne Asada Tacos",
+  "description": "Flank steak marinated in citrus, garlic and cumin, seared hot and sliced thin for tacos. Quick to cook and full of bright flavor.",
+  "servings": 4,
+  "prep_minutes": 15,
+  "cook_minutes": 10,
+  "diet_tags": [
+    "gluten-free",
+    "dairy-free"
+  ],
+  "allergens": [],
+  "ingredients": [
+    {
+      "name": "flank steak",
+      "amount": 680,
+      "unit": "g",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "lime",
+      "amount": 3,
+      "unit": "each",
+      "note": "juiced, plus wedges to serve",
+      "optional": false
+    },
+    {
+      "name": "orange",
+      "amount": 1,
+      "unit": "each",
+      "note": "juiced",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 4,
+      "unit": "clove",
+      "note": "minced",
+      "optional": false
+    },
+    {
+      "name": "ground cumin",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "chili powder",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "vegetable oil",
+      "amount": 3,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "corn tortilla",
+      "amount": 12,
+      "unit": "each",
+      "note": "small",
+      "optional": false
+    },
+    {
+      "name": "white onion",
+      "amount": 0.5,
+      "unit": "each",
+      "note": "finely chopped",
+      "optional": false
+    },
+    {
+      "name": "fresh cilantro",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": "chopped",
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Whisk the lime juice, orange juice, garlic, cumin, chili powder, salt, pepper and 2 tbsp of the oil in a bowl.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Put the steak in a zip bag, pour in the marinade, and press out the air.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Refrigerate the steak, turning the bag once halfway through.",
+      "timer_minutes": 60
+    },
+    {
+      "body": "Remove the steak and pat it dry with paper towels. Discard the marinade.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Heat the remaining oil in a heavy skillet over high heat until it shimmers.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Sear the steak about 4 minutes per side, until it reaches 63°C (145°F) internal for medium.",
+      "timer_minutes": 8
+    },
+    {
+      "body": "Rest the steak on a cutting board.",
+      "timer_minutes": 5
+    },
+    {
+      "body": "Warm the tortillas in a dry skillet, about 30 seconds per side.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Slice the steak thinly against the grain, then cut the slices into bite-size pieces.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Fill the tortillas with steak, onion and cilantro, and serve with lime wedges.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "9bxYQ_-q91w",
+    "step_starts": [
+      72,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      485
+    ]
+  }
+}

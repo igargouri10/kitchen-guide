@@ -1,0 +1,106 @@
+{
+  "slug": "chapati",
+  "cuisine": "indian",
+  "title": "Chapati",
+  "description": "Soft, puffed whole wheat flatbreads cooked on a dry skillet. Ideal for scooping up curries and dal.",
+  "servings": 8,
+  "prep_minutes": 30,
+  "cook_minutes": 20,
+  "diet_tags": [
+    "vegetarian",
+    "vegan",
+    "dairy-free"
+  ],
+  "allergens": [
+    "wheat"
+  ],
+  "ingredients": [
+    {
+      "name": "whole wheat flour",
+      "amount": 2,
+      "unit": "cup",
+      "note": "plus extra for dusting",
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "water",
+      "amount": 0.75,
+      "unit": "cup",
+      "note": "warm, add gradually",
+      "optional": false
+    },
+    {
+      "name": "vegetable oil",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ghee",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": "for brushing",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "body": "Mix the flour and salt in a large bowl.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the oil, then pour in the water bit by bit, mixing until a soft dough forms.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Knead on the counter until smooth and elastic.",
+      "timer_minutes": 5
+    },
+    {
+      "body": "Cover with a damp towel and rest the dough.",
+      "timer_minutes": 20
+    },
+    {
+      "body": "Divide into 8 equal balls. Roll each in flour and flatten.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Roll each ball into a thin round about 15 cm across.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Heat a dry skillet over medium-high heat. Cook one round until small bubbles appear, then flip.",
+      "timer_minutes": 1
+    },
+    {
+      "body": "Cook the second side until brown spots appear, then flip again and press gently so it puffs.",
+      "timer_minutes": 1
+    },
+    {
+      "body": "Brush with ghee if using and stack in a covered dish to keep warm.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "Q2xQUwUdvnE",
+    "step_starts": [
+      122,
+      null,
+      172,
+      223,
+      260,
+      292,
+      345,
+      369,
+      426
+    ]
+  }
+}

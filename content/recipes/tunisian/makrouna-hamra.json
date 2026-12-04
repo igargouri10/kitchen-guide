@@ -1,0 +1,169 @@
+{
+  "slug": "makrouna-hamra",
+  "cuisine": "tunisian",
+  "title": "Makrouna Hamra (Pasta in Red Sauce)",
+  "description": "Pasta in a rich, lightly spicy tomato sauce with beef and chickpeas, a weeknight staple in Tunisian homes.",
+  "servings": 4,
+  "prep_minutes": 10,
+  "cook_minutes": 40,
+  "diet_tags": [
+    "dairy-free"
+  ],
+  "allergens": [
+    "wheat"
+  ],
+  "ingredients": [
+    {
+      "name": "olive oil",
+      "amount": 3,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "yellow onion",
+      "amount": 1,
+      "unit": "each",
+      "note": "chopped",
+      "optional": false
+    },
+    {
+      "name": "ground beef",
+      "amount": 1,
+      "unit": "lb",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 4,
+      "unit": "clove",
+      "note": "minced",
+      "optional": false
+    },
+    {
+      "name": "tomato paste",
+      "amount": 3,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "harissa",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ground caraway",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "sweet paprika",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "canned crushed tomato",
+      "amount": 1,
+      "unit": "can",
+      "note": "14.5 oz can",
+      "optional": false
+    },
+    {
+      "name": "canned chickpea",
+      "amount": 1,
+      "unit": "can",
+      "note": "15 oz can, drained",
+      "optional": false
+    },
+    {
+      "name": "water",
+      "amount": 1,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "penne",
+      "amount": 1,
+      "unit": "lb",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "fresh parsley",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": "chopped",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "body": "Heat the olive oil in a large pot over medium heat. Cook the onion until soft.",
+      "timer_minutes": 6
+    },
+    {
+      "body": "Add the beef and break it up with a spoon. Cook until no pink remains.",
+      "timer_minutes": 8
+    },
+    {
+      "body": "Stir in the garlic, tomato paste, harissa, caraway and paprika. Cook for 2 minutes.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the crushed tomatoes, chickpeas, water, salt and pepper. Simmer until the sauce thickens.",
+      "timer_minutes": 20
+    },
+    {
+      "body": "Check that the beef has reached 71°C (160°F) and taste the sauce for seasoning.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Meanwhile, boil the penne in well-salted water until al dente, following the package time.",
+      "timer_minutes": 10
+    },
+    {
+      "body": "Drain the pasta and return it to the pot. Pour the sauce over and toss over low heat for 1 minute.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Top with parsley and serve hot.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "AeL1TlIAW-s",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

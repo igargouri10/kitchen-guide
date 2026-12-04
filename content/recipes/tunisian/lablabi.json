@@ -1,0 +1,148 @@
+{
+  "slug": "lablabi",
+  "cuisine": "tunisian",
+  "title": "Lablabi",
+  "description": "A garlicky chickpea soup poured over torn stale bread and topped with an egg, cumin and a swirl of olive oil. Tunisia's favorite cold-morning breakfast.",
+  "servings": 4,
+  "prep_minutes": 15,
+  "cook_minutes": 30,
+  "diet_tags": [
+    "vegetarian",
+    "dairy-free"
+  ],
+  "allergens": [
+    "egg",
+    "wheat"
+  ],
+  "ingredients": [
+    {
+      "name": "canned chickpea",
+      "amount": 3,
+      "unit": "can",
+      "note": "15 oz cans, drained, liquid from 1 can reserved",
+      "optional": false
+    },
+    {
+      "name": "olive oil",
+      "amount": 4,
+      "unit": "tbsp",
+      "note": "plus more to serve",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 6,
+      "unit": "clove",
+      "note": "crushed",
+      "optional": false
+    },
+    {
+      "name": "ground cumin",
+      "amount": 2,
+      "unit": "tsp",
+      "note": "plus more to serve",
+      "optional": false
+    },
+    {
+      "name": "harissa",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": "plus more to serve",
+      "optional": false
+    },
+    {
+      "name": "water",
+      "amount": 1,
+      "unit": "l",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "lemon",
+      "amount": 2,
+      "unit": "each",
+      "note": "juiced",
+      "optional": false
+    },
+    {
+      "name": "stale baguette",
+      "amount": 8,
+      "unit": "oz",
+      "note": "torn into small pieces",
+      "optional": false
+    },
+    {
+      "name": "large egg",
+      "amount": 4,
+      "unit": "each",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "capers",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": "drained",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "body": "Heat 2 tablespoons of the olive oil in a large pot over medium heat.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add half the garlic and cook for 30 seconds, stirring, until fragrant.",
+      "timer_minutes": 1
+    },
+    {
+      "body": "Add the chickpeas, the reserved can liquid, the water, cumin, harissa and salt. Bring to a boil.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Reduce the heat and simmer so the flavors blend and the chickpeas become very tender.",
+      "timer_minutes": 25
+    },
+    {
+      "body": "Meanwhile, bring a small pot of water to a gentle simmer. Lower in the eggs and boil until the whites and yolks are fully set.",
+      "timer_minutes": 10
+    },
+    {
+      "body": "Cool the eggs in cold water, then peel and halve them.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Stir the remaining garlic and the lemon juice into the soup. Taste and adjust the salt.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Divide the torn bread among 4 bowls. Ladle the hot soup and chickpeas over it.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Top each bowl with egg halves, capers if using, a pinch of cumin, a spoon of harissa and a drizzle of olive oil.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "E3EUZSvreEM",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

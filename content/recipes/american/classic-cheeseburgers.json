@@ -1,0 +1,134 @@
+{
+  "slug": "classic-cheeseburgers",
+  "cuisine": "american",
+  "title": "Classic Cheeseburgers",
+  "description": "Juicy pan-seared beef patties with melted American cheese on toasted buns.",
+  "servings": 4,
+  "prep_minutes": 15,
+  "cook_minutes": 12,
+  "diet_tags": [],
+  "allergens": [
+    "milk",
+    "wheat",
+    "soy"
+  ],
+  "ingredients": [
+    {
+      "name": "ground beef",
+      "amount": 680,
+      "unit": "g",
+      "note": "80% lean",
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "vegetable oil",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "american cheese",
+      "amount": 4,
+      "unit": "each",
+      "note": "slices",
+      "optional": false
+    },
+    {
+      "name": "hamburger bun",
+      "amount": 4,
+      "unit": "each",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "unsalted butter",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": "for toasting",
+      "optional": false
+    },
+    {
+      "name": "iceberg lettuce",
+      "amount": 4,
+      "unit": "each",
+      "note": "leaves",
+      "optional": false
+    },
+    {
+      "name": "tomato",
+      "amount": 1,
+      "unit": "each",
+      "note": "sliced",
+      "optional": false
+    },
+    {
+      "name": "ketchup",
+      "amount": 4,
+      "unit": "tbsp",
+      "note": null,
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "body": "Divide the beef into 4 equal portions and shape each into a patty slightly wider than the bun.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Press a shallow dimple into the center of each patty and season with salt and pepper.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Heat the oil in a large skillet over medium-high heat.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cook the patties for 4 minutes without moving them.",
+      "timer_minutes": 4
+    },
+    {
+      "body": "Flip and cook until the center reaches 71°C (160°F).",
+      "timer_minutes": 4
+    },
+    {
+      "body": "Lay a cheese slice on each patty and cover for 1 minute to melt.",
+      "timer_minutes": 1
+    },
+    {
+      "body": "Toast the buttered buns cut-side down in a second pan until golden.",
+      "timer_minutes": 2
+    },
+    {
+      "body": "Build the burgers with lettuce, tomato, patty and ketchup, then serve.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "oFSgLH8AN7w",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

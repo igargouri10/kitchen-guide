@@ -1,0 +1,173 @@
+{
+  "slug": "egg-curry",
+  "cuisine": "indian",
+  "title": "Egg Curry",
+  "description": "Hard-boiled eggs in a spiced onion and tomato gravy. A comforting, budget-friendly curry with plenty of flavor.",
+  "servings": 4,
+  "prep_minutes": 10,
+  "cook_minutes": 30,
+  "diet_tags": [
+    "gluten-free",
+    "dairy-free"
+  ],
+  "allergens": [
+    "egg"
+  ],
+  "ingredients": [
+    {
+      "name": "large egg",
+      "amount": 6,
+      "unit": "each",
+      "note": "large",
+      "optional": false
+    },
+    {
+      "name": "vegetable oil",
+      "amount": 3,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "cumin seed",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "yellow onion",
+      "amount": 2,
+      "unit": "each",
+      "note": "finely chopped",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 4,
+      "unit": "clove",
+      "note": "minced",
+      "optional": false
+    },
+    {
+      "name": "fresh ginger",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": "grated",
+      "optional": false
+    },
+    {
+      "name": "ground turmeric",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kashmiri chili powder",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ground coriander",
+      "amount": 2,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "canned crushed tomato",
+      "amount": 1,
+      "unit": "can",
+      "note": "14.5 oz can",
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "water",
+      "amount": 1,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "garam masala",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "fresh cilantro",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": "chopped",
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Place the eggs in a pot, cover with cold water and bring to a boil.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Turn off the heat, cover and let stand until the yolks are fully set (hard-cooked).",
+      "timer_minutes": 12
+    },
+    {
+      "body": "Move the eggs to ice water, then peel them and cut a few shallow slits in each.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Heat the oil in a deep skillet over medium heat. Add the cumin seed for 30 seconds.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the onions and cook until well browned.",
+      "timer_minutes": 10
+    },
+    {
+      "body": "Add the garlic and ginger and cook for 1 minute, then stir in the turmeric, chili powder and coriander.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the tomato and salt. Cook until thick and the oil separates.",
+      "timer_minutes": 8
+    },
+    {
+      "body": "Pour in the water and simmer.",
+      "timer_minutes": 5
+    },
+    {
+      "body": "Add the eggs and garam masala. Simmer gently, spooning the sauce over the eggs.",
+      "timer_minutes": 3
+    },
+    {
+      "body": "Top with cilantro and serve with rice or chapati.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "qPBt5Dwquas",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

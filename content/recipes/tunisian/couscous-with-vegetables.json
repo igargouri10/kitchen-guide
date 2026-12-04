@@ -1,0 +1,204 @@
+{
+  "slug": "couscous-with-vegetables",
+  "cuisine": "tunisian",
+  "title": "Couscous with Vegetables",
+  "description": "Fluffy steamed couscous topped with a fragrant stew of carrots, zucchini, turnip and chickpeas in a spiced tomato broth.",
+  "servings": 4,
+  "prep_minutes": 25,
+  "cook_minutes": 50,
+  "diet_tags": [
+    "vegetarian",
+    "vegan",
+    "dairy-free"
+  ],
+  "allergens": [
+    "wheat"
+  ],
+  "ingredients": [
+    {
+      "name": "olive oil",
+      "amount": 4,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "yellow onion",
+      "amount": 1,
+      "unit": "each",
+      "note": "large, chopped",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 4,
+      "unit": "clove",
+      "note": "minced",
+      "optional": false
+    },
+    {
+      "name": "tomato paste",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "harissa",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ground caraway",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ground coriander",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "sweet paprika",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ground turmeric",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "water",
+      "amount": 1.5,
+      "unit": "l",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "carrot",
+      "amount": 3,
+      "unit": "each",
+      "note": "peeled, cut in chunks",
+      "optional": false
+    },
+    {
+      "name": "turnip",
+      "amount": 2,
+      "unit": "each",
+      "note": "peeled, cut in chunks",
+      "optional": false
+    },
+    {
+      "name": "russet potato",
+      "amount": 1,
+      "unit": "each",
+      "note": "peeled, cut in chunks",
+      "optional": false
+    },
+    {
+      "name": "zucchini",
+      "amount": 2,
+      "unit": "each",
+      "note": "cut in thick rounds",
+      "optional": false
+    },
+    {
+      "name": "canned chickpea",
+      "amount": 1,
+      "unit": "can",
+      "note": "15 oz can, drained",
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 2,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "couscous",
+      "amount": 3,
+      "unit": "cup",
+      "note": "medium-grain",
+      "optional": false
+    },
+    {
+      "name": "boiling water",
+      "amount": 3,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "fresh cilantro",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": "chopped",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "body": "Heat 2 tablespoons of the olive oil in a large pot over medium heat. Add the onion and cook until soft.",
+      "timer_minutes": 6
+    },
+    {
+      "body": "Stir in the garlic, tomato paste, harissa, caraway, coriander, paprika and turmeric. Cook for 1 minute.",
+      "timer_minutes": 1
+    },
+    {
+      "body": "Pour in the water and 1 teaspoon of the salt. Bring to a boil.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the carrots, turnip and potato. Simmer partly covered until they are just starting to soften.",
+      "timer_minutes": 15
+    },
+    {
+      "body": "Add the zucchini and chickpeas. Simmer until all the vegetables are tender.",
+      "timer_minutes": 12
+    },
+    {
+      "body": "Place the couscous in a large heatproof bowl. Stir in the remaining salt and 1 tablespoon olive oil.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Pour the boiling water over the couscous, cover tightly and let it sit.",
+      "timer_minutes": 10
+    },
+    {
+      "body": "Fluff the couscous with a fork, rubbing out clumps. Drizzle with the remaining olive oil.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Mound the couscous on a platter. Spoon the vegetables and some broth over it, sprinkle with cilantro and serve more broth on the side.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "1zwydwk7IIc",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

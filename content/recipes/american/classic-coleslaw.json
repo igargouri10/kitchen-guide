@@ -1,0 +1,106 @@
+{
+  "slug": "classic-coleslaw",
+  "cuisine": "american",
+  "title": "Classic Creamy Coleslaw",
+  "description": "Crunchy cabbage and carrot in a tangy, lightly sweet dressing. A cool side for burgers and barbecue.",
+  "servings": 4,
+  "prep_minutes": 15,
+  "cook_minutes": 0,
+  "diet_tags": [
+    "vegetarian",
+    "gluten-free"
+  ],
+  "allergens": [
+    "egg"
+  ],
+  "ingredients": [
+    {
+      "name": "green cabbage",
+      "amount": 0.5,
+      "unit": "each",
+      "note": "small head, finely shredded",
+      "optional": false
+    },
+    {
+      "name": "carrot",
+      "amount": 2,
+      "unit": "each",
+      "note": "peeled and grated",
+      "optional": false
+    },
+    {
+      "name": "mayonnaise",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "apple cider vinegar",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "granulated sugar",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "dijon mustard",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.25,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Shred the cabbage and grate the carrots into a large bowl.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Whisk the mayonnaise, vinegar, sugar, mustard, salt and pepper in a small bowl.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Pour the dressing over the vegetables and toss well.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Chill the coleslaw in the fridge so the flavors blend.",
+      "timer_minutes": 30
+    },
+    {
+      "body": "Toss again, taste, and adjust the salt before serving.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "qMBq0t_nJW8",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "slug": "chorba-frik",
+  "cuisine": "tunisian",
+  "title": "Chorba Frik",
+  "description": "A warming lamb and green wheat soup with tomato and mint, traditionally served during Ramadan. Freekeh stands in for frik.",
+  "servings": 4,
+  "prep_minutes": 20,
+  "cook_minutes": 90,
+  "diet_tags": [
+    "dairy-free"
+  ],
+  "allergens": [
+    "wheat"
+  ],
+  "ingredients": [
+    {
+      "name": "olive oil",
+      "amount": 3,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "lamb shoulder",
+      "amount": 1,
+      "unit": "lb",
+      "note": "cut in small cubes",
+      "optional": false
+    },
+    {
+      "name": "yellow onion",
+      "amount": 1,
+      "unit": "each",
+      "note": "diced",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 3,
+      "unit": "clove",
+      "note": "minced",
+      "optional": false
+    },
+    {
+      "name": "tomato paste",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "sweet paprika",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ground cinnamon",
+      "amount": 0.25,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "water",
+      "amount": 1.5,
+      "unit": "l",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "canned chickpea",
+      "amount": 1,
+      "unit": "can",
+      "note": "15 oz can, drained",
+      "optional": false
+    },
+    {
+      "name": "freekeh",
+      "amount": 0.75,
+      "unit": "cup",
+      "note": "cracked, rinsed; or coarse bulgur",
+      "optional": false
+    },
+    {
+      "name": "celery",
+      "amount": 1,
+      "unit": "each",
+      "note": "stalk, diced",
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "dried mint",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "lemon",
+      "amount": 1,
+      "unit": "each",
+      "note": "cut in wedges",
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Heat the olive oil in a large pot over medium-high heat. Brown the lamb in two batches, then set it aside.",
+      "timer_minutes": 8
+    },
+    {
+      "body": "Cook the onion in the same pot until soft.",
+      "timer_minutes": 5
+    },
+    {
+      "body": "Add the garlic, tomato paste, paprika, cinnamon and pepper. Stir for 1 minute.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Return the lamb to the pot and add the water. Bring to a boil, then skim off any foam.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cover and simmer on low until the lamb is very tender. It should be well above 63°C (145°F) inside.",
+      "timer_minutes": 50
+    },
+    {
+      "body": "Add the chickpeas, freekeh, celery and salt. Simmer until the freekeh is soft.",
+      "timer_minutes": 25
+    },
+    {
+      "body": "Stir in the dried mint and cook for 2 minutes. Add water if the soup is too thick.",
+      "timer_minutes": 2
+    },
+    {
+      "body": "Taste, adjust the salt, and serve hot with lemon wedges.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "wMIhJWIxF10",
+    "step_starts": [
+      80,
+      null,
+      177,
+      null,
+      null,
+      177,
+      null,
+      null
+    ]
+  }
+}
