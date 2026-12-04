@@ -2,7 +2,9 @@
 
 Kitchen Guide helps people cook and shop with less waste: it tracks U.S. grocery prices from the Kroger Public API and user-confirmed receipts, groups recipes by cuisine with a step-by-step cooking view, and ranks recipes by what is already in the pantry. The price tracker is a real data pipeline (Python ingestion, dbt models, data-quality checks) on Supabase Postgres with a Next.js front end.
 
-Status: milestone M0 (project scaffold, security baseline, CI). Feature work starts in M1.
+Status: public demo slice. Done: M0 (scaffold, security baseline, CI), M1 (daily Kroger prices, dbt models, data-quality checks), M2 (50 recipes, step player, units), plus a no-login "cook from what I have" page and a state-by-state price explorer. Not started: barcode scanning, receipts, accounts, live recipe search.
+
+UI: React 19 + Next.js with the Astryx design system (`@astryxdesign/core`, neutral theme).
 
 ## Architecture
 

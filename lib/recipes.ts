@@ -88,3 +88,20 @@ export async function getRecipeSlugs(): Promise<string[]> {
 export function totalMinutes(r: { prep_minutes: number | null; cook_minutes: number | null }): number {
   return (r.prep_minutes ?? 0) + (r.cook_minutes ?? 0);
 }
+
+/** Compact data for every recipe, for the pantry matcher. One read per recipe, cached by the page. */
+export async function getPantryRecipes(): Promise<import("./pantry").PantryRecipe[] | null> {
+  const slugs = await getRecipeSlugs();
+  if (slugs.length === 0) return null;
+  const details = await Promise.all(slugs.map(getRecipe));
+  return details
+    .filter((d): d is RecipeDetail => d !== null)
+    .map((d) => ({
+      slug: d.slug,
+      title: d.title,
+      cuisine: d.cuisine.name,
+      minutes: totalMinutes(d),
+      diet_tags: d.diet_tags,
+      ingredients: d.ingredients.map((i) => ({ name: i.name, optional: i.optional })),
+    }));
+}
