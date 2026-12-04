@@ -1,0 +1,130 @@
+{
+  "slug": "arroz-con-leche",
+  "cuisine": "mexican",
+  "title": "Arroz con Leche",
+  "description": "Creamy rice pudding simmered with cinnamon and lime zest. Serve warm or chilled with a dusting of cinnamon.",
+  "servings": 6,
+  "prep_minutes": 10,
+  "cook_minutes": 40,
+  "diet_tags": [
+    "vegetarian",
+    "gluten-free"
+  ],
+  "allergens": [
+    "milk"
+  ],
+  "ingredients": [
+    {
+      "name": "long-grain white rice",
+      "amount": 1,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "water",
+      "amount": 2,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "cinnamon stick",
+      "amount": 1,
+      "unit": "each",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "lime",
+      "amount": 1,
+      "unit": "each",
+      "note": "zest in wide strips",
+      "optional": false
+    },
+    {
+      "name": "whole milk",
+      "amount": 3,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "sweetened condensed milk",
+      "amount": 1,
+      "unit": "can",
+      "note": "14 oz can",
+      "optional": false
+    },
+    {
+      "name": "granulated sugar",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "vanilla extract",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ground cinnamon",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": "for dusting",
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1,
+      "unit": "pinch",
+      "note": null,
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Rinse the rice in a sieve under cold water until the water runs mostly clear.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Combine the rice, water, cinnamon stick, lime zest and salt in a medium pot. Bring to a boil.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Reduce the heat to low, cover, and simmer until the water is nearly absorbed.",
+      "timer_minutes": 15
+    },
+    {
+      "body": "Stir in the whole milk, condensed milk and sugar.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cook uncovered over medium-low heat, stirring often, until thick and creamy.",
+      "timer_minutes": 25
+    },
+    {
+      "body": "Remove the cinnamon stick and zest, then stir in the vanilla.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Serve warm or chill, dusted with ground cinnamon. The pudding thickens as it cools; stir in a splash of milk to loosen it.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "7iCwBxkHigw",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

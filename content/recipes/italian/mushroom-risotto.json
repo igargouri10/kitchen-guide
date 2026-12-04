@@ -1,0 +1,149 @@
+{
+  "slug": "mushroom-risotto",
+  "cuisine": "italian",
+  "title": "Mushroom Risotto",
+  "description": "Creamy arborio rice stirred with browned mushrooms, white wine and parmesan. Naturally gluten-free and deeply savory.",
+  "servings": 4,
+  "prep_minutes": 15,
+  "cook_minutes": 40,
+  "diet_tags": [
+    "vegetarian",
+    "gluten-free"
+  ],
+  "allergens": [
+    "milk"
+  ],
+  "ingredients": [
+    {
+      "name": "cremini mushroom",
+      "amount": 12,
+      "unit": "oz",
+      "note": "sliced",
+      "optional": false
+    },
+    {
+      "name": "unsalted butter",
+      "amount": 3,
+      "unit": "tbsp",
+      "note": "divided",
+      "optional": false
+    },
+    {
+      "name": "olive oil",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "shallot",
+      "amount": 2,
+      "unit": "each",
+      "note": "finely diced",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 2,
+      "unit": "clove",
+      "note": "minced",
+      "optional": false
+    },
+    {
+      "name": "arborio rice",
+      "amount": 1.5,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "dry white wine",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "vegetable broth",
+      "amount": 5,
+      "unit": "cup",
+      "note": "kept simmering in a saucepan",
+      "optional": false
+    },
+    {
+      "name": "parmesan cheese",
+      "amount": 0.75,
+      "unit": "cup",
+      "note": "grated",
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "fresh parsley",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": "chopped",
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Heat the olive oil and 1 tablespoon of butter in a wide pot over medium-high heat.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cook the mushrooms in a single layer until deeply browned, then remove them to a plate.",
+      "timer_minutes": 8
+    },
+    {
+      "body": "Add 1 tablespoon of butter, the shallots and a pinch of salt. Cook until soft.",
+      "timer_minutes": 3
+    },
+    {
+      "body": "Stir in the garlic and rice and toast, stirring, until the edges look translucent.",
+      "timer_minutes": 2
+    },
+    {
+      "body": "Pour in the wine and stir until it is absorbed.",
+      "timer_minutes": 2
+    },
+    {
+      "body": "Add a ladleful of hot broth and stir until mostly absorbed. Repeat, adding broth gradually and stirring often, until the rice is creamy and tender but still slightly firm.",
+      "timer_minutes": 22
+    },
+    {
+      "body": "Stir in the mushrooms, remaining butter, parmesan, salt and pepper off the heat.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Let it rest for 2 minutes, then top with parsley and serve.",
+      "timer_minutes": 2
+    }
+  ],
+  "video": {
+    "yt_video_id": "ju9H1RlYNxk",
+    "step_starts": [
+      null,
+      150,
+      null,
+      324,
+      398,
+      452,
+      700,
+      null
+    ]
+  }
+}

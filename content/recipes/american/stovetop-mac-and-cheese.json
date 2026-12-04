@@ -1,0 +1,126 @@
+{
+  "slug": "stovetop-mac-and-cheese",
+  "cuisine": "american",
+  "title": "Stovetop Mac and Cheese",
+  "description": "Creamy macaroni in a smooth cheddar sauce built on a quick butter and flour base. Ready in about half an hour with no baking.",
+  "servings": 4,
+  "prep_minutes": 10,
+  "cook_minutes": 20,
+  "diet_tags": [
+    "vegetarian"
+  ],
+  "allergens": [
+    "milk",
+    "wheat"
+  ],
+  "ingredients": [
+    {
+      "name": "elbow macaroni",
+      "amount": 340,
+      "unit": "g",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "unsalted butter",
+      "amount": 3,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "all-purpose flour",
+      "amount": 3,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "whole milk",
+      "amount": 3,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "cheddar cheese",
+      "amount": 300,
+      "unit": "g",
+      "note": "freshly shredded",
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ground mustard",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "body": "Bring a large pot of salted water to a boil.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cook the macaroni for 1 minute less than the package says, then drain.",
+      "timer_minutes": 8
+    },
+    {
+      "body": "Melt the butter in the empty pot over medium heat.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Whisk in the flour and cook for 1 minute, stirring constantly.",
+      "timer_minutes": 1
+    },
+    {
+      "body": "Pour in the milk slowly while whisking to avoid lumps.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Simmer the milk, stirring often, until it coats the back of a spoon.",
+      "timer_minutes": 6
+    },
+    {
+      "body": "Turn the heat to low and stir in the salt, pepper and mustard.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the cheese a handful at a time, stirring until each handful melts.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Fold the macaroni into the sauce and warm through for 2 minutes. Serve hot.",
+      "timer_minutes": 2
+    }
+  ],
+  "video": {
+    "yt_video_id": "POnornXjoMc",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

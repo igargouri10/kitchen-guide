@@ -1,0 +1,141 @@
+{
+  "slug": "brik-with-tuna-and-egg",
+  "cuisine": "tunisian",
+  "title": "Brik with Tuna and Egg",
+  "description": "Crisp golden pastry parcels holding tuna, capers, parsley and a soft-set egg. Eat them hot and mind the yolk.",
+  "servings": 4,
+  "prep_minutes": 25,
+  "cook_minutes": 20,
+  "diet_tags": [
+    "dairy-free"
+  ],
+  "allergens": [
+    "egg",
+    "wheat",
+    "fish"
+  ],
+  "ingredients": [
+    {
+      "name": "canned tuna",
+      "amount": 2,
+      "unit": "can",
+      "note": "5 oz cans, drained",
+      "optional": false
+    },
+    {
+      "name": "fresh parsley",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": "finely chopped",
+      "optional": false
+    },
+    {
+      "name": "capers",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": "drained",
+      "optional": false
+    },
+    {
+      "name": "green onion",
+      "amount": 2,
+      "unit": "each",
+      "note": "thinly sliced",
+      "optional": false
+    },
+    {
+      "name": "lemon",
+      "amount": 1,
+      "unit": "each",
+      "note": "juiced, plus wedges to serve",
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 0.25,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.25,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "spring roll wrapper",
+      "amount": 4,
+      "unit": "each",
+      "note": "large square, 8-inch; or phyllo sheets, doubled",
+      "optional": false
+    },
+    {
+      "name": "large egg",
+      "amount": 4,
+      "unit": "each",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "vegetable oil",
+      "amount": 2,
+      "unit": "cup",
+      "note": "for frying",
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Mix the tuna, parsley, capers, green onion, lemon juice, salt and pepper in a bowl.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Lay one wrapper flat in a diamond shape. Spoon a quarter of the tuna mix onto the center, shaping a small ring with a well in the middle.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Carefully crack one egg into the well, keeping the yolk whole.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Brush the edges of the wrapper with water. Fold it over into a triangle and press the edges to seal tightly.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Repeat to make 4 briks. Cook them soon after filling so they do not turn soggy.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Heat the oil in a wide, deep skillet to 180°C (350°F).",
+      "timer_minutes": null
+    },
+    {
+      "body": "Slide in 1 or 2 briks. Fry until golden and crisp, turning once. A firm yolk is safest; for a runny yolk, use pasteurized eggs.",
+      "timer_minutes": 3
+    },
+    {
+      "body": "Lift out with a slotted spoon and drain on paper towels. Fry the rest the same way.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Serve hot with lemon wedges.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "C5n1fN8TGHs",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

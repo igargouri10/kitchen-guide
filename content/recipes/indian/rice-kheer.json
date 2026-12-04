@@ -1,0 +1,110 @@
+{
+  "slug": "rice-kheer",
+  "cuisine": "indian",
+  "title": "Rice Kheer",
+  "description": "A creamy Indian rice pudding simmered in milk with cardamom and almonds. Serve warm or chilled.",
+  "servings": 6,
+  "prep_minutes": 5,
+  "cook_minutes": 50,
+  "diet_tags": [
+    "vegetarian",
+    "gluten-free"
+  ],
+  "allergens": [
+    "milk",
+    "tree-nut"
+  ],
+  "ingredients": [
+    {
+      "name": "whole milk",
+      "amount": 1.5,
+      "unit": "l",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "basmati rice",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": "rinsed",
+      "optional": false
+    },
+    {
+      "name": "granulated sugar",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ground cardamom",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "sliced almond",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "golden raisin",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": null,
+      "optional": true
+    },
+    {
+      "name": "saffron",
+      "amount": 1,
+      "unit": "pinch",
+      "note": null,
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "body": "Bring the milk to a gentle boil in a heavy, wide pot over medium heat, stirring so it does not stick.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the rinsed rice and lower the heat to a simmer.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cook, stirring every few minutes and scraping the bottom, until the rice is very soft.",
+      "timer_minutes": 35
+    },
+    {
+      "body": "Stir in the sugar, cardamom and saffron if using.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add most of the almonds and the raisins. Simmer until the pudding is thick and creamy.",
+      "timer_minutes": 10
+    },
+    {
+      "body": "Remove from the heat. The kheer will thicken more as it cools.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Serve warm or chilled, topped with the remaining almonds.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "x4QofoAjMyE",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

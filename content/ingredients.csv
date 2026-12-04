@@ -1,0 +1,93 @@
+# Approximate densities (g per ml) for volume-measured ingredients, used only for unit display.
+# is_liquid=true keeps volume units in metric (liquids, pastes, sauces); false lets metric show grams.
+# Sources: typical kitchen conversion values (e.g. 1 cup all-purpose flour ~120 g); rounded.
+name,density_g_per_ml,is_liquid
+active dry yeast,0.60,false
+all-purpose flour,0.507,false
+apple cider vinegar,1.01,true
+arborio rice,0.85,false
+baking powder,0.90,false
+baking soda,0.93,false
+balsamic vinegar,1.06,true
+basmati rice,0.80,false
+beef broth,1.00,true
+black pepper,0.46,false
+boiling water,1.00,true
+breadcrumbs,0.45,false
+brown sugar,0.93,false
+buttermilk,1.03,true
+canned crushed tomato,1.05,true
+capers,0.60,false
+chicken broth,1.00,true
+chili powder,0.54,false
+couscous,0.73,false
+cumin seed,0.40,false
+dijon mustard,1.05,true
+ditalini pasta,0.45,false
+dried mint,0.10,false
+dried oregano,0.20,false
+dry white wine,0.99,true
+extra virgin olive oil,0.92,true
+freekeh,0.72,false
+fresh basil,0.10,false
+fresh chive,0.18,false
+fresh cilantro,0.17,false
+fresh ginger,0.50,false
+fresh mint,0.10,false
+fresh parsley,0.16,false
+fresh rosemary,0.20,false
+fresh spinach,0.12,false
+fresh thyme,0.20,false
+frozen corn,0.60,false
+frozen peas and carrots,0.60,false
+garam masala,0.40,false
+ghee,0.91,true
+golden raisin,0.62,false
+granulated sugar,0.85,false
+green cabbage,0.30,false
+ground caraway,0.45,false
+ground cardamom,0.40,false
+ground cinnamon,0.53,false
+ground coriander,0.38,false
+ground cumin,0.42,false
+ground mustard,0.42,false
+ground turmeric,0.60,false
+harissa,1.05,true
+heavy cream,1.00,true
+honey,1.42,true
+kashmiri chili powder,0.50,false
+ketchup,1.15,true
+kosher salt,0.60,false
+lemon juice,1.03,true
+long-grain white rice,0.79,false
+maple syrup,1.33,true
+marinara sauce,1.05,true
+mayonnaise,0.91,true
+monterey jack cheese,0.38,false
+olive oil,0.92,true
+parmesan cheese,0.38,false
+pecorino romano cheese,0.38,false
+pico de gallo,0.90,true
+plain yogurt,1.04,true
+red lentil,0.80,false
+red pepper flakes,0.30,false
+saffron,0.10,false
+salsa verde,1.00,true
+semisweet chocolate chip,0.72,false
+sliced almond,0.38,false
+sour cream,1.01,true
+strong brewed coffee,1.00,true
+sweet paprika,0.46,false
+tomato paste,1.10,true
+unsalted butter,0.96,false
+unsweetened cocoa powder,0.42,false
+vanilla extract,0.88,true
+vegetable broth,1.00,true
+vegetable oil,0.92,true
+warm water,1.00,true
+water,1.00,true
+white onion,0.60,false
+whole milk,1.03,true
+whole wheat flour,0.51,false
+worcestershire sauce,1.10,true
+yellow cornmeal,0.60,false

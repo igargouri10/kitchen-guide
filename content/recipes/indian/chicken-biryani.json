@@ -1,0 +1,195 @@
+{
+  "slug": "chicken-biryani",
+  "cuisine": "indian",
+  "title": "Chicken Biryani",
+  "description": "Layers of spiced marinated chicken and fragrant basmati rice, steamed together until every grain is perfumed.",
+  "servings": 6,
+  "prep_minutes": 30,
+  "cook_minutes": 60,
+  "diet_tags": [
+    "gluten-free"
+  ],
+  "allergens": [
+    "milk"
+  ],
+  "ingredients": [
+    {
+      "name": "chicken thigh",
+      "amount": 900,
+      "unit": "g",
+      "note": "bone-in, skin removed",
+      "optional": false
+    },
+    {
+      "name": "plain yogurt",
+      "amount": 1,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "fresh ginger",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": "grated",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 6,
+      "unit": "clove",
+      "note": "minced",
+      "optional": false
+    },
+    {
+      "name": "garam masala",
+      "amount": 2,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kashmiri chili powder",
+      "amount": 2,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ground turmeric",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": "divided",
+      "optional": false
+    },
+    {
+      "name": "basmati rice",
+      "amount": 2,
+      "unit": "cup",
+      "note": "rinsed until water runs clear",
+      "optional": false
+    },
+    {
+      "name": "vegetable oil",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "yellow onion",
+      "amount": 2,
+      "unit": "each",
+      "note": "thinly sliced",
+      "optional": false
+    },
+    {
+      "name": "cumin seed",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "cinnamon stick",
+      "amount": 1,
+      "unit": "each",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "fresh cilantro",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": "chopped",
+      "optional": false
+    },
+    {
+      "name": "fresh mint",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": "chopped",
+      "optional": false
+    },
+    {
+      "name": "ghee",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "whole milk",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "saffron",
+      "amount": 1,
+      "unit": "pinch",
+      "note": null,
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "body": "Mix the chicken with the yogurt, ginger, garlic, garam masala, chili powder, turmeric and 2 tsp salt. Marinate in the refrigerator.",
+      "timer_minutes": 60
+    },
+    {
+      "body": "Heat the oil in a wide heavy pot over medium heat. Fry the onions, stirring often, until deep brown. Remove half for topping.",
+      "timer_minutes": 18
+    },
+    {
+      "body": "Add the marinated chicken to the pot with the remaining onions. Cook, stirring now and then.",
+      "timer_minutes": 10
+    },
+    {
+      "body": "Meanwhile, boil 8 cups of water with the cumin seed, cinnamon and remaining salt in a second pot.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the rice to the boiling water and cook until almost tender but still firm in the center.",
+      "timer_minutes": 5
+    },
+    {
+      "body": "Drain the rice. Spread half over the chicken, sprinkle with half the cilantro and mint, then add the rest of the rice.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Top with the reserved onions, herbs and the ghee. Drizzle the milk (with saffron if using) over the rice.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cover with foil and a tight lid. Cook on the lowest heat until the rice is fluffy.",
+      "timer_minutes": 25
+    },
+    {
+      "body": "Check that the chicken reaches 74°C / 165°F internal. Rest off the heat, then gently fluff and serve.",
+      "timer_minutes": 5
+    }
+  ],
+  "video": {
+    "yt_video_id": "SOUvvDTBdic",
+    "step_starts": [
+      50,
+      null,
+      197,
+      null,
+      333,
+      508,
+      null,
+      null,
+      null
+    ]
+  }
+}

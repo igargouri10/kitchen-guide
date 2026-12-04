@@ -1,0 +1,121 @@
+{
+  "slug": "cheese-quesadillas",
+  "cuisine": "mexican",
+  "title": "Cheese and Pepper Quesadillas",
+  "description": "Golden flour tortillas filled with melty cheese and sweet peppers. A fast vegetarian dinner or snack that kids and adults both love.",
+  "servings": 4,
+  "prep_minutes": 10,
+  "cook_minutes": 15,
+  "diet_tags": [
+    "vegetarian"
+  ],
+  "allergens": [
+    "milk",
+    "wheat"
+  ],
+  "ingredients": [
+    {
+      "name": "vegetable oil",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "green bell pepper",
+      "amount": 1,
+      "unit": "each",
+      "note": "thinly sliced",
+      "optional": false
+    },
+    {
+      "name": "white onion",
+      "amount": 0.5,
+      "unit": "each",
+      "note": "thinly sliced",
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 0.25,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "flour tortilla",
+      "amount": 4,
+      "unit": "each",
+      "note": "10 inch",
+      "optional": false
+    },
+    {
+      "name": "monterey jack cheese",
+      "amount": 2,
+      "unit": "cup",
+      "note": "shredded",
+      "optional": false
+    },
+    {
+      "name": "sour cream",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": "to serve",
+      "optional": false
+    },
+    {
+      "name": "pico de gallo",
+      "amount": 1,
+      "unit": "cup",
+      "note": "to serve",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "body": "Heat the oil in a skillet over medium heat.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cook the pepper, onion and salt until tender and lightly browned.",
+      "timer_minutes": 7
+    },
+    {
+      "body": "Move the vegetables to a bowl and wipe out the skillet.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Lay a tortilla in the skillet over medium-low heat and sprinkle half of it with cheese and a quarter of the vegetables.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Fold the tortilla over and cook until golden underneath.",
+      "timer_minutes": 2
+    },
+    {
+      "body": "Flip and cook until the second side is golden and the cheese has melted.",
+      "timer_minutes": 2
+    },
+    {
+      "body": "Transfer to a cutting board and repeat with the remaining tortillas.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cut each quesadilla into wedges and serve with sour cream and pico de gallo.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "E0G5Y2SOW0c",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

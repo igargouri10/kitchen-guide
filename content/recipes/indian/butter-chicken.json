@@ -1,0 +1,174 @@
+{
+  "slug": "butter-chicken",
+  "cuisine": "indian",
+  "title": "Butter Chicken",
+  "description": "Tender yogurt-marinated chicken simmered in a silky, mildly spiced tomato and cream sauce. Best with rice or warm bread.",
+  "servings": 4,
+  "prep_minutes": 20,
+  "cook_minutes": 35,
+  "diet_tags": [
+    "gluten-free"
+  ],
+  "allergens": [
+    "milk"
+  ],
+  "ingredients": [
+    {
+      "name": "chicken thigh",
+      "amount": 900,
+      "unit": "g",
+      "note": "boneless, skinless, cut into bite-size pieces",
+      "optional": false
+    },
+    {
+      "name": "plain yogurt",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kashmiri chili powder",
+      "amount": 2,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ground turmeric",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 2,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "fresh ginger",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": "grated",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 4,
+      "unit": "clove",
+      "note": "minced",
+      "optional": false
+    },
+    {
+      "name": "unsalted butter",
+      "amount": 3,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "yellow onion",
+      "amount": 1,
+      "unit": "each",
+      "note": "finely chopped",
+      "optional": false
+    },
+    {
+      "name": "canned crushed tomato",
+      "amount": 1,
+      "unit": "can",
+      "note": "14.5 oz can",
+      "optional": false
+    },
+    {
+      "name": "garam masala",
+      "amount": 2,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ground cumin",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "heavy cream",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "granulated sugar",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "fresh cilantro",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": "chopped, for serving",
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "In a bowl, mix the chicken with the yogurt, chili powder, turmeric, 1 tsp salt, half the ginger and half the garlic.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cover and marinate in the refrigerator for at least 30 minutes.",
+      "timer_minutes": 30
+    },
+    {
+      "body": "Melt the butter in a large deep skillet over medium heat.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the onion and cook, stirring often, until soft and golden.",
+      "timer_minutes": 8
+    },
+    {
+      "body": "Stir in the remaining ginger and garlic and cook for 1 minute until fragrant.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the garam masala, cumin, crushed tomato, sugar and remaining salt. Simmer for 10 minutes until the sauce thickens.",
+      "timer_minutes": 10
+    },
+    {
+      "body": "Add the chicken with its marinade. Cook, stirring now and then, until the chicken reaches 74°C / 165°F internal.",
+      "timer_minutes": 15
+    },
+    {
+      "body": "Stir in the cream and warm gently for 2 minutes. Do not boil hard.",
+      "timer_minutes": 2
+    },
+    {
+      "body": "Taste and add salt if needed. Top with cilantro and serve hot.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "RKNogWbAivY",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

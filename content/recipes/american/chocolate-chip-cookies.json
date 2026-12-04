@@ -1,0 +1,130 @@
+{
+  "slug": "chocolate-chip-cookies",
+  "cuisine": "american",
+  "title": "Chocolate Chip Cookies",
+  "description": "Chewy cookies with crisp edges and plenty of chocolate. This recipe makes about 24 cookies, so it is set to serve 12 with two each.",
+  "servings": 12,
+  "prep_minutes": 15,
+  "cook_minutes": 12,
+  "diet_tags": [
+    "vegetarian"
+  ],
+  "allergens": [
+    "milk",
+    "egg",
+    "wheat",
+    "soy"
+  ],
+  "ingredients": [
+    {
+      "name": "all-purpose flour",
+      "amount": 2.25,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "baking soda",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "unsalted butter",
+      "amount": 1,
+      "unit": "cup",
+      "note": "softened",
+      "optional": false
+    },
+    {
+      "name": "brown sugar",
+      "amount": 0.75,
+      "unit": "cup",
+      "note": "packed",
+      "optional": false
+    },
+    {
+      "name": "granulated sugar",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "large egg",
+      "amount": 2,
+      "unit": "each",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "vanilla extract",
+      "amount": 2,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "semisweet chocolate chip",
+      "amount": 2,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Heat the oven to 190°C (375°F) and line two baking sheets with parchment paper.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Whisk the flour, baking soda and salt in a bowl.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Beat the butter and both sugars until pale and fluffy, about 2 minutes.",
+      "timer_minutes": 2
+    },
+    {
+      "body": "Beat in the eggs one at a time, then the vanilla.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Stir in the flour mixture until just combined, then fold in the chocolate chips.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Scoop rounded tablespoons of dough onto the sheets, 2 inches apart.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Bake until the edges are golden and the centers still look soft.",
+      "timer_minutes": 11
+    },
+    {
+      "body": "Cool on the pan for 5 minutes, then move to a rack.",
+      "timer_minutes": 5
+    }
+  ],
+  "video": {
+    "yt_video_id": "FvN2oZQ1OJQ",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

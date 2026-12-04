@@ -1,0 +1,134 @@
+{
+  "slug": "tiramisu",
+  "cuisine": "italian",
+  "title": "Tiramisu",
+  "description": "Espresso-soaked ladyfingers layered with a light mascarpone cream and dusted with cocoa. Chill it overnight for the best texture.",
+  "servings": 8,
+  "prep_minutes": 30,
+  "cook_minutes": 10,
+  "diet_tags": [
+    "vegetarian"
+  ],
+  "allergens": [
+    "milk",
+    "egg",
+    "wheat"
+  ],
+  "ingredients": [
+    {
+      "name": "large egg yolk",
+      "amount": 4,
+      "unit": "each",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "granulated sugar",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "whole milk",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "mascarpone cheese",
+      "amount": 16,
+      "unit": "oz",
+      "note": "cold",
+      "optional": false
+    },
+    {
+      "name": "heavy cream",
+      "amount": 1,
+      "unit": "cup",
+      "note": "cold",
+      "optional": false
+    },
+    {
+      "name": "vanilla extract",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "strong brewed coffee",
+      "amount": 1.5,
+      "unit": "cup",
+      "note": "cooled",
+      "optional": false
+    },
+    {
+      "name": "ladyfinger",
+      "amount": 24,
+      "unit": "each",
+      "note": "crisp savoiardi type",
+      "optional": false
+    },
+    {
+      "name": "unsweetened cocoa powder",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Whisk the egg yolks, sugar and milk in a heatproof bowl set over a pan of barely simmering water.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Keep whisking until the mixture thickens and reaches 71°C / 160°F, then remove it from the heat and cool completely.",
+      "timer_minutes": 8
+    },
+    {
+      "body": "Beat in the mascarpone and vanilla until smooth.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Whip the cream to stiff peaks, then fold it gently into the mascarpone mixture.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Quickly dip half of the ladyfingers in the coffee, one at a time, and line the bottom of an 8x8 inch dish.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Spread half of the cream over the ladyfingers.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Repeat with the remaining dipped ladyfingers and cream, smoothing the top.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cover and chill until set.",
+      "timer_minutes": 360
+    },
+    {
+      "body": "Dust with cocoa powder just before serving.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "ZZoLlQNdp7Q",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

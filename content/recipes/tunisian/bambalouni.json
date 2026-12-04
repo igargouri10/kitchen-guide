@@ -1,0 +1,115 @@
+{
+  "slug": "bambalouni",
+  "cuisine": "tunisian",
+  "title": "Bambalouni",
+  "description": "Puffy fried dough rings rolled in sugar, a Tunisian breakfast and festival treat that tastes best warm.",
+  "servings": 4,
+  "prep_minutes": 20,
+  "cook_minutes": 20,
+  "diet_tags": [
+    "vegetarian",
+    "vegan",
+    "dairy-free"
+  ],
+  "allergens": [
+    "wheat"
+  ],
+  "ingredients": [
+    {
+      "name": "all-purpose flour",
+      "amount": 3,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "active dry yeast",
+      "amount": 2.25,
+      "unit": "tsp",
+      "note": "one packet",
+      "optional": false
+    },
+    {
+      "name": "granulated sugar",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": "plus more for rolling",
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "warm water",
+      "amount": 1,
+      "unit": "cup",
+      "note": "about 40°C (105°F)",
+      "optional": false
+    },
+    {
+      "name": "vegetable oil",
+      "amount": 3,
+      "unit": "cup",
+      "note": "for frying",
+      "optional": false
+    },
+    {
+      "name": "honey",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": "for drizzling",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "body": "Mix the flour, yeast, sugar and salt in a large bowl.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the warm water and stir to a soft, sticky dough. Knead in the bowl with wet hands for 5 minutes.",
+      "timer_minutes": 5
+    },
+    {
+      "body": "Cover the bowl and let the dough rise in a warm place until doubled.",
+      "timer_minutes": 60
+    },
+    {
+      "body": "Heat the oil in a deep pot to 180°C (350°F).",
+      "timer_minutes": null
+    },
+    {
+      "body": "Wet your hands and pull off a golf-ball-size piece of dough. Flatten it and poke a hole through the center.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Fry 3 or 4 rings at a time until deep golden on both sides, turning once.",
+      "timer_minutes": 4
+    },
+    {
+      "body": "Lift out with a slotted spoon and drain on paper towels. Fry the remaining dough.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Roll the warm rings in sugar, or drizzle with honey, and serve right away.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "rUPUiiaeq6o",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

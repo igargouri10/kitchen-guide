@@ -1,0 +1,112 @@
+{
+  "slug": "jeera-rice",
+  "cuisine": "indian",
+  "title": "Jeera Rice",
+  "description": "Fluffy basmati rice scented with toasted cumin seed. A simple, fragrant partner for any curry.",
+  "servings": 4,
+  "prep_minutes": 5,
+  "cook_minutes": 25,
+  "diet_tags": [
+    "vegetarian",
+    "gluten-free"
+  ],
+  "allergens": [
+    "milk"
+  ],
+  "ingredients": [
+    {
+      "name": "basmati rice",
+      "amount": 1.5,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ghee",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "cumin seed",
+      "amount": 2,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "bay leaf",
+      "amount": 1,
+      "unit": "each",
+      "note": null,
+      "optional": true
+    },
+    {
+      "name": "water",
+      "amount": 2.25,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Rinse the rice in several changes of water until it runs mostly clear.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Soak the rice in fresh water, then drain well.",
+      "timer_minutes": 20
+    },
+    {
+      "body": "Heat the ghee in a medium pot with a lid over medium heat.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the cumin seed and bay leaf. Cook until the seeds sizzle and turn a shade darker.",
+      "timer_minutes": 1
+    },
+    {
+      "body": "Add the rice and stir to coat in the ghee.",
+      "timer_minutes": 1
+    },
+    {
+      "body": "Pour in the water, add the salt and bring to a boil.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cover, turn the heat to very low and cook until the water is absorbed.",
+      "timer_minutes": 15
+    },
+    {
+      "body": "Take off the heat and rest, covered.",
+      "timer_minutes": 5
+    },
+    {
+      "body": "Fluff gently with a fork and serve.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "8c_scYUN5uc",
+    "step_starts": [
+      518,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

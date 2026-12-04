@@ -1,0 +1,156 @@
+{
+  "slug": "black-bean-tacos",
+  "cuisine": "mexican",
+  "title": "Crispy Black Bean Tacos",
+  "description": "Mashed black beans seasoned with cumin and chili, tucked into corn tortillas with creamy avocado and crunchy cabbage. A fast vegan weeknight dinner.",
+  "servings": 4,
+  "prep_minutes": 15,
+  "cook_minutes": 15,
+  "diet_tags": [
+    "vegetarian",
+    "vegan",
+    "gluten-free",
+    "dairy-free"
+  ],
+  "allergens": [],
+  "ingredients": [
+    {
+      "name": "vegetable oil",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "white onion",
+      "amount": 0.5,
+      "unit": "each",
+      "note": "finely chopped",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 2,
+      "unit": "clove",
+      "note": "minced",
+      "optional": false
+    },
+    {
+      "name": "canned black bean",
+      "amount": 2,
+      "unit": "can",
+      "note": "15 oz cans, drained and rinsed",
+      "optional": false
+    },
+    {
+      "name": "ground cumin",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "chili powder",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "water",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "lime",
+      "amount": 1,
+      "unit": "each",
+      "note": "juiced",
+      "optional": false
+    },
+    {
+      "name": "corn tortilla",
+      "amount": 8,
+      "unit": "each",
+      "note": "small",
+      "optional": false
+    },
+    {
+      "name": "avocado",
+      "amount": 2,
+      "unit": "each",
+      "note": "sliced",
+      "optional": false
+    },
+    {
+      "name": "green cabbage",
+      "amount": 1,
+      "unit": "cup",
+      "note": "finely shredded",
+      "optional": false
+    },
+    {
+      "name": "fresh cilantro",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": "chopped",
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Heat 1 tbsp of the oil in a skillet over medium heat.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cook the onion until soft and golden, about 5 minutes.",
+      "timer_minutes": 5
+    },
+    {
+      "body": "Stir in the garlic, cumin and chili powder and cook for 30 seconds until fragrant.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the beans, salt and water. Simmer for 5 minutes.",
+      "timer_minutes": 5
+    },
+    {
+      "body": "Mash about half the beans with a fork or potato masher, leaving the rest whole. Stir in half the lime juice.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Warm the tortillas in a dry skillet or directly over a gas flame, about 30 seconds per side.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Spoon the beans onto the tortillas.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Top with avocado, cabbage and cilantro, then drizzle with the remaining lime juice.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "4-x_eq-Rx2A",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

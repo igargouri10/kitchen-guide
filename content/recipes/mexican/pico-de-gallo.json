@@ -1,0 +1,104 @@
+{
+  "slug": "pico-de-gallo",
+  "cuisine": "mexican",
+  "title": "Pico de Gallo",
+  "description": "A fresh, chunky tomato salsa with onion, jalapeno, cilantro and lime. Serve with chips or spoon it over tacos and eggs.",
+  "servings": 4,
+  "prep_minutes": 15,
+  "cook_minutes": 0,
+  "diet_tags": [
+    "vegetarian",
+    "vegan",
+    "gluten-free",
+    "dairy-free"
+  ],
+  "allergens": [],
+  "ingredients": [
+    {
+      "name": "roma tomato",
+      "amount": 6,
+      "unit": "each",
+      "note": "seeded and diced",
+      "optional": false
+    },
+    {
+      "name": "white onion",
+      "amount": 0.5,
+      "unit": "each",
+      "note": "finely diced",
+      "optional": false
+    },
+    {
+      "name": "jalapeno",
+      "amount": 1,
+      "unit": "each",
+      "note": "seeded and minced",
+      "optional": false
+    },
+    {
+      "name": "fresh cilantro",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": "chopped",
+      "optional": false
+    },
+    {
+      "name": "lime",
+      "amount": 2,
+      "unit": "each",
+      "note": "juiced",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 1,
+      "unit": "clove",
+      "note": "minced",
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 0.75,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Dice the tomatoes, discarding the watery seeds, and place them in a bowl.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Rinse the diced onion under cold water for 10 seconds, then drain well to soften its bite.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the onion, jalapeno, garlic and cilantro to the tomatoes.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Pour in the lime juice and sprinkle with the salt. Stir to combine.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Let the salsa rest so the flavors blend.",
+      "timer_minutes": 15
+    },
+    {
+      "body": "Taste and add more salt or lime juice if needed. Serve within a day for the best texture.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "Vo4BDyZRR4Q",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "slug": "mexican-red-rice",
+  "cuisine": "mexican",
+  "title": "Mexican Red Rice",
+  "description": "Fluffy rice toasted in oil, then cooked in a tomato and garlic broth. The classic side for tacos, enchiladas and beans.",
+  "servings": 4,
+  "prep_minutes": 10,
+  "cook_minutes": 30,
+  "diet_tags": [
+    "vegetarian",
+    "vegan",
+    "gluten-free",
+    "dairy-free"
+  ],
+  "allergens": [],
+  "ingredients": [
+    {
+      "name": "roma tomato",
+      "amount": 2,
+      "unit": "each",
+      "note": "roughly chopped",
+      "optional": false
+    },
+    {
+      "name": "white onion",
+      "amount": 0.25,
+      "unit": "each",
+      "note": "roughly chopped",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 2,
+      "unit": "clove",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "vegetable oil",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "long-grain white rice",
+      "amount": 1.5,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "vegetable broth",
+      "amount": 2.5,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ground cumin",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "frozen peas and carrots",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": null,
+      "optional": true
+    },
+    {
+      "name": "fresh cilantro",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": "chopped",
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Blend the tomatoes, onion and garlic with 1/2 cup of the broth until smooth.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Heat the oil in a medium pot with a lid over medium heat.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the rice and stir often until it turns light golden.",
+      "timer_minutes": 5
+    },
+    {
+      "body": "Pour in the blended tomato mixture and cook, stirring, until most of the liquid is absorbed.",
+      "timer_minutes": 3
+    },
+    {
+      "body": "Add the remaining broth, cumin, salt and the peas and carrots if using. Bring to a boil.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Reduce the heat to low, cover tightly, and cook without lifting the lid.",
+      "timer_minutes": 18
+    },
+    {
+      "body": "Remove from the heat and let the rice steam, covered.",
+      "timer_minutes": 5
+    },
+    {
+      "body": "Fluff with a fork, sprinkle with cilantro and serve.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "cSrjdcLDblY",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

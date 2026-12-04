@@ -12,7 +12,9 @@ insert into app.user_prefs (user_id) values ('aaaaaaaa-0000-0000-0000-0000000000
 create function pg_temp.anon_leaks() returns text language plpgsql as $$
 declare t record; n bigint; leaks text := '';
 begin
-  for t in select tablename from pg_tables where schemaname = 'app' loop
+  -- public-read reference tables (recipes, cuisines, steps, ingredients) are readable by design
+  for t in select tablename from pg_tables where schemaname = 'app'
+             and tablename not in ('cuisines','recipes','recipe_steps','recipe_ingredients') loop
     begin
       set local role anon;
       execute format('select count(*) from app.%I', t.tablename) into n;
@@ -26,7 +28,7 @@ begin
   return leaks;
 end $$;
 
-select is(pg_temp.anon_leaks(), '', 'anon reads 0 rows (or is denied) on every app table');
+select is(pg_temp.anon_leaks(), '', 'anon reads 0 rows (or is denied) on every non-reference app table');
 
 set local role anon;
 select throws_ok($$ select * from app.user_prefs $$, '42501', null, 'anon denied on user_prefs');

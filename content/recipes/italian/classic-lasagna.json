@@ -1,0 +1,160 @@
+{
+  "slug": "classic-lasagna",
+  "cuisine": "italian",
+  "title": "Classic Lasagna",
+  "description": "Layers of meaty tomato sauce, ricotta and mozzarella between tender pasta sheets. Make it ahead for easy entertaining.",
+  "servings": 8,
+  "prep_minutes": 40,
+  "cook_minutes": 90,
+  "diet_tags": [],
+  "allergens": [
+    "wheat",
+    "milk",
+    "egg"
+  ],
+  "ingredients": [
+    {
+      "name": "ground beef",
+      "amount": 1,
+      "unit": "lb",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "yellow onion",
+      "amount": 1,
+      "unit": "each",
+      "note": "finely diced",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 4,
+      "unit": "clove",
+      "note": "minced",
+      "optional": false
+    },
+    {
+      "name": "marinara sauce",
+      "amount": 24,
+      "unit": "oz",
+      "note": "jar",
+      "optional": false
+    },
+    {
+      "name": "tomato paste",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "dried oregano",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "lasagna noodle",
+      "amount": 12,
+      "unit": "each",
+      "note": "dry",
+      "optional": false
+    },
+    {
+      "name": "ricotta cheese",
+      "amount": 15,
+      "unit": "oz",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "large egg",
+      "amount": 1,
+      "unit": "each",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "parmesan cheese",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": "grated",
+      "optional": false
+    },
+    {
+      "name": "mozzarella cheese",
+      "amount": 16,
+      "unit": "oz",
+      "note": "shredded",
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "fresh basil",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": "chopped",
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Cook the beef and onion in a large skillet over medium-high heat, breaking up the meat, until no pink remains and it reaches 71°C / 160°F.",
+      "timer_minutes": 10
+    },
+    {
+      "body": "Stir in the garlic, tomato paste and oregano, then add the marinara and simmer.",
+      "timer_minutes": 10
+    },
+    {
+      "body": "Boil the noodles in salted water for 2 minutes less than the package says, then drain and lay them flat on a sheet of oil-brushed foil.",
+      "timer_minutes": 8
+    },
+    {
+      "body": "Heat the oven to 190°C (375°F).",
+      "timer_minutes": null
+    },
+    {
+      "body": "Mix the ricotta, egg, half the parmesan, basil and salt in a bowl.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Spread a thin layer of meat sauce in a 9x13 inch baking dish. Add 3 noodles, 1/3 of the ricotta mix, 1/4 of the mozzarella and 1/4 of the remaining sauce. Repeat the layers twice.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Finish with the last noodles, sauce, mozzarella and parmesan. Cover with foil.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Bake covered, then uncover and bake until the top is bubbly and golden.",
+      "timer_minutes": 45
+    },
+    {
+      "body": "Rest for 15 minutes before slicing.",
+      "timer_minutes": 15
+    }
+  ],
+  "video": {
+    "yt_video_id": "JVluKqfXpp8",
+    "step_starts": [
+      124,
+      null,
+      null,
+      null,
+      243,
+      405,
+      null,
+      null,
+      null
+    ]
+  }
+}

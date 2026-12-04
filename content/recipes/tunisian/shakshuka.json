@@ -1,0 +1,157 @@
+{
+  "slug": "shakshuka",
+  "cuisine": "tunisian",
+  "title": "Shakshuka (Chakchouka)",
+  "description": "Eggs poached in a spicy, garlicky pepper and tomato sauce. Serve straight from the pan with crusty bread for scooping.",
+  "servings": 4,
+  "prep_minutes": 15,
+  "cook_minutes": 30,
+  "diet_tags": [
+    "vegetarian",
+    "gluten-free",
+    "dairy-free"
+  ],
+  "allergens": [
+    "egg"
+  ],
+  "ingredients": [
+    {
+      "name": "olive oil",
+      "amount": 3,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "yellow onion",
+      "amount": 1,
+      "unit": "each",
+      "note": "diced",
+      "optional": false
+    },
+    {
+      "name": "red bell pepper",
+      "amount": 2,
+      "unit": "each",
+      "note": "seeded and diced",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 4,
+      "unit": "clove",
+      "note": "minced",
+      "optional": false
+    },
+    {
+      "name": "tomato paste",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "harissa",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": "adjust to taste",
+      "optional": false
+    },
+    {
+      "name": "ground cumin",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "sweet paprika",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "canned crushed tomato",
+      "amount": 1,
+      "unit": "can",
+      "note": "28 oz can",
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "large egg",
+      "amount": 6,
+      "unit": "each",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "fresh parsley",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": "chopped",
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Heat the olive oil in a large, deep skillet over medium heat.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the onion and bell peppers. Cook, stirring now and then, until very soft.",
+      "timer_minutes": 10
+    },
+    {
+      "body": "Stir in the garlic, tomato paste, harissa, cumin and paprika. Cook for 1 minute until fragrant.",
+      "timer_minutes": 1
+    },
+    {
+      "body": "Pour in the crushed tomatoes, salt and black pepper. Simmer on medium-low until the sauce is thick and the oil rises to the edges.",
+      "timer_minutes": 15
+    },
+    {
+      "body": "Taste the sauce and add more salt or harissa if needed.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Use a spoon to make 6 small wells in the sauce. Crack one egg into each well.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cover the pan and cook on low until the egg whites are fully set and the yolks are as firm as you like.",
+      "timer_minutes": 6
+    },
+    {
+      "body": "Scatter the parsley on top and serve hot from the pan with bread.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "pf3If_Qfyd4",
+    "step_starts": [
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

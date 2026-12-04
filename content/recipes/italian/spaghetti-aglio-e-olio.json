@@ -1,0 +1,115 @@
+{
+  "slug": "spaghetti-aglio-e-olio",
+  "cuisine": "italian",
+  "title": "Spaghetti Aglio e Olio",
+  "description": "Spaghetti tossed in olive oil gently perfumed with garlic and chili. A pantry dinner that takes about twenty minutes.",
+  "servings": 4,
+  "prep_minutes": 10,
+  "cook_minutes": 15,
+  "diet_tags": [
+    "vegetarian",
+    "vegan",
+    "dairy-free"
+  ],
+  "allergens": [
+    "wheat"
+  ],
+  "ingredients": [
+    {
+      "name": "spaghetti",
+      "amount": 450,
+      "unit": "g",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "olive oil",
+      "amount": 0.5,
+      "unit": "cup",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 6,
+      "unit": "clove",
+      "note": "thinly sliced",
+      "optional": false
+    },
+    {
+      "name": "red pepper flakes",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": "for the pasta water",
+      "optional": false
+    },
+    {
+      "name": "fresh parsley",
+      "amount": 0.25,
+      "unit": "cup",
+      "note": "chopped",
+      "optional": false
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Bring a large pot of water to a boil and stir in the kosher salt.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the spaghetti and cook until just shy of tender, stirring now and then.",
+      "timer_minutes": 9
+    },
+    {
+      "body": "While the pasta cooks, pour the olive oil into a large cold skillet and add the sliced garlic.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Heat the skillet over medium-low and cook the garlic until pale gold and fragrant. Do not let it brown.",
+      "timer_minutes": 4
+    },
+    {
+      "body": "Stir in the red pepper flakes and remove the skillet from the heat.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Scoop out 1 cup of pasta water, then drain the spaghetti.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the spaghetti and 1/2 cup of the pasta water to the skillet and toss over medium heat until the oil turns glossy and clings to the noodles.",
+      "timer_minutes": 2
+    },
+    {
+      "body": "Stir in the parsley and black pepper, adding more pasta water if it looks dry. Serve right away.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "Hb5L3Qfd5xY",
+    "step_starts": [
+      133,
+      133,
+      185,
+      null,
+      null,
+      null,
+      433,
+      null
+    ]
+  }
+}

@@ -11,3 +11,6 @@ dev = ["pytest>=8", "responses>=0.25"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[tool.setuptools]
+py-modules = ["ingest_kroger", "load_recipes", "validate_recipes"]

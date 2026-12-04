@@ -1,0 +1,148 @@
+{
+  "slug": "kafteji",
+  "cuisine": "tunisian",
+  "title": "Kafteji",
+  "description": "Fried potatoes, peppers and zucchini chopped together and topped with fried eggs. A hearty Tunisian street-food plate.",
+  "servings": 4,
+  "prep_minutes": 15,
+  "cook_minutes": 30,
+  "diet_tags": [
+    "vegetarian",
+    "gluten-free",
+    "dairy-free"
+  ],
+  "allergens": [
+    "egg"
+  ],
+  "ingredients": [
+    {
+      "name": "vegetable oil",
+      "amount": 1,
+      "unit": "cup",
+      "note": "for frying",
+      "optional": false
+    },
+    {
+      "name": "russet potato",
+      "amount": 2,
+      "unit": "each",
+      "note": "peeled, cut in 1-inch cubes",
+      "optional": false
+    },
+    {
+      "name": "zucchini",
+      "amount": 2,
+      "unit": "each",
+      "note": "cut in 1-inch cubes",
+      "optional": false
+    },
+    {
+      "name": "green bell pepper",
+      "amount": 2,
+      "unit": "each",
+      "note": "cut in 1-inch pieces",
+      "optional": false
+    },
+    {
+      "name": "garlic",
+      "amount": 2,
+      "unit": "clove",
+      "note": "minced",
+      "optional": false
+    },
+    {
+      "name": "tomato paste",
+      "amount": 1,
+      "unit": "tbsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "harissa",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "ground caraway",
+      "amount": 0.5,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 1,
+      "unit": "tsp",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "large egg",
+      "amount": 4,
+      "unit": "each",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "lemon",
+      "amount": 1,
+      "unit": "each",
+      "note": "cut in wedges",
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Heat the oil in a large skillet over medium-high heat.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Fry the potatoes until golden and cooked through. Lift out and drain on paper towels.",
+      "timer_minutes": 12
+    },
+    {
+      "body": "Fry the peppers until blistered and soft, then drain.",
+      "timer_minutes": 6
+    },
+    {
+      "body": "Fry the zucchini until browned at the edges, then drain.",
+      "timer_minutes": 5
+    },
+    {
+      "body": "Pour off all but 1 tablespoon of oil from the skillet.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the garlic, tomato paste, harissa and caraway. Stir for 1 minute.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Return the fried vegetables to the pan with the salt. Toss, then chop roughly with a spatula.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Move the vegetables to a plate. Fry the eggs in the same pan until the whites are set.",
+      "timer_minutes": 3
+    },
+    {
+      "body": "Top the vegetables with the eggs and serve with lemon wedges.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "vVeC_9bE3mo",
+    "step_starts": [
+      41,
+      41,
+      41,
+      41,
+      null,
+      null,
+      223,
+      null,
+      293
+    ]
+  }
+}

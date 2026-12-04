@@ -1,0 +1,118 @@
+{
+  "slug": "spaghetti-carbonara",
+  "cuisine": "italian",
+  "title": "Spaghetti Carbonara",
+  "description": "Creamy Roman pasta made with eggs, cheese and crisp pancetta, with no cream at all. The heat of the noodles turns the eggs into a silky sauce.",
+  "servings": 4,
+  "prep_minutes": 10,
+  "cook_minutes": 20,
+  "diet_tags": [],
+  "allergens": [
+    "wheat",
+    "egg",
+    "milk"
+  ],
+  "ingredients": [
+    {
+      "name": "spaghetti",
+      "amount": 450,
+      "unit": "g",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "pancetta",
+      "amount": 170,
+      "unit": "g",
+      "note": "diced",
+      "optional": false
+    },
+    {
+      "name": "large egg",
+      "amount": 2,
+      "unit": "each",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "large egg yolk",
+      "amount": 2,
+      "unit": "each",
+      "note": null,
+      "optional": false
+    },
+    {
+      "name": "pecorino romano cheese",
+      "amount": 1,
+      "unit": "cup",
+      "note": "finely grated",
+      "optional": false
+    },
+    {
+      "name": "black pepper",
+      "amount": 1,
+      "unit": "tsp",
+      "note": "freshly ground",
+      "optional": false
+    },
+    {
+      "name": "kosher salt",
+      "amount": 2,
+      "unit": "tbsp",
+      "note": "for the pasta water",
+      "optional": false
+    }
+  ],
+  "steps": [
+    {
+      "body": "Bring a large pot of water to a boil and add the kosher salt.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cook the pancetta in a large skillet over medium heat until browned and crisp.",
+      "timer_minutes": 8
+    },
+    {
+      "body": "Turn off the heat under the skillet and leave the pancetta and its fat in the pan.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Whisk the whole eggs, yolks, pecorino and black pepper in a bowl until smooth.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Cook the spaghetti until al dente.",
+      "timer_minutes": 9
+    },
+    {
+      "body": "Reserve 1 cup of pasta water, then drain the spaghetti.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Add the hot spaghetti to the skillet and toss to coat it in the pancetta fat.",
+      "timer_minutes": null
+    },
+    {
+      "body": "Pour in the egg mixture off the heat and toss quickly, adding splashes of pasta water until the sauce is creamy and the eggs are cooked through to a thick, set sauce (at least 71°C / 160°F). If needed, warm the pan on low heat for a minute while stirring constantly.",
+      "timer_minutes": 2
+    },
+    {
+      "body": "Serve immediately with extra pecorino and pepper.",
+      "timer_minutes": null
+    }
+  ],
+  "video": {
+    "yt_video_id": "YIdq_U6e8rw",
+    "step_starts": [
+      null,
+      333,
+      null,
+      390,
+      564,
+      null,
+      704,
+      704,
+      928
+    ]
+  }
+}
