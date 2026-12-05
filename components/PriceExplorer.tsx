@@ -79,7 +79,7 @@ export default function PriceExplorer({ starters }: { starters: string[] }) {
           minQueryLength={2}
           value={product}
           onChange={choose}
-          emptySearchText="No product with that name in today's prices"
+          emptySearchText="No product with that name in our price data"
           width="100%"
         />
         <HStack gap={2} wrap="wrap" vAlign="center">
@@ -139,7 +139,7 @@ export default function PriceExplorer({ starters }: { starters: string[] }) {
                     </HStack>
                   ),
                 },
-                { key: "observed_date", header: "Checked" },
+                { key: "observed_date", header: "Last checked" },
               ]}
             />
           </Grid>

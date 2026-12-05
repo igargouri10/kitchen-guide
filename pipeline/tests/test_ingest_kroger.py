@@ -106,3 +106,18 @@ def test_401_refreshes_token_once_and_retries():
     assert client.fetch_products("milk", "L1", "ignored") == []
     assert client.token == "t2"
     assert responses.calls[-1].request.headers["Authorization"] == "Bearer t2"
+
+
+def test_banner_codes_map_to_store_names():
+    assert k.banner_name("KINGSOOPERS") == "King Soopers"
+    assert k.banner_name("HART") == "Harris Teeter"
+    assert k.banner_name("FRED") == "Fred Meyer"
+    assert k.banner_name("FRYS") == "Fry's"
+    assert k.banner_name("Metro Market") == "Metro Market"
+    assert k.banner_name(None) == "Kroger"
+    assert k.banner_name("NEWBANNER") == "Newbanner"
+
+
+def test_store_row_title_cases_city():
+    assert k.store_row({"locationId": "1", "address": {"city": "MILWAUKEE"}})["city"] == "Milwaukee"
+    assert k.store_row({"locationId": "1", "address": {}})["city"] is None

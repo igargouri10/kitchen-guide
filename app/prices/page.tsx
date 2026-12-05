@@ -7,14 +7,14 @@ import { STARTER_SEARCHES } from "@/lib/prices";
 
 export const metadata: Metadata = {
   title: "Grocery prices by state",
-  description: "Search a grocery item and see where in the U.S. it costs the least today.",
+  description: "Search a grocery item and see where in the U.S. it costs the least.",
 };
 
 export default function PricesPage() {
   return (
     <VStack gap={6}>
       <PageHeader title="Where is it cheapest?">
-        Search a grocery item to compare today’s shelf price across U.S. states. Prices are
+        Search a grocery item to compare its latest shelf price across U.S. states. Prices are
         collected every day from Kroger-family stores (Kroger, Ralphs, Fred Meyer, King Soopers and others).
       </PageHeader>
       <PriceExplorer starters={STARTER_SEARCHES} />
