@@ -9,9 +9,12 @@ import { Layout, LayoutContent } from "@astryxdesign/core/Layout";
 import { TopNav, TopNavHeading, TopNavItem } from "@astryxdesign/core/TopNav";
 import { VStack, HStack } from "@astryxdesign/core/Stack";
 import { Text } from "@astryxdesign/core/Text";
-import { themes, defaultThemeSlug } from "@/astryx-themes";
+import "@astryxdesign/theme-neutral/fonts.css";
+import { kitchenTheme } from "@/themes/built/kitchen.js";
+import "@/themes/built/kitchen.css";
 
 const NAV = [
+  { href: "/plan", label: "My week" },
   { href: "/recipes", label: "Recipes" },
   { href: "/pantry", label: "Cook from what I have" },
   { href: "/prices", label: "Grocery prices" },
@@ -20,7 +23,7 @@ const NAV = [
 export default function AppShell({ children }: { children: ReactNode }) {
   const path = usePathname() ?? "/";
   return (
-    <Theme theme={themes[defaultThemeSlug]}>
+    <Theme theme={kitchenTheme} mode="dark">
       <LinkProvider component={NextLink}>
         <a className="skip-link" href="#main">Skip to main content</a>
         <Layout

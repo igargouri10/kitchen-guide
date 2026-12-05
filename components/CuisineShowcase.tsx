@@ -1,0 +1,99 @@
+"use client";
+
+import { useState } from "react";
+import { Button } from "@astryxdesign/core/Button";
+import { IconButton } from "@astryxdesign/core/IconButton";
+import { Heading, Text } from "@astryxdesign/core/Text";
+import { HStack, VStack } from "@astryxdesign/core/Stack";
+import { Grid } from "@astryxdesign/core/Grid";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+export interface ShowcaseDish {
+  cuisine: string;
+  word: string;
+  bg: string;
+  ink: string;
+  slug: string;
+  title: string;
+  tagline: string;
+  minutes: number;
+  servings: number;
+  /** Ingredient cost per serving at today's prices, when enough of it could be priced. */
+  perServing: number | null;
+  ingredients: string[];
+}
+
+/**
+ * The front page's "menu": one full-bleed panel per cuisine with an oversized word, the
+ * signature dish and its ingredients laid around a plate. Switch with the numbers or arrows.
+ */
+export default function CuisineShowcase({ dishes }: { dishes: ShowcaseDish[] }) {
+  const [i, setI] = useState(0);
+  const d = dishes[i];
+  const go = (n: number) => setI((n + dishes.length) % dishes.length);
+
+  return (
+    <VStack as="section" aria-roledescription="carousel" aria-label="Signature dishes" gap={0}
+      style={{ background: d.bg, color: d.ink, borderRadius: "var(--radius-page)", overflow: "hidden", transition: "background 400ms ease" }}>
+      <VStack gap={6} padding={8}>
+        <Text as="p" type="display-1" color="inherit" aria-hidden
+          style={{ fontFamily: "var(--font-family-heading)", textTransform: "uppercase", fontSize: "clamp(4rem, 14vw, 11rem)", lineHeight: 0.85, opacity: 0.9, letterSpacing: "-0.01em" }}>
+          {d.word}
+        </Text>
+        <Grid columns={{ minWidth: 300 }} gap={8} align="center">
+          <VStack gap={4} aria-live="polite">
+            <Text type="label" color="inherit">0{i + 1} · {d.cuisine} signature</Text>
+            <Heading level={2} color="inherit">{d.tagline}</Heading>
+            <Text type="large" color="inherit">{d.title}</Text>
+            <Text type="label" color="inherit">
+              {d.minutes} min · serves {d.servings}{d.perServing !== null ? ` · about $${d.perServing.toFixed(2)} a serving` : ""}
+            </Text>
+            <HStack gap={3} wrap="wrap">
+              <Button label="Cook it" variant="primary" size="lg" href={`/recipes/${d.slug}`} />
+              <Button label="Plan my week" variant="secondary" size="lg" href="/plan/setup" />
+            </HStack>
+          </VStack>
+          <Plate dish={d} />
+        </Grid>
+        <HStack gap={2} vAlign="center" wrap="wrap">
+          <IconButton label="Previous cuisine" icon={<ChevronLeft />} variant="secondary" onClick={() => go(i - 1)} />
+          {dishes.map((x, n) => (
+            <Button key={x.cuisine} label={`0${n + 1} ${x.cuisine}`} size="sm"
+              variant={n === i ? "primary" : "ghost"} aria-current={n === i ? "true" : undefined} onClick={() => setI(n)} />
+          ))}
+          <IconButton label="Next cuisine" icon={<ChevronRight />} variant="secondary" onClick={() => go(i + 1)} />
+        </HStack>
+      </VStack>
+    </VStack>
+  );
+}
+
+/** A plate drawn in SVG, with the dish's main ingredients written around its rim. */
+function Plate({ dish }: { dish: ShowcaseDish }) {
+  const words = dish.ingredients.slice(0, 7).join("  ·  ").toUpperCase();
+  const id = `rim-${dish.slug}`;
+  return (
+    <svg viewBox="0 0 400 400" role="img" aria-label={`Main ingredients: ${dish.ingredients.slice(0, 7).join(", ")}`}
+      style={{ width: "100%", maxWidth: 420, height: "auto", justifySelf: "center" }}>
+      <defs>
+        <path id={id} d="M200,200 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0" />
+        <radialGradient id={`${id}-g`} cx="50%" cy="45%" r="60%">
+          <stop offset="0%" style={{ stopColor: "var(--color-background-muted)" }} />
+          <stop offset="100%" style={{ stopColor: "var(--color-background-body)" }} />
+        </radialGradient>
+      </defs>
+      <circle cx="200" cy="208" r="178" style={{ fill: "var(--color-shadow)" }} opacity="0.5" />
+      <circle cx="200" cy="200" r="178" fill={`url(#${id}-g)`} />
+      <circle cx="200" cy="200" r="128" fill="none" stroke="currentColor" strokeOpacity="0.25" />
+      <text style={{ fill: "currentColor", fontSize: 15, letterSpacing: 2, fontWeight: 600 }}>
+        <textPath href={`#${id}`} startOffset="0">{words}</textPath>
+      </text>
+      <text x="200" y="190" textAnchor="middle" style={{ fill: "currentColor", fontFamily: "var(--font-family-heading)", fontSize: 40, textTransform: "uppercase" }}>
+        {dish.minutes} min
+      </text>
+      <text x="200" y="226" textAnchor="middle" style={{ fill: "currentColor", fontSize: 15, opacity: 0.8 }}>
+        {dish.ingredients.length} ingredients
+      </text>
+    </svg>
+  );
+}
