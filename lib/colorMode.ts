@@ -16,10 +16,15 @@ function subscribeSystem(l: () => void) {
 
 /**
  * Light or dark: the visitor's own choice if they made one (kept in this browser),
- * otherwise their system setting. Dark on the server, matching the original design.
+ * otherwise their system setting.
  */
-export function useColorMode(): [ColorMode, (m: ColorMode) => void] {
+export function useColorMode(): { mode: ColorMode; themeMode: ColorMode | "system"; setMode: (m: ColorMode) => void } {
   const [chosen, setChosen] = useLocal<ColorMode | null>("kg.theme", parse, null);
   const systemDark = useSyncExternalStore(subscribeSystem, () => window.matchMedia(query).matches, () => true);
-  return [chosen ?? (systemDark ? "dark" : "light"), setChosen];
+  return {
+    mode: chosen ?? (systemDark ? "dark" : "light"),
+    // Until the visitor picks, let CSS follow the system setting: right on first paint, no flash.
+    themeMode: chosen ?? "system",
+    setMode: setChosen,
+  };
 }

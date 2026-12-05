@@ -25,10 +25,10 @@ const NAV = [
 
 export default function AppShell({ children }: { children: ReactNode }) {
   const path = usePathname() ?? "/";
-  const [mode, setMode] = useColorMode();
+  const { mode, themeMode, setMode } = useColorMode();
   const next = mode === "dark" ? "light" : "dark";
   return (
-    <Theme theme={kitchenTheme} mode={mode}>
+    <Theme theme={kitchenTheme} mode={themeMode}>
       <LinkProvider component={NextLink}>
         <a className="skip-link" href="#main">Skip to main content</a>
         <Layout
