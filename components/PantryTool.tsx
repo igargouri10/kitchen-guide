@@ -1,5 +1,6 @@
 "use client";
 
+import IngredientIcon from "@/components/IngredientIcon";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { Tokenizer } from "@astryxdesign/core/Tokenizer";
 import type { SearchableItem, SearchSource } from "@astryxdesign/core/Typeahead";
@@ -128,11 +129,19 @@ export default function PantryTool({ recipes }: { recipes: PantryRecipe[] }) {
                       <Text type="supporting" color="secondary">
                         {r.recipe.cuisine} · {r.recipe.minutes} min
                       </Text>
-                      <Text type="supporting">
-                        {r.missing.length === 0
-                          ? "You have everything."
-                          : `Still need: ${r.missing.join(", ")}`}
-                      </Text>
+                      {r.missing.length === 0 ? (
+                        <Text type="supporting">You have everything.</Text>
+                      ) : (
+                        <HStack gap={2} wrap="wrap" vAlign="center">
+                          <Text type="supporting">Still need:</Text>
+                          {r.missing.map((m, n) => (
+                            <HStack key={m} gap={1} vAlign="center">
+                              <IngredientIcon name={m} />
+                              <Text type="supporting">{m}{n < r.missing.length - 1 ? "," : ""}</Text>
+                            </HStack>
+                          ))}
+                        </HStack>
+                      )}
                     </VStack>
                   }
                   endContent={

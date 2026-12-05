@@ -18,6 +18,8 @@ for (const p of paths) {
   for (const v of violations) {
     failed = true;
     console.log(` - ${v.id}: ${v.help} (${v.nodes.length} node(s))`);
+    // Name each failing element, so the CI log says what to fix.
+    for (const n of v.nodes.slice(0, 15)) console.log(`     ${n.target.join(" ")} :: ${(n.any[0]?.message ?? n.failureSummary ?? "").replace(/\s+/g, " ").slice(0, 160)}`);
   }
   await page.close();
 }

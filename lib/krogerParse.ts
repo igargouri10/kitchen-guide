@@ -121,3 +121,23 @@ export function cleanTerm(q: string): string | null {
   const t = q.trim().toLowerCase().replace(/\s+/g, " ");
   return /^[a-z0-9 '&-]{2,40}$/.test(t) ? t : null;
 }
+
+// ------------------------------------------------------------------ pack sizes
+
+// Same rules as dbt/models/staging/stg_kroger__prices.sql: "16 oz", "1/2 gal", "12 ct".
+const SIZE = /^\s*(\d+(?:\.\d+)?)(?:\s*\/\s*(\d+))?\s*(fl\.?\s?oz|oz|lbs?|gal|qt|pt|ml|ltr|lt|l|kg|g|ct|count|each|dozen|dz)\b/;
+const FACTOR: Record<string, [number, "g" | "ml" | "each"]> = {
+  oz: [28.3495, "g"], lb: [453.592, "g"], lbs: [453.592, "g"], g: [1, "g"], kg: [1000, "g"],
+  gal: [3785.41, "ml"], qt: [946.353, "ml"], pt: [473.176, "ml"], ml: [1, "ml"], l: [1000, "ml"], lt: [1000, "ml"], ltr: [1000, "ml"],
+  ct: [1, "each"], count: [1, "each"], each: [1, "each"], dozen: [12, "each"], dz: [12, "each"],
+};
+
+/** A shelf size label in grams, millilitres or items; null when it can't be read. */
+export function parseSize(size: string | null): { qty: number; base: "g" | "ml" | "each" } | null {
+  const m = SIZE.exec((size ?? "").toLowerCase());
+  if (!m) return null;
+  const n = Number(m[1]) / (m[2] ? Number(m[2]) : 1);
+  const [f, base] = m[3].startsWith("fl") ? [29.5735, "ml" as const] : FACTOR[m[3]];
+  const qty = Math.round(n * f * 1000) / 1000;
+  return qty > 0 ? { qty, base } : null;
+}

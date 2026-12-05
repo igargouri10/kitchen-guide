@@ -15,6 +15,9 @@ import {
   AISLES, buildGroceryList, listTotal, money, needLabel, packLabel, scaleFor,
   type GroceryItem, type GroceryMap, type PlanRecipe, type PriceTable,
 } from "@/lib/plan";
+import { useStorePrices } from "@/lib/useStorePrices";
+import { pricedAt } from "./PlanView";
+import IngredientIcon from "@/components/IngredientIcon";
 import { useGroceries, usePantry, usePlan } from "@/lib/planStore";
 
 interface Props { recipes: PlanRecipe[]; table: PriceTable; map: GroceryMap }
@@ -28,8 +31,9 @@ function itemLine(i: GroceryItem): string {
   return "";
 }
 
-export default function GroceryList({ recipes, table, map }: Props) {
+export default function GroceryList({ recipes, table: baseTable, map }: Props) {
   const [plan] = usePlan();
+  const { table, status: shelf } = useStorePrices(plan?.prefs.store, plan?.prefs.state ?? "", baseTable, map);
   const [pantry] = usePantry();
   const [g, setG] = useGroceries();
   const [newItem, setNewItem] = useState("");
@@ -87,7 +91,7 @@ export default function GroceryList({ recipes, table, map }: Props) {
         <VStack gap={2}>
           <Text type="label" color="accent">This week</Text>
           <Heading level={1}>Shopping list</Heading>
-          <Text color="secondary">{done} of {ticks.length} done · about {money(listTotal(list))} at stores in {plan.prefs.state}</Text>
+          <Text color="secondary">{done} of {ticks.length} done · about {money(listTotal(list))} · {pricedAt(plan.prefs, shelf)}</Text>
         </VStack>
         <Button label={copied ? "Copied" : "Copy list"} icon={<Copy size={16} />} variant="secondary" onClick={copy} />
       </HStack>
@@ -100,9 +104,10 @@ export default function GroceryList({ recipes, table, map }: Props) {
         return (
           <Card key={a.value} padding={6}>
             <VStack gap={4}>
-              <Heading level={2}>{a.label}</Heading>
+              <HStack gap={3} vAlign="center"><IngredientIcon aisle={a.value} size="1.75rem" /><Heading level={2}>{a.label}</Heading></HStack>
               {items.map((i) => (
-                <HStack key={i.name} gap={4} vAlign="start" wrap="wrap">
+                <HStack key={i.name} gap={3} vAlign="start">
+                  <IngredientIcon name={i.name} aisle={i.aisle} size="1.5rem" />
                   <CheckboxInput label={`${i.name} · ${needLabel(i.need)}`} value={g.checked.includes(i.name)}
                     onChange={(on) => toggle(i.name, on)}
                     description={[i.product, itemLine(i), `For ${i.usedIn.join(", ")}`].filter(Boolean).join(" · ")} />

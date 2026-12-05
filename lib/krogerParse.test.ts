@@ -52,3 +52,19 @@ describe("helpers", () => {
     expect(cleanTerm("<script>")).toBeNull();
   });
 });
+
+describe("parseSize", () => {
+  it("reads shelf labels into base units", async () => {
+    const { parseSize } = await import("./krogerParse");
+    expect(parseSize("16 oz")).toEqual({ qty: 453.592, base: "g" });
+    expect(parseSize("1/2 gal")).toEqual({ qty: 1892.705, base: "ml" });
+    expect(parseSize("12.7 fl oz")).toEqual({ qty: 375.583, base: "ml" });
+    expect(parseSize("3 ct / 0.25 oz")).toEqual({ qty: 3, base: "each" });
+    expect(parseSize("1 dozen")).toEqual({ qty: 12, base: "each" });
+  });
+  it("gives up on labels it can't read", async () => {
+    const { parseSize } = await import("./krogerParse");
+    expect(parseSize("16 slices / 12 oz")).toBeNull();
+    expect(parseSize(null)).toBeNull();
+  });
+});

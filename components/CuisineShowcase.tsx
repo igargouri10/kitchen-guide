@@ -7,6 +7,8 @@ import { Heading, Text } from "@astryxdesign/core/Text";
 import { HStack, VStack } from "@astryxdesign/core/Stack";
 import { Grid } from "@astryxdesign/core/Grid";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Theme } from "@astryxdesign/core/theme";
+import { kitchenTheme } from "@/themes/built/kitchen.js";
 
 export interface ShowcaseDish {
   cuisine: string;
@@ -32,7 +34,9 @@ export default function CuisineShowcase({ dishes }: { dishes: ShowcaseDish[] }) 
   const d = dishes[i];
   const go = (n: number) => setI((n + dishes.length) % dishes.length);
 
+  // The panel keeps the dark theme in both color modes: its buttons sit on a deep cuisine color.
   return (
+    <Theme theme={kitchenTheme} mode="dark">
     <VStack as="section" aria-roledescription="carousel" aria-label="Signature dishes" gap={0}
       style={{ background: d.bg, color: d.ink, borderRadius: "var(--radius-page)", overflow: "hidden", transition: "background 400ms ease" }}>
       <VStack gap={6} padding={8}>
@@ -65,6 +69,7 @@ export default function CuisineShowcase({ dishes }: { dishes: ShowcaseDish[] }) 
         </HStack>
       </VStack>
     </VStack>
+    </Theme>
   );
 }
 
@@ -84,8 +89,9 @@ function Plate({ dish }: { dish: ShowcaseDish }) {
       <defs>
         <path id={id} d="M200,200 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0" />
         <radialGradient id={`${id}-g`} cx="50%" cy="45%" r="60%">
-          <stop offset="0%" style={{ stopColor: "var(--color-background-muted)" }} />
-          <stop offset="100%" style={{ stopColor: "var(--color-background-body)" }} />
+          {/* A dark plate in both color modes, so the light ink on it always reads. */}
+          <stop offset="0%" style={{ stopColor: "var(--color-on-light)", stopOpacity: 0.55 }} />
+          <stop offset="100%" style={{ stopColor: "var(--color-on-light)", stopOpacity: 0.85 }} />
         </radialGradient>
       </defs>
       <circle cx="200" cy="208" r="178" style={{ fill: "var(--color-shadow)" }} opacity="0.5" />

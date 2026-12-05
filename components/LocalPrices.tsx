@@ -16,6 +16,7 @@ import { Heading, Text } from "@astryxdesign/core/Text";
 import { HStack, VStack } from "@astryxdesign/core/Stack";
 import { MapPin, Search, Store } from "lucide-react";
 import { isObj, useLocal } from "@/lib/localStore";
+import IngredientIcon from "@/components/IngredientIcon";
 import type { LocalProduct, LocalStore } from "@/lib/krogerParse";
 
 export interface Place { zip: string; city: string; state: string }
@@ -95,13 +96,13 @@ export default function LocalPrices({ states }: { states: Array<[string, string]
           </SegmentedControl>
           <HStack gap={3} vAlign="end" wrap="wrap">
             {mode === "zip" ? (
-              <TextInput label="ZIP code" placeholder="e.g. 85004" value={zip}
+              <TextInput label="ZIP code" placeholder="e.g. 85004" width={220} value={zip}
                 onChange={(v) => setZip(v.replace(/\D/g, "").slice(0, 5))} onEnter={() => canFind && findStores()} />
             ) : (
               <>
-                <Selector label="State" placeholder="Choose a state" hasSearch value={st ?? undefined} onChange={(v) => setSt(v)}
+                <Selector label="State" placeholder="Choose a state" hasSearch width={220} value={st ?? undefined} onChange={(v) => setSt(v)}
                   options={states.map(([code, name]) => ({ value: code, label: name }))} />
-                <TextInput label="City" placeholder="e.g. Phoenix" value={city} onChange={setCity} onEnter={() => canFind && findStores()} />
+                <TextInput label="City" placeholder="e.g. Phoenix" width={220} value={city} onChange={setCity} onEnter={() => canFind && findStores()} />
               </>
             )}
             <Button label={finding ? "Finding stores…" : "Find stores"} variant="primary" isDisabled={!canFind || finding} onClick={findStores} />
@@ -144,7 +145,7 @@ export default function LocalPrices({ states }: { states: Array<[string, string]
                 <Button label="Compare prices" variant="primary" isDisabled={query.trim().length < 2 || searching} onClick={() => search(query)} />
               </HStack>
               <HStack gap={2} wrap="wrap">
-                {STARTERS.map((s) => <Button key={s} label={s} size="sm" variant="secondary" onClick={() => search(s)} />)}
+                {STARTERS.map((s) => <Button key={s} label={s} size="sm" variant="secondary" icon={<IngredientIcon name={s} />} onClick={() => search(s)} />)}
               </HStack>
             </VStack>
           </Card>

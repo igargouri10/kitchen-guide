@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -e pipeline -r dbt/requirements.txt
-      - name: "Ingest Kroger prices (capped: 1,500 calls/run, 9,000/day kill switch)"
+      - name: "Ingest Kroger prices (capped: 3,000 calls/run, 9,000/day kill switch)"
         env:
           KROGER_CLIENT_ID: ${{ secrets.KROGER_CLIENT_ID }}
           KROGER_CLIENT_SECRET: ${{ secrets.KROGER_CLIENT_SECRET }}

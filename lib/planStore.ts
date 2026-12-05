@@ -1,7 +1,7 @@
 "use client";
 
 import { isObj, useLocal } from "./localStore";
-import { MOODS, type Mood, type Prefs } from "./plan";
+import { MOODS, type Mood, type PlanStore, type Prefs } from "./plan";
 import type { Diet } from "./pantry";
 
 /* What the planner keeps in this browser: the answers, the week, the shopping ticks, cooking notes. */
@@ -39,7 +39,13 @@ export function parsePrefs(x: unknown): Prefs | null {
     moods: strings(x.moods, 3).filter((m): m is Mood => MOOD_SET.has(m as Mood)),
     diet: DIETS.includes(x.diet as Diet) ? (x.diet as Diet) : "any",
     hasOven: x.hasOven !== false,
+    store: parseStore(x.store),
   };
+}
+
+function parseStore(x: unknown): PlanStore | undefined {
+  if (!isObj(x) || typeof x.id !== "string" || !/^\d{8}$/.test(x.id)) return undefined;
+  return { id: x.id, banner: typeof x.banner === "string" ? x.banner.slice(0, 40) : "Kroger", name: typeof x.name === "string" ? x.name.slice(0, 80) : "" };
 }
 
 function parsePlan(x: unknown): SavedPlan | null {
