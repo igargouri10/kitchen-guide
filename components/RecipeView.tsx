@@ -12,6 +12,7 @@ import { HStack, VStack } from "@astryxdesign/core/Stack";
 import { Grid } from "@astryxdesign/core/Grid";
 import { Minus, Plus } from "lucide-react";
 import StepPlayer from "./StepPlayer";
+import CookedPanel from "./CookedPanel";
 import type { RecipeDetail } from "@/lib/recipes";
 import { displayText, formatQty, type UnitSystem } from "@/lib/units";
 
@@ -65,9 +66,18 @@ function ServingsField({ value, onChange }: { value: number; onChange: (n: numbe
   );
 }
 
+const noop = () => () => {};
+function readServes(): number | null {
+  const n = Number(new URLSearchParams(window.location.search).get("serves"));
+  return Number.isInteger(n) && n >= MIN_SERVINGS && n <= MAX_SERVINGS ? n : null;
+}
+
 export default function RecipeView({ recipe, allowVideo }: { recipe: RecipeDetail; allowVideo: boolean }) {
   const system = useSyncExternalStore(subscribe, readPref, () => "as-written" as UnitSystem);
-  const [servings, setServings] = useState(recipe.servings);
+  // The weekly plan links here with ?serves=N so the recipe opens scaled for the household.
+  const fromUrl = useSyncExternalStore(noop, readServes, () => null);
+  const [chosen, setServings] = useState<number | null>(null);
+  const servings = chosen ?? fromUrl ?? recipe.servings;
 
   const scale = servings / recipe.servings;
   const total = (recipe.prep_minutes ?? 0) + (recipe.cook_minutes ?? 0);
@@ -109,6 +119,7 @@ export default function RecipeView({ recipe, allowVideo }: { recipe: RecipeDetai
 
         <StepPlayer steps={recipe.steps} recipeTitle={recipe.title} allowVideo={allowVideo} />
       </Grid>
+      <CookedPanel slug={recipe.slug} title={recipe.title} />
     </VStack>
   );
 }
