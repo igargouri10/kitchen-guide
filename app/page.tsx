@@ -56,7 +56,7 @@ export default async function Home() {
               <StateTileMap productName={example.name}
                 prices={example.rows.map((r) => ({ state: r.region!, price: r.cheapest_price, label: usd.format(r.cheapest_price) }))} />
               <Text type="supporting" color="secondary">
-                Today’s price of {example.name} in each state we track. Darker means cheaper.
+                Latest price of {example.name} in each state we track. Darker means cheaper.
               </Text>
             </VStack>
           )}
@@ -105,7 +105,7 @@ export default async function Home() {
             </Text>
             {example ? (
               <Text type="supporting">
-                Today, {example.name}: {usd.format(example.low.cheapest_price)} in {example.low.region},{" "}
+                Latest check, {example.name}: {usd.format(example.low.cheapest_price)} in {example.low.region},{" "}
                 {usd.format(example.high.cheapest_price)} in {example.high.region}.
               </Text>
             ) : (

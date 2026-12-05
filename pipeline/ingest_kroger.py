@@ -132,6 +132,23 @@ def priced_products(products: Iterable[dict]) -> list[dict]:
     return out
 
 
+# Kroger's API returns banner codes ("KINGSOOPERS", "HART", "FRED"). Map them to the store
+# names shoppers know; unknown codes fall back to title case.
+BANNER_NAMES = {
+    "KROGER": "Kroger", "RALPHS": "Ralphs", "KINGSOOPERS": "King Soopers", "FRED": "Fred Meyer",
+    "FREDMEYER": "Fred Meyer", "SMITHS": "Smith's", "FRYS": "Fry's", "QFC": "QFC",
+    "HART": "Harris Teeter", "HARRISTEETER": "Harris Teeter", "PICKNSAVE": "Pick 'n Save",
+    "METRO MARKET": "Metro Market", "MARIANOS": "Mariano's", "DILLONS": "Dillons",
+    "BAKERS": "Baker's", "CITYMARKET": "City Market", "GERBES": "Gerbes", "JAYC": "JayC",
+    "PAYLESS": "Pay Less", "FOOD4LESS": "Food 4 Less", "FOODSCO": "Foods Co",
+}
+
+
+def banner_name(code: str | None) -> str:
+    key = (code or "KROGER").strip().upper()
+    return BANNER_NAMES.get(key) or BANNER_NAMES.get(key.replace(" ", "")) or key.title()
+
+
 def store_row(loc: dict) -> dict:
     addr = loc.get("address") or {}
     geo = loc.get("geolocation") or {}
@@ -139,8 +156,8 @@ def store_row(loc: dict) -> dict:
     return {
         "external_id": loc["locationId"],
         "chain": "kroger",
-        "banner": (loc.get("chain") or "KROGER").title(),
-        "city": addr.get("city"),
+        "banner": banner_name(loc.get("chain")),
+        "city": (addr.get("city") or "").strip().title() or None,
         "state": state if re.fullmatch(r"[A-Z]{2}", state) else None,
         "lat": geo.get("latitude"),
         "lon": geo.get("longitude"),
