@@ -9,6 +9,9 @@ import { Layout, LayoutContent } from "@astryxdesign/core/Layout";
 import { TopNav, TopNavHeading, TopNavItem } from "@astryxdesign/core/TopNav";
 import { VStack, HStack } from "@astryxdesign/core/Stack";
 import { Text } from "@astryxdesign/core/Text";
+import { IconButton } from "@astryxdesign/core/IconButton";
+import { Moon, Sun } from "lucide-react";
+import { useColorMode } from "@/lib/colorMode";
 import "@astryxdesign/theme-neutral/fonts.css";
 import { kitchenTheme } from "@/themes/built/kitchen.js";
 import "@/themes/built/kitchen.css";
@@ -22,8 +25,10 @@ const NAV = [
 
 export default function AppShell({ children }: { children: ReactNode }) {
   const path = usePathname() ?? "/";
+  const [mode, setMode] = useColorMode();
+  const next = mode === "dark" ? "light" : "dark";
   return (
-    <Theme theme={kitchenTheme} mode="dark">
+    <Theme theme={kitchenTheme} mode={mode}>
       <LinkProvider component={NextLink}>
         <a className="skip-link" href="#main">Skip to main content</a>
         <Layout
@@ -38,6 +43,10 @@ export default function AppShell({ children }: { children: ReactNode }) {
                 <TopNavItem key={n.href} label={n.label} href={n.href}
                   isSelected={path === n.href || path.startsWith(`${n.href}/`)} />
               ))}
+              endContent={
+                <IconButton label={`Switch to ${next} mode`} icon={mode === "dark" ? <Sun /> : <Moon />}
+                  variant="ghost" size="sm" onClick={() => setMode(next)} />
+              }
             />
           }
           content={

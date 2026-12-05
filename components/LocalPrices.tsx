@@ -16,6 +16,7 @@ import { Heading, Text } from "@astryxdesign/core/Text";
 import { HStack, VStack } from "@astryxdesign/core/Stack";
 import { MapPin, Search, Store } from "lucide-react";
 import { isObj, useLocal } from "@/lib/localStore";
+import IngredientIcon from "@/components/IngredientIcon";
 import type { LocalProduct, LocalStore } from "@/lib/krogerParse";
 
 export interface Place { zip: string; city: string; state: string }
@@ -144,7 +145,7 @@ export default function LocalPrices({ states }: { states: Array<[string, string]
                 <Button label="Compare prices" variant="primary" isDisabled={query.trim().length < 2 || searching} onClick={() => search(query)} />
               </HStack>
               <HStack gap={2} wrap="wrap">
-                {STARTERS.map((s) => <Button key={s} label={s} size="sm" variant="secondary" onClick={() => search(s)} />)}
+                {STARTERS.map((s) => <Button key={s} label={s} size="sm" variant="secondary" icon={<IngredientIcon name={s} />} onClick={() => search(s)} />)}
               </HStack>
             </VStack>
           </Card>

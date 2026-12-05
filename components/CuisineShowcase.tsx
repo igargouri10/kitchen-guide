@@ -84,8 +84,9 @@ function Plate({ dish }: { dish: ShowcaseDish }) {
       <defs>
         <path id={id} d="M200,200 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0" />
         <radialGradient id={`${id}-g`} cx="50%" cy="45%" r="60%">
-          <stop offset="0%" style={{ stopColor: "var(--color-background-muted)" }} />
-          <stop offset="100%" style={{ stopColor: "var(--color-background-body)" }} />
+          {/* A dark plate in both color modes, so the light ink on it always reads. */}
+          <stop offset="0%" style={{ stopColor: "var(--color-on-light)", stopOpacity: 0.55 }} />
+          <stop offset="100%" style={{ stopColor: "var(--color-on-light)", stopOpacity: 0.85 }} />
         </radialGradient>
       </defs>
       <circle cx="200" cy="208" r="178" style={{ fill: "var(--color-shadow)" }} opacity="0.5" />

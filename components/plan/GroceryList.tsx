@@ -17,6 +17,7 @@ import {
 } from "@/lib/plan";
 import { useStorePrices } from "@/lib/useStorePrices";
 import { pricedAt } from "./PlanView";
+import IngredientIcon from "@/components/IngredientIcon";
 import { useGroceries, usePantry, usePlan } from "@/lib/planStore";
 
 interface Props { recipes: PlanRecipe[]; table: PriceTable; map: GroceryMap }
@@ -103,9 +104,10 @@ export default function GroceryList({ recipes, table: baseTable, map }: Props) {
         return (
           <Card key={a.value} padding={6}>
             <VStack gap={4}>
-              <Heading level={2}>{a.label}</Heading>
+              <HStack gap={3} vAlign="center"><IngredientIcon aisle={a.value} size="1.75rem" /><Heading level={2}>{a.label}</Heading></HStack>
               {items.map((i) => (
-                <HStack key={i.name} gap={4} vAlign="start" wrap="wrap">
+                <HStack key={i.name} gap={3} vAlign="start">
+                  <IngredientIcon name={i.name} aisle={i.aisle} size="1.5rem" />
                   <CheckboxInput label={`${i.name} · ${needLabel(i.need)}`} value={g.checked.includes(i.name)}
                     onChange={(on) => toggle(i.name, on)}
                     description={[i.product, itemLine(i), `For ${i.usedIn.join(", ")}`].filter(Boolean).join(" · ")} />

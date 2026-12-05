@@ -1,5 +1,6 @@
 "use client";
 
+import IngredientIcon from "@/components/IngredientIcon";
 import { useState, useSyncExternalStore } from "react";
 import { NumberInput } from "@astryxdesign/core/NumberInput";
 import { IconButton } from "@astryxdesign/core/IconButton";
@@ -105,6 +106,7 @@ export default function RecipeView({ recipe, allowVideo }: { recipe: RecipeDetai
             <List density="compact">
               {recipe.ingredients.map((i) => (
                 <ListItem key={i.name}
+                  startContent={<IngredientIcon name={i.name} size="1.5rem" />}
                   label={<Text><Text weight="semibold">{displayText(formatQty(i, system, scale))}</Text> {i.name}</Text>}
                   description={i.note || i.optional
                     ? <Text type="supporting" color="secondary">{[i.note, i.optional ? "optional" : null].filter(Boolean).join(" · ")}</Text>
