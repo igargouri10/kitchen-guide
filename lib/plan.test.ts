@@ -84,6 +84,29 @@ describe("resolvePrice", () => {
   });
 });
 
+describe("withStorePrices", () => {
+  const store = { id: "01600587", banner: "Kroger", name: "Short North" };
+  it("uses the shopper's store over the state's cheapest, by UPC", async () => {
+    const { withStorePrices } = await import("./plan");
+    const map: GroceryMap = { ...MAP, "yellow onion": { ...MAP["yellow onion"], upc: "0001" }, saffron: { aisle: "spices", upc: "0002" } };
+    const t = withStorePrices(TABLE, map, "TX", {
+      "0001": { price: 3, sizeQty: 1361, sizeBase: "g" },
+      "0002": { price: 21.99, sizeQty: null, sizeBase: null },
+    }, store);
+    const onion = resolvePrice(map["yellow onion"], "TX", t)!;
+    expect(onion.price).toBe(3);
+    expect(onion.banner).toBe("Kroger");
+    expect(onion.isEstimate).toBe(false);
+    // An item with no readable pack size and no fallback size can't be priced.
+    expect(resolvePrice(map.saffron, "TX", t)).toBeNull();
+    // Other states are untouched.
+    expect(resolvePrice(map["yellow onion"], "OH", t)!.price).toBe(2.49);
+  });
+  it("converts brewed coffee to grounds with the entry's own ratio", () => {
+    expect(toProductUnit(355, "ml", null, { aisle: "oils", g_per_ml: 0.04 }, "g")).toBeCloseTo(14.2);
+  });
+});
+
 describe("buildGroceryList", () => {
   const meals = [
     { recipe: recipe("a"), scale: 1 },

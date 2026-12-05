@@ -16,6 +16,7 @@ import {
   DAYS, MOODS, buildGroceryList, generatePlan, listTotal, mealCost, money, recipeMoods, scaleFor, swapMeal,
   type GroceryMap, type PlanRecipe, type PriceTable,
 } from "@/lib/plan";
+import { useStorePrices } from "@/lib/useStorePrices";
 import { useCooked, useGroceries, usePantry, usePlan } from "@/lib/planStore";
 import { cuisineTone } from "@/lib/cuisineTone";
 
@@ -23,8 +24,9 @@ interface Props { recipes: PlanRecipe[]; table: PriceTable; map: GroceryMap }
 
 const MOOD_LABEL = Object.fromEntries(MOODS.map((m) => [m.value, m.label]));
 
-export default function PlanView({ recipes, table, map }: Props) {
+export default function PlanView({ recipes, table: baseTable, map }: Props) {
   const [plan, setPlan] = usePlan();
+  const { table, status: shelf } = useStorePrices(plan?.prefs.store, plan?.prefs.state ?? "", baseTable, map);
   const [pantry] = usePantry();
   const [groceries, setGroceries] = useGroceries();
   const [cooked] = useCooked();
@@ -74,7 +76,7 @@ export default function PlanView({ recipes, table, map }: Props) {
         <VStack gap={2}>
           <Text type="label" color="accent">Your week</Text>
           <Heading level={1}>{meals.length} dinners for {prefs.people} {prefs.people === 1 ? "person" : "people"}</Heading>
-          <Text color="secondary">Priced at Kroger-family stores in {prefs.state} (ZIP {prefs.zip}), with today’s shelf prices.</Text>
+          <Text color="secondary">{pricedAt(prefs, shelf)}</Text>
         </VStack>
         <HStack gap={2} wrap="wrap">
           <Button label="Rebuild plan" icon={<RefreshCw size={16} />} variant="secondary" onClick={rebuild} />
@@ -157,3 +159,11 @@ export default function PlanView({ recipes, table, map }: Props) {
     </VStack>
   );
 }
+
+/** Where the prices on this page come from, in words. */
+export function pricedAt(prefs: { state: string; zip: string; store?: { banner: string; name: string } }, shelf: string): string {
+  if (prefs.store && shelf === "ready") return `Priced at ${prefs.store.banner} ${prefs.store.name}, with today’s shelf prices.`;
+  if (prefs.store && shelf === "loading") return `Getting today’s prices at ${prefs.store.banner} ${prefs.store.name}…`;
+  return `Priced at Kroger-family stores in ${prefs.state} (ZIP ${prefs.zip}), with this morning’s prices.`;
+}
+

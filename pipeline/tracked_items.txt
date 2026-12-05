@@ -1,6 +1,7 @@
 # Staple search terms for the daily Kroger price job (one per line).
 # Each term = 1 products call per sampled store, first page only (up to PAGE_SIZE products).
-# 60 terms x 20 stores = 1,200 calls/day, well inside the 10,000/day quota.
+# 117 terms x 20 stores = ~2,360 calls/day, well inside the 10,000/day quota
+# (the site's live lookups share the same counter, capped at 7,000).
 milk
 eggs
 butter
@@ -61,3 +62,61 @@ soy sauce
 vinegar
 cumin
 coffee
+# Recipe ingredients the weekly planner prices (terms that find the product in content/grocery.json).
+active dry yeast
+american cheese slices
+bay leaves
+beef broth
+plain bread crumbs
+buttermilk
+capers
+chili powder
+chipotle peppers in adobo
+cinnamon sticks
+couscous
+baby bella mushrooms
+dijon mustard
+oregano leaves
+white cooking wine
+flank steak
+fresh basil
+fresh chives
+fresh mint
+parsley
+fresh rosemary
+fresh thyme
+frozen sweet corn
+garam masala
+golden raisins
+green cabbage
+anaheim pepper
+ground cardamom
+ground cinnamon
+ground coriander
+ground mustard
+ground turmeric
+harissa
+paprika
+ketchup
+ladyfingers
+lamb
+mascarpone
+mayonnaise
+monterey jack cheese
+pecorino romano
+pico de gallo
+crushed red pepper
+ricotta cheese
+saffron
+salsa verde
+sliced almonds
+sour cream
+spring roll wrappers
+baguette
+ground coffee
+sweetened condensed milk
+turnips
+vegetable broth
+whole chicken
+worcestershire sauce
+yellow corn meal

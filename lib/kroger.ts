@@ -16,7 +16,8 @@ const DAY = 86400;
 
 export class LookupUnavailable extends Error {}
 
-import { MAX_STORES, mergeOffers, parseProducts, parseStores, type LocalProduct, type LocalStore, type ParsedItem } from "./krogerParse";
+import { MAX_STORES, mergeOffers, parseProducts, parseSize, parseStores, type LocalProduct, type LocalStore, type ParsedItem } from "./krogerParse";
+import type { ShelfPrice } from "./plan";
 
 export { cleanTerm, type LocalProduct, type LocalStore, type StoreOffer } from "./krogerParse";
 
@@ -97,4 +98,24 @@ export async function searchNear(zip: string, term: string): Promise<{ stores: L
   }
   return { stores, products: mergeOffers(perStore).slice(0, 30) };
 }
+
+const BATCH = 50; // Kroger accepts up to 50 product ids per call
+
+/** Today's price at one store for every UPC asked for (3 calls for the whole grocery map). Cached a day. */
+export const storeShelf = unstable_cache(
+  async (storeId: string, upcs: string[]): Promise<Record<string, ShelfPrice>> => {
+    const out: Record<string, ShelfPrice> = {};
+    for (let i = 0; i < upcs.length; i += BATCH) {
+      const j = await krogerGet("/products", {
+        "filter.productId": upcs.slice(i, i + BATCH).join(","), "filter.locationId": storeId, "filter.limit": String(BATCH),
+      });
+      for (const p of parseProducts(Array.isArray(j.data) ? j.data : [])) {
+        const size = parseSize(p.size);
+        out[p.upc] = { price: p.price, sizeQty: size?.qty ?? null, sizeBase: size?.base ?? null };
+      }
+    }
+    return out;
+  },
+  ["kroger-store-shelf-v1"], { revalidate: DAY },
+);
 

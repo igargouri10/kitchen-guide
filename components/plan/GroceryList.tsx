@@ -15,6 +15,8 @@ import {
   AISLES, buildGroceryList, listTotal, money, needLabel, packLabel, scaleFor,
   type GroceryItem, type GroceryMap, type PlanRecipe, type PriceTable,
 } from "@/lib/plan";
+import { useStorePrices } from "@/lib/useStorePrices";
+import { pricedAt } from "./PlanView";
 import { useGroceries, usePantry, usePlan } from "@/lib/planStore";
 
 interface Props { recipes: PlanRecipe[]; table: PriceTable; map: GroceryMap }
@@ -28,8 +30,9 @@ function itemLine(i: GroceryItem): string {
   return "";
 }
 
-export default function GroceryList({ recipes, table, map }: Props) {
+export default function GroceryList({ recipes, table: baseTable, map }: Props) {
   const [plan] = usePlan();
+  const { table, status: shelf } = useStorePrices(plan?.prefs.store, plan?.prefs.state ?? "", baseTable, map);
   const [pantry] = usePantry();
   const [g, setG] = useGroceries();
   const [newItem, setNewItem] = useState("");
@@ -87,7 +90,7 @@ export default function GroceryList({ recipes, table, map }: Props) {
         <VStack gap={2}>
           <Text type="label" color="accent">This week</Text>
           <Heading level={1}>Shopping list</Heading>
-          <Text color="secondary">{done} of {ticks.length} done · about {money(listTotal(list))} at stores in {plan.prefs.state}</Text>
+          <Text color="secondary">{done} of {ticks.length} done · about {money(listTotal(list))} · {pricedAt(plan.prefs, shelf)}</Text>
         </VStack>
         <Button label={copied ? "Copied" : "Copy list"} icon={<Copy size={16} />} variant="secondary" onClick={copy} />
       </HStack>

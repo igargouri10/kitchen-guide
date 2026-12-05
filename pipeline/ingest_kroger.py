@@ -23,7 +23,7 @@ from typing import Callable, Iterable
 
 import requests
 
-MAX_CALLS_PER_RUN = 1500
+MAX_CALLS_PER_RUN = 3000
 MAX_PAGES = 5
 PAGE_SIZE = 50
 DAILY_CAP = 9000  # kill-switch ceiling, below Kroger's 10,000 product calls/day

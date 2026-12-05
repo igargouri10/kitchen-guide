@@ -34,7 +34,11 @@ export interface Prefs {
   moods: Mood[];
   diet: Diet;
   hasOven: boolean;
+  /** The Kroger-family store the list is priced at, when one was picked near the ZIP. */
+  store?: PlanStore;
 }
+
+export interface PlanStore { id: string; banner: string; name: string }
 
 export interface PlanIngredient {
   name: string;
@@ -70,6 +74,8 @@ export type PriceTable = Record<string, Record<string, PriceRow>>;
 export interface GroceryEntry {
   aisle: Aisle;
   product_id?: string;
+  /** Kroger UPC, used to look up today's price at the shopper's own store. */
+  upc?: string;
   product?: string;
   /** Grams in one recipe "each" (a clove, a can, an onion). */
   unit_g?: number;
@@ -78,6 +84,8 @@ export interface GroceryEntry {
   /** Pack size when the store data has none. */
   pack_qty?: number;
   pack_unit?: BaseUnit;
+  /** Grams of product per millilitre the recipe asks for, when not the ingredient's density (brewed coffee → grounds). */
+  g_per_ml?: number;
 }
 
 export type GroceryMap = Record<string, GroceryEntry>;
@@ -155,7 +163,7 @@ export function zipToState(zip: string): string | null {
 
 function toGrams(qty: number, base: BaseUnit, density: number | null, e: GroceryEntry): number | null {
   if (base === "g") return qty;
-  if (base === "ml") return qty * (density ?? 1);
+  if (base === "ml") return qty * (e.g_per_ml ?? density ?? 1);
   return e.unit_g ? qty * e.unit_g : null;
 }
 
@@ -165,7 +173,7 @@ export function toProductUnit(
 ): number | null {
   // Same unit and no size difference between a recipe "each" and a store "each".
   if (base === productBase && (base !== "each" || !e.unit_g || !e.item_g || e.unit_g === e.item_g)) return qty;
-  if (base === "ml" && productBase === "ml") return qty;
+  if (base === "ml" && productBase === "ml" && !e.g_per_ml) return qty;
   const g = toGrams(qty, base, density, e);
   if (g === null) return null;
   if (productBase === "g") return g;
@@ -181,10 +189,42 @@ export interface ResolvedPrice extends PriceRow {
   isEstimate: boolean;
 }
 
+/** The price-table key for an entry: its tracked product, else its UPC. */
+export function priceKey(e: GroceryEntry): string | null {
+  return e.product_id ?? (e.upc ? `upc:${e.upc}` : null);
+}
+
+/** Today's shelf price for one UPC at one store. */
+export interface ShelfPrice {
+  price: number;
+  /** Pack size in base units, parsed from the shelf label; null when unreadable. */
+  sizeQty: number | null;
+  sizeBase: BaseUnit | null;
+}
+
+/**
+ * The state table with the shopper's own store laid over it: every item the store prices
+ * today replaces the state's cheapest price for that item.
+ */
+export function withStorePrices(
+  table: PriceTable, map: GroceryMap, state: string, shelf: Record<string, ShelfPrice>, store: PlanStore,
+): PriceTable {
+  const out: PriceTable = { ...table };
+  for (const e of Object.values(map)) {
+    const key = priceKey(e);
+    const s = e.upc ? shelf[e.upc] : undefined;
+    if (!key || !s) continue;
+    const unit = s.sizeQty && s.sizeBase ? s.price / s.sizeQty : null;
+    out[key] = { ...out[key], [state]: { price: s.price, unitPrice: unit, base: unit ? s.sizeBase : null, banner: store.banner, city: store.name } };
+  }
+  return out;
+}
+
 /** The pack price for an ingredient in a state; falls back to the median of other states. */
 export function resolvePrice(e: GroceryEntry, state: string, table: PriceTable): ResolvedPrice | null {
-  if (!e.product_id) return null;
-  const rows = table[e.product_id];
+  const key = priceKey(e);
+  if (!key) return null;
+  const rows = table[key];
   if (!rows) return null;
   const pack = (r: PriceRow): { packQty: number; base: BaseUnit } | null => {
     if (r.unitPrice && r.base) return { packQty: r.price / r.unitPrice, base: r.base };

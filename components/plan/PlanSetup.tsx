@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@astryxdesign/core/Button";
 import { IconButton } from "@astryxdesign/core/IconButton";
@@ -16,7 +16,9 @@ import { Heading, Text } from "@astryxdesign/core/Text";
 import { HStack, VStack } from "@astryxdesign/core/Stack";
 import { ArrowLeft, Check, Flame, Leaf, Soup, Store, Timer, Users, Wallet } from "lucide-react";
 import CountField from "@/components/CountField";
-import { DAYS, MOODS, generatePlan, zipToState, type GroceryMap, type Mood, type PlanRecipe, type Prefs, type PriceTable } from "@/lib/plan";
+import { DAYS, MOODS, generatePlan, withStorePrices, zipToState, type GroceryMap, type Mood, type PlanRecipe, type PlanStore, type Prefs, type PriceTable } from "@/lib/plan";
+import { loadShelf } from "@/lib/useStorePrices";
+import type { LocalStore } from "@/lib/krogerParse";
 import { usePantry, usePlan } from "@/lib/planStore";
 import type { Diet } from "@/lib/pantry";
 
@@ -65,16 +67,25 @@ export default function PlanSetup({ recipes, table, map, stores }: Props) {
     budget: prefs.budget >= 10, moods: true, diet: true, kitchen: true, build: false,
   };
 
-  // The last step builds the week, saves it and opens it.
+  // The last step prices everything at the chosen store, builds the week, saves it and opens it.
   useEffect(() => {
     if (step !== "build") return;
-    const seed = Math.floor(Math.random() * 2 ** 31) + 1;
-    const plan = generatePlan(prefs, { recipes, table, map, have: new Set(pantry) }, seed);
-    const t = setTimeout(() => {
-      setPlan({ prefs, slugs: plan.slugs, seed, swaps: plan.slugs.map(() => 0), createdAt: new Date().toISOString() });
-      router.push("/plan");
-    }, 2600);
-    return () => clearTimeout(t);
+    let live = true;
+    const started = Date.now();
+    const priced = prefs.store
+      ? loadShelf(prefs.store.id).then((shelf) => withStorePrices(table, map, prefs.state, shelf, prefs.store!), () => table)
+      : Promise.resolve(table);
+    let t: ReturnType<typeof setTimeout> | undefined;
+    priced.then((tbl) => {
+      if (!live) return;
+      const seed = Math.floor(Math.random() * 2 ** 31) + 1;
+      const plan = generatePlan(prefs, { recipes, table: tbl, map, have: new Set(pantry) }, seed);
+      t = setTimeout(() => {
+        setPlan({ prefs, slugs: plan.slugs, seed, swaps: plan.slugs.map(() => 0), createdAt: new Date().toISOString() });
+        router.push("/plan");
+      }, Math.max(0, 2600 - (Date.now() - started)));
+    });
+    return () => { live = false; clearTimeout(t); };
   }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (step === "build") return <Building />;
@@ -89,14 +100,15 @@ export default function PlanSetup({ recipes, table, map, stores }: Props) {
         </HStack>
 
         {step === "zip" && (
-          <Question title="What’s your ZIP code?" hint="We use it to find the stores we track near you, so prices are local. It stays in this browser.">
+          <Question title="What’s your ZIP code?" hint="We use it to find the supermarkets near you, so prices are local. It stays in this browser.">
             <TextInput label="ZIP code" value={prefs.zip} placeholder="e.g. 45202" onEnter={() => canContinue.zip && next()}
-              onChange={(v) => { const zip = v.replace(/\D/g, "").slice(0, 5); set({ zip, state: zipToState(zip) ?? "" }); }}
+              onChange={(v) => { const zip = v.replace(/\D/g, "").slice(0, 5); set({ zip, state: zipToState(zip) ?? "", ...(zip !== prefs.zip ? { store: undefined } : {}) }); }}
               status={prefs.zip.length === 5 && !zipState ? { type: "error", message: "That doesn’t look like a U.S. ZIP code." } : undefined} />
           </Question>
         )}
 
-        {step === "stores" && <Stores state={prefs.state} zip={prefs.zip} stores={stores[prefs.state] ?? []} trackedStates={Object.keys(stores).length} />}
+        {step === "stores" && <Stores state={prefs.state} zip={prefs.zip} chosen={prefs.store} onChoose={(store) => set({ store })}
+          tracked={stores[prefs.state] ?? []} trackedStates={Object.keys(stores).length} />}
 
         {step === "people" && (
           <Question title="How many are you cooking for?" hint="Every recipe is scaled to this, and so is the shopping list.">
@@ -200,44 +212,73 @@ function Question({ title, hint, children }: { title: string; hint: string; chil
   );
 }
 
-/** "Finding stores…" for a moment, then the Kroger-family stores we track in that state. */
-function Stores({ state, zip, stores, trackedStates }: { state: string; zip: string; stores: Array<{ banner: string; city: string | null }>; trackedStates: number }) {
-  const [ready, setReady] = useState(false);
-  useEffect(() => { const t = setTimeout(() => setReady(true), 1400); return () => clearTimeout(t); }, []);
-  const sorted = useMemo(() => [...stores].sort((a, b) => a.banner.localeCompare(b.banner)), [stores]);
-  if (!ready) {
+interface StoresProps {
+  state: string;
+  zip: string;
+  chosen: PlanStore | undefined;
+  onChoose: (s: PlanStore | undefined) => void;
+  tracked: Array<{ banner: string; city: string | null }>;
+  trackedStates: number;
+}
+
+/** The Kroger-family stores near the ZIP; the shopper picks the one they use (the nearest by default). */
+function Stores({ state, zip, chosen, onChoose, tracked, trackedStates }: StoresProps) {
+  const [found, setFound] = useState<{ zip: string; stores: LocalStore[] | null } | null>(null);
+  useEffect(() => {
+    let live = true;
+    fetch(`/api/local/place?zip=${zip}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("unavailable"))))
+      .then((j: { stores: LocalStore[] }) => { if (live) setFound({ zip, stores: j.stores }); })
+      .catch(() => { if (live) setFound({ zip, stores: null }); });
+    return () => { live = false; };
+  }, [zip]);
+  const stores = found?.zip === zip ? found.stores : undefined;
+  const toPlan = (s: LocalStore): PlanStore => ({ id: s.id, banner: s.banner, name: s.name });
+  // Default to the nearest store once the list arrives.
+  useEffect(() => {
+    if (stores && stores.length > 0 && !stores.some((s) => s.id === chosen?.id)) onChoose(toPlan(stores[0]));
+    if (stores && stores.length === 0 && chosen) onChoose(undefined);
+  }, [stores]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (stores === undefined) {
     return (
       <VStack gap={4} hAlign="center">
         <Spinner size="xl" />
-        <Text role="status">Looking for stores near {zip}…</Text>
+        <Text role="status">Looking for supermarkets near {zip}…</Text>
       </VStack>
     );
   }
-  return (
-    <Question title={sorted.length ? "Your stores" : "No tracked stores nearby yet"}
-      hint={sorted.length
-        ? `We check shelf prices every morning at these Kroger-family stores in ${state}. Your list is priced at the cheapest of them.`
-        : `We track about 20 stores across ${trackedStates} states, none in ${state} yet. Your list will use typical prices from those states, marked as estimates.`}>
-      {sorted.length > 0 && (
-        <Grid columns={{ minWidth: 200 }} gap={3}>
-          {sorted.map((s) => (
-            <Card key={s.banner} padding={4} variant="muted">
-              <HStack gap={3} vAlign="center">
+  if (stores && stores.length > 0) {
+    return (
+      <Question title="Where do you shop?" hint="Your list is priced at this store, with today’s shelf prices. Nearest first.">
+        <Grid columns={{ minWidth: 220 }} gap={3}>
+          {stores.map((s) => (
+            <SelectableCard key={s.id} label={`${s.banner} ${s.name}`} isSelected={chosen?.id === s.id} padding={4}
+              onChange={() => onChoose(toPlan(s))}>
+              <HStack gap={3} vAlign="start">
                 <Store aria-hidden size={20} />
                 <VStack gap={0.5}>
-                  <Text weight="semibold">{s.banner}</Text>
-                  {s.city && <Text type="supporting" color="secondary">{s.city}, {state}</Text>}
+                  <Text weight="semibold">{s.banner} · {s.name}</Text>
+                  <Text type="supporting" color="secondary">{s.address}, {s.city}</Text>
                 </VStack>
               </HStack>
-            </Card>
+            </SelectableCard>
           ))}
         </Grid>
-      )}
+      </Question>
+    );
+  }
+  return (
+    <Question title="No Kroger-family store near you"
+      hint={tracked.length
+        ? `We couldn’t find one within 10 miles of ${zip}. Your list will use the prices we check every morning at stores elsewhere in ${state}.`
+        : `We couldn’t find one within 10 miles of ${zip}, and we don’t track stores in ${state} yet. Your list will use typical prices from ${trackedStates} other states, marked as estimates.`}>
+      {null}
     </Question>
   );
 }
 
-const BUILD_STEPS = ["Matching dinners to your diet, kitchen and mood", "Pricing every ingredient at your stores", "Putting together one shopping list"];
+const BUILD_STEPS = ["Pricing every ingredient at your store", "Matching dinners to your diet, kitchen and mood", "Putting together one shopping list"];
 
 function Building() {
   const [done, setDone] = useState(0);
