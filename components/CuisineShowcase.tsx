@@ -7,6 +7,8 @@ import { Heading, Text } from "@astryxdesign/core/Text";
 import { HStack, VStack } from "@astryxdesign/core/Stack";
 import { Grid } from "@astryxdesign/core/Grid";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Theme } from "@astryxdesign/core/theme";
+import { kitchenTheme } from "@/themes/built/kitchen.js";
 
 export interface ShowcaseDish {
   cuisine: string;
@@ -32,7 +34,9 @@ export default function CuisineShowcase({ dishes }: { dishes: ShowcaseDish[] }) 
   const d = dishes[i];
   const go = (n: number) => setI((n + dishes.length) % dishes.length);
 
+  // The panel keeps the dark theme in both color modes: its buttons sit on a deep cuisine color.
   return (
+    <Theme theme={kitchenTheme} mode="dark">
     <VStack as="section" aria-roledescription="carousel" aria-label="Signature dishes" gap={0}
       style={{ background: d.bg, color: d.ink, borderRadius: "var(--radius-page)", overflow: "hidden", transition: "background 400ms ease" }}>
       <VStack gap={6} padding={8}>
@@ -65,6 +69,7 @@ export default function CuisineShowcase({ dishes }: { dishes: ShowcaseDish[] }) 
         </HStack>
       </VStack>
     </VStack>
+    </Theme>
   );
 }
 
