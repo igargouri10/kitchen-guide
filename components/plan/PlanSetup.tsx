@@ -109,6 +109,7 @@ export default function PlanSetup({ recipes, table, map, stores }: Props) {
             <HStack gap={2} wrap="wrap">
               {DAYS.map((d, n) => (
                 <ToggleButton key={d} label={d} isPressed={prefs.days.includes(n)}
+                  icon={prefs.days.includes(n) ? <Check size={14} /> : undefined}
                   onPressedChange={(on) => set({ days: on ? [...prefs.days, n].sort() : prefs.days.filter((x) => x !== n) })}>
                   {d}
                 </ToggleButton>

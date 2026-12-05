@@ -75,15 +75,17 @@ const next = page.getByRole("button", { name: "Next step" });
 await next.click(); await wait(1200); await next.click();
 await wait(2500);
 
-// 4. Prices (33–45 s)
+// 4. Prices near you (33–45 s)
 await page.goto(BASE + "/prices", { waitUntil: "networkidle" });
-await cap("Where is it cheapest? Pick an item…");
-await wait(1500);
-await page.getByRole("button", { name: "whole milk" }).click();
-await page.waitForSelector("svg[role=img]");
+await cap("Where is it cheapest near you? Enter a ZIP code…");
+await page.getByLabel("ZIP code").fill("85004");
+await page.getByRole("button", { name: "Find stores" }).click();
+await page.getByRole("button", { name: "eggs" }).waitFor();
 await wait(800);
-await cap("…and compare its latest price state by state.");
-await glide(260);
+await page.getByRole("button", { name: "eggs" }).click();
+await page.getByRole("table").waitFor();
+await cap("…and compare what each supermarket nearby charges today.");
+await glide(420);
 await wait(4500);
 await cap("kitchen-guide.vercel.app · built with Python, dbt, PostgreSQL and Next.js");
 await wait(3000);

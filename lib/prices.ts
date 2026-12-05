@@ -45,6 +45,3 @@ export async function regionPrices(productId: string): Promise<RegionPrice[]> {
   if (error || !Array.isArray(data)) return [];
   return data as RegionPrice[];
 }
-
-/** Example searches shown before the user types; everyday staples people recognise. */
-export const STARTER_SEARCHES = ["bananas", "whole milk", "eggs", "white bread", "white rice", "olive oil"];

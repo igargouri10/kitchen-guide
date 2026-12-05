@@ -5,16 +5,12 @@ import { Grid } from "@astryxdesign/core/Grid";
 import { HStack, VStack } from "@astryxdesign/core/Stack";
 import { List, ListItem } from "@astryxdesign/core/List";
 import CuisineShowcase, { type ShowcaseDish } from "@/components/CuisineShowcase";
-import StateTileMap from "@/components/StateTileMap";
-import { regionPrices, searchProducts } from "@/lib/prices";
 import { GROCERY, getPlanRecipes, getPriceTable } from "@/lib/planData";
 import { mealCost } from "@/lib/plan";
 import { CUISINE_TONES } from "@/lib/cuisineTone";
 import { BASICS } from "@/lib/pantry";
 
 export const revalidate = 3600;
-
-const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
 // One signature dish per cuisine, with a line written for the front page.
 const SIGNATURES: Array<{ cuisine: keyof typeof CUISINE_TONES; slug: string; tagline: string }> = [
@@ -28,15 +24,6 @@ const SIGNATURES: Array<{ cuisine: keyof typeof CUISINE_TONES; slug: string; tag
 // Ohio has every item we track, so it is the reference for front-page prices.
 const REFERENCE_STATE = "OH";
 
-/** One real comparison from today’s data, so the front page shows the idea with a real number. */
-async function bananaExample() {
-  const [product] = await searchProducts("bananas", 5);
-  if (!product) return null;
-  const rows = (await regionPrices(product.product_id)).filter((r) => r.region);
-  if (rows.length < 2) return null;
-  return { name: product.name, rows };
-}
-
 const STEPS: Array<[string, string, string]> = [
   ["01", "Tell us about you", "ZIP code, how many people, which nights, your budget, mood and diet."],
   ["02", "Get your week", "Dinners that fit, each with its cost. Swap any night with one tap."],
@@ -44,7 +31,7 @@ const STEPS: Array<[string, string, string]> = [
 ];
 
 export default async function Home() {
-  const [recipes, table, example] = await Promise.all([getPlanRecipes(), getPriceTable(), bananaExample()]);
+  const [recipes, table] = await Promise.all([getPlanRecipes(), getPriceTable()]);
   const bySlug = new Map((recipes ?? []).map((r) => [r.slug, r]));
 
   const dishes: ShowcaseDish[] = SIGNATURES.flatMap((s) => {
@@ -91,29 +78,23 @@ export default async function Home() {
         </HStack>
       </VStack>
 
-      {example && (
-        <Card padding={8}>
-          <Grid columns={{ minWidth: 320 }} gap={8} align="center">
-            <VStack gap={3}>
-              <Text type="label" color="accent">Where it’s cheapest</Text>
-              <Heading level={2}>Real stores. Checked every morning.</Heading>
-              <Text color="secondary">
-                A daily job collects shelf prices from about 20 Kroger-family stores in 17 states, and sets aside
-                anything that looks like a mistake. Here is {example.name} today: darker means cheaper.
-              </Text>
-              <HStack gap={3}><Button label="Compare prices" href="/prices" /></HStack>
-            </VStack>
-            <StateTileMap productName={example.name}
-              prices={example.rows.map((r) => ({ state: r.region!, price: r.cheapest_price, label: usd.format(r.cheapest_price) }))} />
-          </Grid>
-        </Card>
-      )}
+      <Card padding={8}>
+        <VStack gap={3}>
+          <Text type="label" color="accent">Prices near you</Text>
+          <Heading level={2}>Same eggs. Different price down the street.</Heading>
+          <Text color="secondary">
+            Enter your ZIP code and compare what the supermarkets near you charge for any item today.
+            In Phoenix, one dozen-and-a-half of the same store-brand eggs ranged from $2.65 to $3.39 between two Fry’s stores.
+          </Text>
+          <HStack gap={3}><Button label="Compare prices near me" href="/prices" /></HStack>
+        </VStack>
+      </Card>
 
       <VStack gap={4}>
         <Heading level={2}>How it works</Heading>
         <List hasDividers>
           <ListItem label="Prices"
-            description={<Text type="supporting" color="secondary">Every day, a scheduled job asks the official Kroger API for the prices of everyday groceries at about 20 stores. Prices that look like mistakes, such as ten times the usual amount, are set aside before anything is shown.</Text>} />
+            description={<Text type="supporting" color="secondary">Every day, a scheduled job asks the official Kroger API for the prices of everyday groceries at about 20 stores. That daily data prices the weekly plan. The price comparison asks the same API live for the stores near your ZIP code.</Text>} />
           <ListItem label="Recipes"
             description={<Text type="supporting" color="secondary">The 50 recipes were written for this site. Every amount is stored once in grams or millilitres, then shown in the units you pick, scaled to your household.</Text>} />
           <ListItem label="Your data"

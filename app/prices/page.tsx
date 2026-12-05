@@ -2,27 +2,27 @@ import type { Metadata } from "next";
 import { VStack } from "@astryxdesign/core/Stack";
 import { Text } from "@astryxdesign/core/Text";
 import PageHeader from "@/components/PageHeader";
-import PriceExplorer from "@/components/PriceExplorer";
-import { STARTER_SEARCHES } from "@/lib/prices";
+import LocalPrices from "@/components/LocalPrices";
+import { STATES } from "@/lib/places";
 
 export const metadata: Metadata = {
-  title: "Grocery prices by state",
-  description: "Search a grocery item and see where in the U.S. it costs the least.",
+  title: "Grocery prices near you",
+  description: "Enter your ZIP code or city and compare grocery prices at the supermarkets near you.",
 };
 
 export default function PricesPage() {
   return (
     <VStack gap={6}>
-      <PageHeader title="Where is it cheapest?">
-        Search a grocery item to compare its latest shelf price across U.S. states. Prices are
-        collected every day from Kroger-family stores (Kroger, Ralphs, Fred Meyer, King Soopers and others).
+      <PageHeader title="Prices near you">
+        Enter your ZIP code, or pick your state and city. Then search any grocery item and see what
+        each supermarket near you charges for it today.
       </PageHeader>
-      <PriceExplorer starters={STARTER_SEARCHES} />
+      <LocalPrices states={STATES} />
       <Text type="supporting" color="secondary">
-        How to read this: we check about 20 stores, one in each Kroger-family market, so a state’s price
-        is what its sampled store charged, not an average for the whole state. States without a
-        sampled store are left blank. Prices that look like errors
-        (for example, ten times the usual price) are set aside automatically before they reach this page.
+        Prices come live from the Kroger Public API, so we can compare Kroger-family stores only (Kroger,
+        Fry’s, Ralphs, King Soopers, Smith’s, Fred Meyer, QFC, Harris Teeter, Food 4 Less and others).
+        Walmart, Target and other chains don’t offer their prices publicly. Your ZIP or city is used only to
+        find nearby stores and is remembered in this browser, not on our servers.
       </Text>
     </VStack>
   );

@@ -70,10 +70,16 @@ export default function CuisineShowcase({ dishes }: { dishes: ShowcaseDish[] }) 
 
 /** A plate drawn in SVG, with the dish's main ingredients written around its rim. */
 function Plate({ dish }: { dish: ShowcaseDish }) {
-  const words = dish.ingredients.slice(0, 7).join("  ·  ").toUpperCase();
+  // The rim fits about 64 characters at this size; add ingredients until it is full.
+  const shown: string[] = [];
+  for (const w of dish.ingredients) {
+    if ([...shown, w].join("  ·  ").length > 64) break;
+    shown.push(w);
+  }
+  const words = `${shown.join("  ·  ")}  ·  `.toUpperCase();
   const id = `rim-${dish.slug}`;
   return (
-    <svg viewBox="0 0 400 400" role="img" aria-label={`Main ingredients: ${dish.ingredients.slice(0, 7).join(", ")}`}
+    <svg viewBox="0 0 400 400" role="img" aria-label={`Main ingredients: ${shown.join(", ")}`}
       style={{ width: "100%", maxWidth: 420, height: "auto", justifySelf: "center" }}>
       <defs>
         <path id={id} d="M200,200 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0" />
