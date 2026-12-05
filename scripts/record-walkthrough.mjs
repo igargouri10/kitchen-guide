@@ -1,4 +1,4 @@
-// Records a ~45 s captioned walkthrough of the live site for the portfolio.
+// Records a ~60 s captioned walkthrough of the live site for the portfolio.
 // Usage: node scripts/record-walkthrough.mjs [baseUrl] [outDir]
 // Output: <outDir>/raw.webm (convert with ffmpeg; see the end of this file's log).
 import { chromium } from "playwright";
@@ -43,27 +43,44 @@ const glide = async (y, steps = 25) => {
   for (let i = 0; i < steps; i++) { await page.mouse.wheel(0, y / steps); await wait(30); }
 };
 
-// 1. Home (0–10 s)
+// 1. Home (0–8 s)
 await page.goto(BASE + "/", { waitUntil: "networkidle" });
-await cap("Kitchen Guide: cook from what you have, and see where groceries cost less.");
-await wait(4500);
-await page.mouse.move(820, 300, { steps: 20 }); // point at the map
-await cap("Real shelf prices, collected every day from about 20 Kroger-family stores. Darker = cheaper.");
-await wait(4500);
+await cap("Kitchen Guide plans a week of dinners and prices it at your own supermarket.");
+await wait(3500);
+await page.getByRole("button", { name: /02 Italian/ }).click();
+await wait(1500);
+await page.getByRole("button", { name: /03 Mexican/ }).click();
+await wait(2000);
 
-// 2. Pantry (10–21 s)
-await page.goto(BASE + "/pantry", { waitUntil: "networkidle" });
-await cap("Type what's in your kitchen…");
-await wait(1800);
-await page.getByRole("button", { name: "Try an example pantry" }).click();
-await wait(1200);
-await cap("…and recipes you can make come first, with exactly what's still missing.");
-await glide(300);
-await wait(4500);
-
-// 3. Recipe (21–33 s)
-await page.getByRole("link", { name: /Shakshuka/ }).first().click();
+// 2. Plan setup (8–24 s)
+await page.goto(BASE + "/plan/setup", { waitUntil: "networkidle" });
+await cap("Enter a ZIP code…");
+await page.getByLabel("ZIP code").fill("43210");
+await wait(900);
+const cont = () => page.getByRole("button", { name: /^(Continue|Build my week)$/ }).click();
+await cont();
+await page.getByText("Where do you shop?").waitFor();
+await cap("…pick the store you use. Prices are its own, today.");
+await wait(3200);
+await cap("Then a few quick questions: people, nights, budget, mood, diet.");
+for (let i = 0; i < 6; i++) { await cont(); await wait(900); }
+await cont(); // Build my week
+await page.waitForURL("**/plan", { timeout: 20000 });
 await page.waitForLoadState("networkidle");
+await cap("Your week: dinners that fit the budget, each with its cost. Swap any night.");
+await wait(2500);
+await glide(380);
+await wait(2500);
+
+// 3. Shopping list (24–32 s)
+await page.goto(BASE + "/plan/groceries", { waitUntil: "networkidle" });
+await cap("One shopping list, by aisle, with pack sizes and prices. Tick items off as you shop.");
+await wait(2000);
+await glide(450);
+await wait(3000);
+
+// 4. Recipe (32–44 s)
+await page.goto(BASE + "/recipes/shakshuka", { waitUntil: "networkidle" });
 await cap("Each recipe scales: type a number or tap − / +.");
 await wait(1500);
 const more = page.getByRole("button", { name: "One serving more" });
@@ -73,9 +90,9 @@ await cap("Switch between cups and grams, then cook one step at a time.");
 await wait(1500);
 const next = page.getByRole("button", { name: "Next step" });
 await next.click(); await wait(1200); await next.click();
-await wait(2500);
+await wait(2000);
 
-// 4. Prices near you (33–45 s)
+// 5. Prices near you (44–56 s)
 await page.goto(BASE + "/prices", { waitUntil: "networkidle" });
 await cap("Where is it cheapest near you? Enter a ZIP code…");
 await page.getByLabel("ZIP code").fill("85004");
@@ -86,9 +103,12 @@ await page.getByRole("button", { name: "eggs" }).click();
 await page.getByRole("table").waitFor();
 await cap("…and compare what each supermarket nearby charges today.");
 await glide(420);
-await wait(4500);
-await cap("kitchen-guide.vercel.app · built with Python, dbt, PostgreSQL and Next.js");
-await wait(3000);
+await wait(3500);
+
+// 6. Dark mode (56–60 s)
+await page.getByRole("button", { name: "Switch to dark mode" }).click();
+await cap("Light or dark. kitchen-guide.vercel.app · Python, dbt, PostgreSQL, Next.js");
+await wait(3500);
 
 await context.close();
 await browser.close();
