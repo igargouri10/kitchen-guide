@@ -193,6 +193,27 @@ def save_location(conn, loc: dict) -> None:
     conn.commit()
 
 
+def slim_payload(p: dict) -> dict:
+    """Keep only the fields dbt reads (stg_kroger__prices) plus brand.
+
+    Full Kroger product JSON is ~4 KB a row and filled the free 500 MB database
+    in under two weeks; this keeps about 300 bytes.
+    """
+    item = (p.get("items") or [{}])[0] or {}
+    inv = item.get("inventory") or {}
+    return {
+        "upc": p.get("upc"),
+        "description": p.get("description"),
+        "brand": p.get("brand"),
+        "items": [{
+            "price": item.get("price"),
+            "inventory": {"stockLevel": inv.get("stockLevel")} if inv else None,
+            "size": item.get("size"),
+            "soldBy": item.get("soldBy"),
+        }],
+    }
+
+
 def save_products(conn, location_id: str, term: str, products: list[dict],
                   ingest_date: dt.date) -> int:
     from psycopg.types.json import Jsonb
@@ -206,7 +227,7 @@ def save_products(conn, location_id: str, term: str, products: list[dict],
                on conflict (location_id, upc, ingest_date) do update
                  set payload = excluded.payload, search_term = excluded.search_term,
                      ingested_at = now()""",
-            [(ingest_date, location_id, p["upc"], term, Jsonb(p)) for p in rows])
+            [(ingest_date, location_id, p["upc"], term, Jsonb(slim_payload(p))) for p in rows])
         cur.executemany(
             """insert into marts.dim_product (upc, name, brand, size_text)
                values (%s, %s, %s, %s)
@@ -216,6 +237,25 @@ def save_products(conn, location_id: str, term: str, products: list[dict],
               ((p.get("items") or [{}])[0].get("size") or None)) for p in rows])
     conn.commit()
     return len(rows)
+
+
+# Raw rows older than this are deleted after each run. dbt rebuilds the price
+# history from raw.kroger_products, so this is also how far back the site's
+# prices go. ~35k rows/day; 14 days keeps the whole database well under the
+# Supabase free plan's 500 MB.
+RAW_RETENTION_DAYS = 14
+
+
+def prune_raw(conn, today: dt.date, keep_days: int = RAW_RETENTION_DAYS) -> int:
+    """Delete raw Kroger rows older than keep_days; returns rows deleted."""
+    if keep_days < 1:
+        raise ValueError("keep_days must be >= 1")
+    cutoff = today - dt.timedelta(days=keep_days)
+    with conn.cursor() as cur:
+        cur.execute("delete from raw.kroger_products where ingest_date < %s", (cutoff,))
+        deleted = cur.rowcount
+    conn.commit()
+    return deleted
 
 
 def start_run(conn) -> int:
@@ -313,6 +353,8 @@ def main(argv: list[str] | None = None) -> int:
             finish_run(conn, run_id, "failed", client.calls, 0, f"{type(e).__name__}: {e}")
             raise
         finish_run(conn, run_id, status, client.calls, rows)
+        pruned = prune_raw(conn, dt.datetime.now(dt.timezone.utc).date())
+    print(f"pruned {pruned} raw rows older than {RAW_RETENTION_DAYS} days")
     print(f"{status}: {rows} rows, {client.calls} API calls")
     return 1 if status == "failed" else 0
 

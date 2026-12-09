@@ -121,3 +121,53 @@ def test_banner_codes_map_to_store_names():
 def test_store_row_title_cases_city():
     assert k.store_row({"locationId": "1", "address": {"city": "MILWAUKEE"}})["city"] == "Milwaukee"
     assert k.store_row({"locationId": "1", "address": {}})["city"] is None
+
+
+def test_slim_payload_keeps_only_fields_dbt_reads():
+    full = {
+        "upc": "0001111041700", "description": "Kroger 2% Milk", "brand": "Kroger",
+        "images": [{"sizes": [{"url": "x" * 500}]}], "categories": ["Dairy"],
+        "aisleLocations": [{"description": "Dairy"}],
+        "items": [{"price": {"regular": 3.49, "promo": 2.99},
+                   "inventory": {"stockLevel": "HIGH"}, "size": "1/2 gal",
+                   "soldBy": "UNIT", "fulfillment": {"curbside": True}}],
+    }
+    slim = k.slim_payload(full)
+    assert slim == {
+        "upc": "0001111041700", "description": "Kroger 2% Milk", "brand": "Kroger",
+        "items": [{"price": {"regular": 3.49, "promo": 2.99},
+                   "inventory": {"stockLevel": "HIGH"}, "size": "1/2 gal", "soldBy": "UNIT"}],
+    }
+
+
+def test_slim_payload_handles_missing_items():
+    assert k.slim_payload({"upc": "1"})["items"][0]["price"] is None
+
+
+class _Cur:
+    def __init__(self, log): self.log, self.rowcount = log, 7
+    def __enter__(self): return self
+    def __exit__(self, *a): return False
+    def execute(self, sql, params): self.log.append((sql, params))
+
+
+class _Conn:
+    def __init__(self): self.log, self.committed = [], False
+    def cursor(self): return _Cur(self.log)
+    def commit(self): self.committed = True
+
+
+def test_prune_raw_deletes_before_cutoff():
+    import datetime as dt
+    conn = _Conn()
+    assert k.prune_raw(conn, dt.date(2026, 12, 20), keep_days=14) == 7
+    sql, params = conn.log[0]
+    assert "delete from raw.kroger_products where ingest_date < %s" in sql
+    assert params == (dt.date(2026, 12, 6),)
+    assert conn.committed
+
+
+def test_prune_raw_refuses_zero_days():
+    import datetime as dt
+    with pytest.raises(ValueError):
+        k.prune_raw(_Conn(), dt.date(2026, 12, 20), keep_days=0)
