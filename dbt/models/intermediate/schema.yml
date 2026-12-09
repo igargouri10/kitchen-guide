@@ -1,5 +1,31 @@
 version: 2
 models:
+  - name: int_kroger_observations
+    columns:
+      - name: price_id
+        tests: [not_null, unique]
+  - name: int_receipt_trust
+    description: Every confirmed receipt line with its crowd-trust verdict (design 3.4).
+    columns:
+      - name: line_id
+        tests: [not_null, unique]
+      - name: product_id
+        tests:
+          - not_null
+          - relationships: {arguments: {to: "source('marts', 'dim_product')", field: id}}
+      - name: store_id
+        tests:
+          - not_null
+          - relationships: {arguments: {to: "source('marts', 'dim_store')", field: id}}
+      - name: price
+        tests: [not_null, positive]
+      - name: receipt_rank_today
+        tests: [not_null, positive]
+      - name: trust_reason
+        tests:
+          - accepted_values: {arguments: {values: ['two_users', 'user_plus_kroger']}}
+      - name: is_trusted
+        tests: [not_null]
   - name: int_price_observations
     columns:
       - name: price_id
@@ -16,8 +42,7 @@ models:
         tests:
           - accepted_values: {arguments: {values: ['kroger_api', 'receipt']}}
       - name: chain
-        tests:
-          - accepted_values: {arguments: {values: ['kroger']}}
+        tests: [not_null]
   - name: int_price_flags
     columns:
       - name: price_id

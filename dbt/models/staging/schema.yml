@@ -20,3 +20,14 @@ models:
               arguments:
                 values: ['HIGH', 'LOW', 'TEMPORARILY_OUT_OF_STOCK']
               config: {severity: warn}
+  - name: stg_receipts__lines
+    description: Confirmed, product-matched receipt lines with store chain and region.
+    columns:
+      - name: line_id
+        tests: [not_null, unique]
+      - name: user_id
+        tests: [not_null]
+      - name: price
+        tests:
+          - not_null
+          - between: {arguments: {min_value: 0.01, max_value: 2000}}

@@ -18,6 +18,12 @@ export default function Terms() {
         Recipes list common allergens, but always check the labels of what you buy. Kitchen Guide is not
         affiliated with Kroger or any store. There are no payments and no fees.
       </Text>
+      <Text as="p">
+        Accounts are optional and only needed to upload receipts. Kitchen Guide is not directed to children:
+        you must be 13 or older to create an account. Upload only your own receipts, and none that show
+        card numbers or other sensitive details. Prices you submit may be combined with other shoppers&apos;
+        prices and shown without your name. You can download your data or delete your account at any time.
+      </Text>
     </VStack>
   );
 }

@@ -270,6 +270,10 @@
       "otp_length": 8,
       // Number of seconds before the email OTP expires (defaults to 1 hour).
       "otp_expiry": 3600,
+      "template": {
+        "magic_link": { "subject": "Your Kitchen Guide sign-in code", "content_path": "./supabase/templates/magic_link.html" },
+        "confirmation": { "subject": "Your Kitchen Guide sign-in code", "content_path": "./supabase/templates/confirmation.html" }
+      },
 
       // Use a production-ready SMTP server
       // "smtp": {
