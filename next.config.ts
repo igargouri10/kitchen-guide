@@ -22,7 +22,7 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  ["img-src 'self' data: blob: https://i.ytimg.com https://www.kroger.com", ...sb.http].join(" "),
+  ["img-src 'self' data: blob: https://i.ytimg.com https://www.kroger.com https://images.openfoodfacts.org", ...sb.http].join(" "),
   "font-src 'self'",
   ["connect-src 'self'", ...sb.http, ...(isDev ? sb.ws : sb.ws.filter((w) => w.startsWith("wss")))].join(" "),
   "frame-src https://www.youtube-nocookie.com https://www.youtube.com",

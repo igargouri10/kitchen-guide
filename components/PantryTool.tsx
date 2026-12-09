@@ -12,6 +12,8 @@ import { Button } from "@astryxdesign/core/Button";
 import { Card } from "@astryxdesign/core/Card";
 import { Heading, Text } from "@astryxdesign/core/Text";
 import { HStack, VStack } from "@astryxdesign/core/Stack";
+import BarcodeScanner from "@/components/BarcodeScanner";
+import { QTY_KEY, addQty, parseQty, type Qty } from "@/lib/pantryQty";
 import { BASICS, ingredientVocabulary, rankRecipes, type Diet, type PantryRecipe } from "@/lib/pantry";
 
 const DIETS: Array<{ value: Diet; label: string }> = [
@@ -55,6 +57,21 @@ function subscribe(l: () => void) {
   return () => { listeners.delete(l); window.removeEventListener("storage", l); };
 }
 
+// Package counts from barcode adds: same idea, a second small localStorage key.
+const NO_QTY: Qty = {};
+let qtyCache: { raw: string | null; qty: Qty } = { raw: null, qty: NO_QTY };
+function readQty(): Qty {
+  let raw: string | null = null;
+  try { raw = localStorage.getItem(QTY_KEY); } catch { /* storage blocked */ }
+  if (raw === qtyCache.raw) return qtyCache.qty;
+  qtyCache = { raw, qty: raw ? parseQty(raw) : NO_QTY };
+  return qtyCache.qty;
+}
+function writeQty(qty: Qty) {
+  try { localStorage.setItem(QTY_KEY, JSON.stringify(qty)); } catch { /* storage blocked */ }
+  listeners.forEach((l) => l());
+}
+
 export default function PantryTool({ recipes }: { recipes: PantryRecipe[] }) {
   const vocab = useMemo(() => ingredientVocabulary(recipes).filter((n) => !BASICS.has(n)), [recipes]);
   const source = useMemo<SearchSource<SearchableItem>>(() => ({
@@ -69,7 +86,22 @@ export default function PantryTool({ recipes }: { recipes: PantryRecipe[] }) {
 
   const saved = useSyncExternalStore(subscribe, readSaved, () => EMPTY);
   const pantry = useMemo(() => saved.filter((n) => vocab.includes(n)).map(item), [saved, vocab]);
-  const setPantry = (items: SearchableItem[]) => writeSaved(items.map((p) => p.id));
+  const setPantry = (items: SearchableItem[]) => {
+    const keep = new Set(items.map((p) => p.id));
+    // Forget package counts for anything the user removed.
+    if (Object.keys(readQty()).some((k) => !keep.has(k))) {
+      writeQty(Object.fromEntries(Object.entries(readQty()).filter(([k]) => keep.has(k))));
+    }
+    writeSaved(items.map((p) => p.id));
+  };
+  const qty = useSyncExternalStore(subscribe, readQty, () => NO_QTY);
+  const [added, setAdded] = useState<string | null>(null);
+  const addScanned = (name: string, n: number) => {
+    if (!saved.includes(name)) writeSaved([...saved, name]);
+    writeQty(addQty(qty, name, n));
+    setAdded(`Added ${n} × ${name} to your pantry.`);
+  };
+  const counted = pantry.filter((p) => qty[p.id]);
   const [assumeBasics, setAssumeBasics] = useState(true);
   const [diet, setDiet] = useState<Diet>("any");
 
@@ -95,11 +127,18 @@ export default function PantryTool({ recipes }: { recipes: PantryRecipe[] }) {
           />
           <HStack gap={4} wrap="wrap" vAlign="center">
             <Switch label="I have salt, pepper, water and cooking oil" value={assumeBasics} onChange={setAssumeBasics} />
+            <BarcodeScanner ingredients={vocab} onAdd={addScanned} />
             {pantry.length === 0 && (
               <Button label="Try an example pantry" variant="secondary" size="sm"
                 onClick={() => setPantry(EXAMPLE.filter((n) => vocab.includes(n)).map(item))} />
             )}
           </HStack>
+          {added && <Text type="supporting" role="status">{added}</Text>}
+          {counted.length > 0 && (
+            <Text type="supporting" color="secondary">
+              Packages you scanned: {counted.map((p) => `${qty[p.id]} × ${p.id}`).join(", ")}
+            </Text>
+          )}
           <SegmentedControl label="Diet" value={diet} onChange={(v: string) => setDiet(v as Diet)}>
             {DIETS.map((d) => <SegmentedControlItem key={d.value} value={d.value} label={d.label} />)}
           </SegmentedControl>
