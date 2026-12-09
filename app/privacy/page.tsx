@@ -79,7 +79,9 @@ export default function Privacy() {
           to Kroger. When you scan or type a barcode, the number is sent from our server to Open Food Facts
           (data under the ODbL license) and, if that has nothing, to USDA FoodData Central. The camera image
           never leaves your device, and we don&apos;t store lookups. Recipe videos are embedded from YouTube
-          (privacy-enhanced mode).
+          (privacy-enhanced mode). If you use &quot;Find more recipes online&quot;, your search words go from our
+          server to Spoonacular, which returns recipe titles, pictures and links; we keep them only briefly in a
+          server cache and never in our database or tied to you.
         </Text>
       </VStack>
     </VStack>

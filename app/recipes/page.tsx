@@ -4,6 +4,7 @@ import { VStack, HStack } from "@astryxdesign/core/Stack";
 import { Token } from "@astryxdesign/core/Token";
 import { List, ListItem } from "@astryxdesign/core/List";
 import PageHeader from "@/components/PageHeader";
+import OnlineRecipeSearch from "@/components/OnlineRecipeSearch";
 import { getCuisineSections, totalMinutes } from "@/lib/recipes";
 
 export const revalidate = 3600;
@@ -23,6 +24,7 @@ export default async function RecipesPage() {
         <>
           <HStack gap={2} wrap="wrap" role="navigation" aria-label="Cuisines">
             {sections.map((c) => <Token key={c.slug} label={c.name} href={`#${c.slug}`} />)}
+            <Token label="Find more online" href="#online" />
           </HStack>
           {sections.map((c) => (
             <section key={c.slug} id={c.slug} aria-label={c.name}>
@@ -45,6 +47,7 @@ export default async function RecipesPage() {
           ))}
         </>
       )}
+      <OnlineRecipeSearch />
     </VStack>
   );
 }
