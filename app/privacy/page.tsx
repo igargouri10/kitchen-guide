@@ -29,7 +29,9 @@ export default function Privacy() {
         <Heading level={2}>Services we use</Heading>
         <Text as="p">
           Vercel hosts the site and Supabase hosts the database. Prices come from the Kroger Public API;
-          your searches are not sent to Kroger.
+          your searches are not sent to Kroger. When you scan or type a barcode, the number is sent from
+          our server to Open Food Facts (data under the ODbL license) and, if that has nothing, to USDA
+          FoodData Central. The camera image never leaves your device, and we don&apos;t store lookups.
         </Text>
       </VStack>
     </VStack>

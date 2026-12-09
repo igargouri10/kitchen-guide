@@ -16,6 +16,8 @@
     "@astryxdesign/theme-neutral": "0.7.17",
     "@stylexjs/stylex": "0.19.2",
     "@supabase/supabase-js": "^2.120.0",
+    "@zxing/browser": "^0.2.1",
+    "@zxing/library": "^0.23.0",
     "lucide-react": "1.85.0",
     "next": "16.4.6",
     "react": "19.3.0",
