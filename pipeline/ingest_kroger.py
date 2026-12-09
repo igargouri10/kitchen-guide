@@ -193,6 +193,27 @@ def save_location(conn, loc: dict) -> None:
     conn.commit()
 
 
+def slim_payload(p: dict) -> dict:
+    """Keep only the fields dbt reads (stg_kroger__prices) plus brand.
+
+    Full Kroger product JSON is ~4 KB a row and filled the free 500 MB database
+    in under two weeks; this keeps about 300 bytes.
+    """
+    item = (p.get("items") or [{}])[0] or {}
+    inv = item.get("inventory") or {}
+    return {
+        "upc": p.get("upc"),
+        "description": p.get("description"),
+        "brand": p.get("brand"),
+        "items": [{
+            "price": item.get("price"),
+            "inventory": {"stockLevel": inv.get("stockLevel")} if inv else None,
+            "size": item.get("size"),
+            "soldBy": item.get("soldBy"),
+        }],
+    }
+
+
 def save_products(conn, location_id: str, term: str, products: list[dict],
                   ingest_date: dt.date) -> int:
     from psycopg.types.json import Jsonb
@@ -206,7 +227,7 @@ def save_products(conn, location_id: str, term: str, products: list[dict],
                on conflict (location_id, upc, ingest_date) do update
                  set payload = excluded.payload, search_term = excluded.search_term,
                      ingested_at = now()""",
-            [(ingest_date, location_id, p["upc"], term, Jsonb(p)) for p in rows])
+            [(ingest_date, location_id, p["upc"], term, Jsonb(slim_payload(p))) for p in rows])
         cur.executemany(
             """insert into marts.dim_product (upc, name, brand, size_text)
                values (%s, %s, %s, %s)

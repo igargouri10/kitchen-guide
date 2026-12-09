@@ -121,3 +121,24 @@ def test_banner_codes_map_to_store_names():
 def test_store_row_title_cases_city():
     assert k.store_row({"locationId": "1", "address": {"city": "MILWAUKEE"}})["city"] == "Milwaukee"
     assert k.store_row({"locationId": "1", "address": {}})["city"] is None
+
+
+def test_slim_payload_keeps_only_fields_dbt_reads():
+    full = {
+        "upc": "0001111041700", "description": "Kroger 2% Milk", "brand": "Kroger",
+        "images": [{"sizes": [{"url": "x" * 500}]}], "categories": ["Dairy"],
+        "aisleLocations": [{"description": "Dairy"}],
+        "items": [{"price": {"regular": 3.49, "promo": 2.99},
+                   "inventory": {"stockLevel": "HIGH"}, "size": "1/2 gal",
+                   "soldBy": "UNIT", "fulfillment": {"curbside": True}}],
+    }
+    slim = k.slim_payload(full)
+    assert slim == {
+        "upc": "0001111041700", "description": "Kroger 2% Milk", "brand": "Kroger",
+        "items": [{"price": {"regular": 3.49, "promo": 2.99},
+                   "inventory": {"stockLevel": "HIGH"}, "size": "1/2 gal", "soldBy": "UNIT"}],
+    }
+
+
+def test_slim_payload_handles_missing_items():
+    assert k.slim_payload({"upc": "1"})["items"][0]["price"] is None
