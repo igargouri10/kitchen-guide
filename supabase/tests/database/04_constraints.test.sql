@@ -3,8 +3,8 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select plan(7);
 
-insert into auth.users (id, aud, role, email)
-values ('cccccccc-0000-0000-0000-00000000000c','authenticated','authenticated','c@example.test');
+insert into auth.users (id, aud, role, email, raw_user_meta_data)
+values ('cccccccc-0000-0000-0000-00000000000c','authenticated','authenticated','c@example.test', '{"age_13_plus":"true"}');
 insert into app.cuisines (id, slug, name) values ('dddddddd-0000-0000-0000-00000000000d','test-constraints','Test Constraints');
 insert into app.recipes (id, cuisine_id, slug, title)
 values ('eeeeeeee-0000-0000-0000-00000000000e','dddddddd-0000-0000-0000-00000000000d','pasta','Pasta');

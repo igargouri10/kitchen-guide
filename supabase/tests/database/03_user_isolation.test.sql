@@ -3,9 +3,9 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select plan(7);
 
-insert into auth.users (id, aud, role, email) values
- ('aaaaaaaa-0000-0000-0000-00000000000a','authenticated','authenticated','a@example.test'),
- ('bbbbbbbb-0000-0000-0000-00000000000b','authenticated','authenticated','b@example.test');
+insert into auth.users (id, aud, role, email, raw_user_meta_data) values
+ ('aaaaaaaa-0000-0000-0000-00000000000a','authenticated','authenticated','a@example.test', '{"age_13_plus":"true"}'),
+ ('bbbbbbbb-0000-0000-0000-00000000000b','authenticated','authenticated','b@example.test', '{"age_13_plus":"true"}');
 insert into app.pantry_items (id, user_id, label, qty_base, base_unit, added_via) values
  ('11111111-0000-0000-0000-00000000000a','aaaaaaaa-0000-0000-0000-00000000000a','rice',500,'g','typed'),
  ('22222222-0000-0000-0000-00000000000b','bbbbbbbb-0000-0000-0000-00000000000b','flour',1000,'g','typed');

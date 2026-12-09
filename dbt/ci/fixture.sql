@@ -31,3 +31,44 @@ select current_date, 'T' || g, '0000000000022', 'eggs',
            'inventory', jsonb_build_object('stockLevel', 'LOW'),
            'size', '12 ct', 'soldBy', 'UNIT')))
 from generate_series(1, 4) g;
+
+-- ---------------------------------------------------------------- receipts (M4 crowd trust)
+-- Users U1..U5, three extra products, two receipt-created stores in OH.
+insert into auth.users (id, aud, role, email, raw_user_meta_data)
+select ('f0000000-0000-0000-0000-00000000000' || g)::uuid, 'authenticated', 'authenticated',
+       'fixture' || g || '@example.test', '{"age_13_plus":"true"}'::jsonb
+from generate_series(1, 5) g;
+
+insert into marts.dim_product (id, upc, name, size_text) values
+  ('f1000000-0000-0000-0000-000000000001', '0000000000033', 'Test Rice 1 lb', '1 lb'),
+  ('f1000000-0000-0000-0000-000000000002', '0000000000044', 'Test Beans 15 oz', '15 oz'),
+  ('f1000000-0000-0000-0000-000000000003', '0000000000055', 'Test Salt 26 oz', '26 oz');
+
+insert into marts.dim_store (id, chain, banner, city, state, external_id) values
+  ('f2000000-0000-0000-0000-000000000001', 'testmart', 'Test Mart', 'Testville', 'OH', 'receipt:s1'),
+  ('f2000000-0000-0000-0000-000000000002', 'testmart', 'Test Mart', 'Otherville', 'OH', 'receipt:s2');
+
+create function pg_temp.fx_receipt(n int, uid int, prod text, store text, price numeric, at timestamptz)
+returns void language sql as $$
+  with r as (
+    insert into app.receipts (user_id, store_id, purchased_on, image_sha256, status, created_at)
+    values (('f0000000-0000-0000-0000-00000000000' || uid)::uuid,
+            ('f2000000-0000-0000-0000-00000000000' || store)::uuid, current_date,
+            md5(n::text) || md5(n::text || 'x'), 'confirmed', at)
+    returning id, user_id)
+  insert into app.receipt_lines (receipt_id, user_id, raw_text, product_id, qty, unit_price, total, confidence)
+  select id, user_id, 'FIXTURE ' || prod, prod::uuid, 1, price, price, 0.9 from r;
+$$;
+
+-- rice: two users agree (2.00 vs 2.10) -> both trusted
+select pg_temp.fx_receipt(1, 1, 'f1000000-0000-0000-0000-000000000001', '1', 2.00, now());
+select pg_temp.fx_receipt(2, 2, 'f1000000-0000-0000-0000-000000000001', '2', 2.10, now());
+-- beans: one user, no Kroger price -> not trusted
+select pg_temp.fx_receipt(3, 1, 'f1000000-0000-0000-0000-000000000002', '1', 1.00, now());
+-- eggs: one user, Kroger OH eggs 4.49/3.99/4.49 within 15% of 4.30 -> trusted (user + Kroger)
+select pg_temp.fx_receipt(4, 3, (select id::text from marts.dim_product where upc = '0000000000022'), '1', 4.30, now());
+-- salt: U4 uploads 21 receipts on one UTC day, U5 one agreeing price; U4's 21st is over the cap
+select pg_temp.fx_receipt(100 + g, 4, 'f1000000-0000-0000-0000-000000000003', '1', 1.00,
+       (date_trunc('day', now() at time zone 'utc') at time zone 'utc') + g * interval '1 minute')
+from generate_series(1, 21) g;
+select pg_temp.fx_receipt(200, 5, 'f1000000-0000-0000-0000-000000000003', '2', 1.05, now());
