@@ -239,6 +239,25 @@ def save_products(conn, location_id: str, term: str, products: list[dict],
     return len(rows)
 
 
+# Raw rows older than this are deleted after each run. dbt rebuilds the price
+# history from raw.kroger_products, so this is also how far back the site's
+# prices go. ~35k rows/day; 14 days keeps the whole database well under the
+# Supabase free plan's 500 MB.
+RAW_RETENTION_DAYS = 14
+
+
+def prune_raw(conn, today: dt.date, keep_days: int = RAW_RETENTION_DAYS) -> int:
+    """Delete raw Kroger rows older than keep_days; returns rows deleted."""
+    if keep_days < 1:
+        raise ValueError("keep_days must be >= 1")
+    cutoff = today - dt.timedelta(days=keep_days)
+    with conn.cursor() as cur:
+        cur.execute("delete from raw.kroger_products where ingest_date < %s", (cutoff,))
+        deleted = cur.rowcount
+    conn.commit()
+    return deleted
+
+
 def start_run(conn) -> int:
     with conn.cursor() as cur:
         cur.execute("insert into raw.ingest_runs (job) values ('kroger') returning id")
@@ -334,6 +353,8 @@ def main(argv: list[str] | None = None) -> int:
             finish_run(conn, run_id, "failed", client.calls, 0, f"{type(e).__name__}: {e}")
             raise
         finish_run(conn, run_id, status, client.calls, rows)
+        pruned = prune_raw(conn, dt.datetime.now(dt.timezone.utc).date())
+    print(f"pruned {pruned} raw rows older than {RAW_RETENTION_DAYS} days")
     print(f"{status}: {rows} rows, {client.calls} API calls")
     return 1 if status == "failed" else 0
 
