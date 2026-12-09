@@ -27,3 +27,17 @@ sources:
         columns:
           - name: id
             tests: [unique, not_null]
+  - name: app
+    description: >-
+      User-owned receipt tables. Written only by the server (app.confirm_receipt); dbt reads
+      them with the owner role. RLS stays forced and the app role cannot read them here.
+    schema: app
+    tables:
+      - name: receipts
+        columns:
+          - name: id
+            tests: [unique, not_null]
+      - name: receipt_lines
+        columns:
+          - name: id
+            tests: [unique, not_null]

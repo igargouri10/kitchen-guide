@@ -12,6 +12,7 @@ import { Text } from "@astryxdesign/core/Text";
 import { IconButton } from "@astryxdesign/core/IconButton";
 import { Moon, Sun } from "lucide-react";
 import { useColorMode } from "@/lib/colorMode";
+import { useUser } from "@/lib/useUser";
 import "@astryxdesign/theme-neutral/fonts.css";
 import { kitchenTheme } from "@/themes/built/kitchen.js";
 import "@/themes/built/kitchen.css";
@@ -21,11 +22,13 @@ const NAV = [
   { href: "/recipes", label: "Recipes" },
   { href: "/pantry", label: "Cook from what I have" },
   { href: "/prices", label: "Grocery prices" },
+  { href: "/receipts", label: "Receipts" },
 ];
 
 export default function AppShell({ children }: { children: ReactNode }) {
   const path = usePathname() ?? "/";
   const { mode, themeMode, setMode } = useColorMode();
+  const user = useUser();
   const next = mode === "dark" ? "light" : "dark";
   return (
     <Theme theme={kitchenTheme} mode={themeMode}>
@@ -44,8 +47,12 @@ export default function AppShell({ children }: { children: ReactNode }) {
                   isSelected={path === n.href || path.startsWith(`${n.href}/`)} />
               ))}
               endContent={
-                <IconButton label={`Switch to ${next} mode`} icon={mode === "dark" ? <Sun /> : <Moon />}
+                <HStack gap={2} vAlign="center">
+                  <TopNavItem label={user ? "Account" : "Sign in"} href={user ? "/account" : "/signin"}
+                    isSelected={path === "/account" || path === "/signin"} />
+                  <IconButton label={`Switch to ${next} mode`} icon={mode === "dark" ? <Sun /> : <Moon />}
                   variant="ghost" size="sm" onClick={() => setMode(next)} />
+                </HStack>
               }
             />
           }
