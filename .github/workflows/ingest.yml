@@ -14,7 +14,7 @@ concurrency:
 jobs:
   ingest:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
     steps:
@@ -27,8 +27,13 @@ jobs:
         env:
           KROGER_CLIENT_ID: ${{ secrets.KROGER_CLIENT_ID }}
           KROGER_CLIENT_SECRET: ${{ secrets.KROGER_CLIENT_SECRET }}
-        run: python pipeline/ingest_kroger.py --no-dry-run
+        # Stops itself after 35 min (logged as "capped"); the step limit is only a backstop.
+        timeout-minutes: 40
+        run: python pipeline/ingest_kroger.py --no-dry-run --max-minutes 35
       - name: dbt build (models + DQ tests)
+        # Build from whatever was saved, even if the ingest step failed or hit its limit.
+        if: ${{ !cancelled() }}
         run: scripts/dbt.sh build
       - name: Source freshness
+        if: ${{ !cancelled() }}
         run: scripts/dbt.sh source freshness

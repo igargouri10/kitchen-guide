@@ -18,6 +18,7 @@ import datetime as dt
 import os
 import re
 import sys
+import time
 from pathlib import Path
 from typing import Callable, Iterable
 
@@ -279,7 +280,13 @@ def finish_run(conn, run_id: int, status: str, calls: int, rows: int,
 
 # ---------------------------------------------------------------- orchestration
 def run(conn, client: KrogerClient, token: str, zips: list[str], terms: list[str],
-        ingest_date: dt.date, max_pages: int, log=print) -> tuple[str, int]:
+        ingest_date: dt.date, max_pages: int, log=print,
+        deadline: float | None = None, clock: Callable[[], float] = time.monotonic) -> tuple[str, int]:
+    """Ingest until done, capped, or `deadline` (a clock() value) passes.
+
+    Stopping on the deadline returns "capped" so the run is logged and dbt still builds
+    from what was saved, instead of the CI job being killed mid-write.
+    """
     rows = 0
     errors = 0
     try:
@@ -292,6 +299,9 @@ def run(conn, client: KrogerClient, token: str, zips: list[str], terms: list[str
         log(f"stores: {len(locations)}")
         for loc in locations:
             for term in terms:
+                if deadline is not None and clock() >= deadline:
+                    log(f"stopped early: time budget used, rows so far {rows}")
+                    return "capped", rows
                 try:
                     prods = client.fetch_products(term, loc["locationId"], token,
                                                   max_pages=max_pages)
@@ -325,6 +335,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--max-terms", type=int, default=None, help="limit terms (smoke runs)")
     p.add_argument("--max-pages", type=int, default=1, help=f"pages per query (<= {MAX_PAGES})")
     p.add_argument("--max-calls", type=int, default=MAX_CALLS_PER_RUN)
+    p.add_argument("--max-minutes", type=float, default=None,
+                   help="stop cleanly after this many minutes (CI sets it below the job timeout)")
     args = p.parse_args(argv)
 
     zips = read_list(HERE / "store_zips.txt")[: args.max_stores]
@@ -343,18 +355,21 @@ def main(argv: list[str] | None = None) -> int:
 
     import psycopg
     with psycopg.connect(db_url, connect_timeout=15) as conn:
+        today = dt.datetime.now(dt.timezone.utc).date()
+        # Prune first: a run that stops early must not skip the cleanup.
+        pruned = prune_raw(conn, today)
+        print(f"pruned {pruned} raw rows older than {RAW_RETENTION_DAYS} days")
+        deadline = time.monotonic() + args.max_minutes * 60 if args.max_minutes else None
         client = KrogerClient(max_calls=args.max_calls, budget=db_budget(conn))
         run_id = start_run(conn)
         try:
             token = client.get_token(cid, secret)
-            status, rows = run(conn, client, token, zips, terms,
-                               dt.datetime.now(dt.timezone.utc).date(), args.max_pages)
+            status, rows = run(conn, client, token, zips, terms, today, args.max_pages,
+                               deadline=deadline)
         except Exception as e:  # log the failure, then re-raise for a red CI run
             finish_run(conn, run_id, "failed", client.calls, 0, f"{type(e).__name__}: {e}")
             raise
         finish_run(conn, run_id, status, client.calls, rows)
-        pruned = prune_raw(conn, dt.datetime.now(dt.timezone.utc).date())
-    print(f"pruned {pruned} raw rows older than {RAW_RETENTION_DAYS} days")
     print(f"{status}: {rows} rows, {client.calls} API calls")
     return 1 if status == "failed" else 0
 
