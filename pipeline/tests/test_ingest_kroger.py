@@ -171,3 +171,22 @@ def test_prune_raw_refuses_zero_days():
     import datetime as dt
     with pytest.raises(ValueError):
         k.prune_raw(_Conn(), dt.date(2026, 12, 20), keep_days=0)
+
+
+class _FakeClient:
+    calls = 0
+
+    def fetch_nearest_location(self, zip_code, token):
+        return {"locationId": "L" + zip_code, "chain": "KROGER", "address": {"state": "OH"}}
+
+    def fetch_products(self, term, location_id, token, max_pages=1):
+        raise AssertionError("must not fetch after the deadline")
+
+
+def test_run_stops_cleanly_when_time_budget_is_used(monkeypatch):
+    monkeypatch.setattr(k, "save_location", lambda conn, loc: None)
+    logs = []
+    status, rows = k.run(None, _FakeClient(), "t", ["45202"], ["milk", "eggs"],
+                         None, 1, log=logs.append, deadline=10.0, clock=lambda: 11.0)
+    assert (status, rows) == ("capped", 0)
+    assert any("time budget" in m for m in logs)
