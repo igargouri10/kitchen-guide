@@ -160,10 +160,11 @@ class _Conn:
 def test_prune_raw_deletes_before_cutoff():
     import datetime as dt
     conn = _Conn()
-    assert k.prune_raw(conn, dt.date(2026, 12, 20), keep_days=14) == 7
+    assert k.prune_raw(conn, dt.date(2026, 12, 20), keep_days=3) == 7
     sql, params = conn.log[0]
     assert "delete from raw.kroger_products where ingest_date < %s" in sql
-    assert params == (dt.date(2026, 12, 6),)
+    # keeps Dec 18, 19 and today (Dec 20)
+    assert params == (dt.date(2026, 12, 18),)
     assert conn.committed
 
 
@@ -190,3 +191,7 @@ def test_run_stops_cleanly_when_time_budget_is_used(monkeypatch):
                          None, 1, log=logs.append, deadline=10.0, clock=lambda: 11.0)
     assert (status, rows) == ("capped", 0)
     assert any("time budget" in m for m in logs)
+
+
+def test_retention_is_three_days():
+    assert k.RAW_RETENTION_DAYS == 3

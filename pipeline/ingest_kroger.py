@@ -240,18 +240,22 @@ def save_products(conn, location_id: str, term: str, products: list[dict],
     return len(rows)
 
 
-# Raw rows older than this are deleted after each run. dbt rebuilds the price
-# history from raw.kroger_products, so this is also how far back the site's
-# prices go. ~35k rows/day; 14 days keeps the whole database well under the
-# Supabase free plan's 500 MB.
-RAW_RETENTION_DAYS = 14
+# Days of raw rows kept, counting today. dbt rebuilds the price history from
+# raw.kroger_products, so this is also how far back the site's prices go.
+# One day is ~77k rows, ~110 MB with the dbt tables built from it; 3 days stays
+# well under the Supabase free plan's 500 MB, with room for dbt's rebuild copies.
+RAW_RETENTION_DAYS = 3
 
 
 def prune_raw(conn, today: dt.date, keep_days: int = RAW_RETENTION_DAYS) -> int:
-    """Delete raw Kroger rows older than keep_days; returns rows deleted."""
+    """Keep the last keep_days days of raw rows, today included; returns rows deleted.
+
+    Runs before the day's ingest, so with keep_days=3 the table holds 2 earlier days
+    plus today once the run finishes.
+    """
     if keep_days < 1:
         raise ValueError("keep_days must be >= 1")
-    cutoff = today - dt.timedelta(days=keep_days)
+    cutoff = today - dt.timedelta(days=keep_days - 1)
     with conn.cursor() as cur:
         cur.execute("delete from raw.kroger_products where ingest_date < %s", (cutoff,))
         deleted = cur.rowcount
@@ -358,7 +362,7 @@ def main(argv: list[str] | None = None) -> int:
         today = dt.datetime.now(dt.timezone.utc).date()
         # Prune first: a run that stops early must not skip the cleanup.
         pruned = prune_raw(conn, today)
-        print(f"pruned {pruned} raw rows older than {RAW_RETENTION_DAYS} days")
+        print(f"pruned {pruned} raw rows (keeping {RAW_RETENTION_DAYS} days including today)")
         deadline = time.monotonic() + args.max_minutes * 60 if args.max_minutes else None
         client = KrogerClient(max_calls=args.max_calls, budget=db_budget(conn))
         run_id = start_run(conn)
