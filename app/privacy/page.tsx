@@ -35,7 +35,7 @@ export default function Privacy() {
         <Heading level={2}>Accounts</Heading>
         <Text as="p">
           You only need an account to upload receipts. You sign in with your email address: we send a
-          one-time code and there is no password. We keep your email address and the sign-in session. When
+          one-time sign-in link and there is no password. We keep your email address and the sign-in session. When
           you create an account you confirm you are 13 or older; we do not store your date of birth and the
           site is not directed to children. The only cookies are the essential ones that keep you signed in,
           so there is no cookie banner.
