@@ -7,7 +7,10 @@ describe("safeNext", () => {
     expect(safeNext("/account?tab=1")).toBe("/account?tab=1");
   });
   it("refuses other sites and odd values", () => {
-    for (const v of [null, undefined, "", "https://evil.example", "//evil.example", "/\\evil.example", "receipts"]) {
+    for (const v of [
+      null, undefined, "", "https://evil.example", "//evil.example", "/\\evil.example", "receipts",
+      "/\t/evil.example", "/\n/evil.example", "/\r/evil.example", "/\u0000/evil.example",
+    ]) {
       expect(safeNext(v)).toBe("/receipts");
     }
   });
