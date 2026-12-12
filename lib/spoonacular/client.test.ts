@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const rpc = vi.fn();
-vi.mock("../supabase", () => ({ publicDb: () => ({ rpc }) }));
+vi.mock("../supabaseServer", () => ({ adminDb: () => ({ rpc }) }));
 
 import { SpoonacularError, isQuotaOut, pointsLeft, resetQuotaFlag, searchRecipes } from "./client";
 

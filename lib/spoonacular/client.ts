@@ -5,7 +5,7 @@
  * returns (see mapResults). Every real API call first spends one unit of the daily call cap through
  * app.try_consume_spoonacular_call(); the route caches identical searches for a day.
  */
-import { publicDb } from "../supabase";
+import { adminDb } from "../supabaseServer";
 import { RESULT_COUNT, mapResults, type OnlineRecipe, type SearchParams } from "./schema";
 
 const BASE = "https://api.spoonacular.com";
@@ -33,7 +33,7 @@ export function pointsLeft(h: Headers): number | null {
 
 async function spendCall(): Promise<void> {
   if (isQuotaOut()) throw new SpoonacularError("quota", "Daily limit reached.");
-  const db = publicDb();
+  const db = adminDb();
   if (!db) throw new SpoonacularError("unavailable", "Online search is not set up on this server.");
   const { data, error } = await db.rpc("try_consume_spoonacular_call");
   if (error) throw new SpoonacularError("unavailable", "Online search is unavailable right now.");

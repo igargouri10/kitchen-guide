@@ -6,7 +6,7 @@
  * app.try_consume_web_lookup(); results are cached for a day, so repeat searches are free.
  */
 import { unstable_cache } from "next/cache";
-import { publicDb } from "./supabase";
+import { adminDb } from "./supabaseServer";
 
 const BASE = "https://api.kroger.com/v1";
 const TIMEOUT_MS = 8000;
@@ -47,7 +47,7 @@ async function getToken(): Promise<string> {
 }
 
 async function spendQuota(): Promise<void> {
-  const db = publicDb();
+  const db = adminDb();
   if (!db) throw new LookupUnavailable("Live store lookups are not set up on this server.");
   const { data, error } = await db.rpc("try_consume_web_lookup");
   if (error || data !== true) throw new LookupUnavailable("Today’s live lookups are used up. Please try again tomorrow.");
