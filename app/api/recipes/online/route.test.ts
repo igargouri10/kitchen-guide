@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const rpc = vi.fn();
-vi.mock("@/lib/supabase", () => ({ publicDb: () => ({ rpc }) }));
+vi.mock("@/lib/supabaseServer", () => ({ adminDb: () => ({ rpc }) }));
 // Outside Next there is no incremental cache; keep a simple in-memory one so the cache behaviour is testable.
 vi.mock("next/cache", () => ({
   unstable_cache: <A extends unknown[], R>(fn: (...a: A) => Promise<R>) => {
