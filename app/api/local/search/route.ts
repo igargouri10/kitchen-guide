@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import { LookupUnavailable, cleanTerm, searchNear } from "@/lib/kroger";
+import { clientIp, rateLimit } from "@/lib/rateLimit";
 
 /** ?zip=85004&q=eggs → products found at the stores near that ZIP, with each store's price. */
 export async function GET(req: Request) {
+  const rl = rateLimit(`local:${clientIp(req)}`, 10, 60_000);
+  if (!rl.ok) return NextResponse.json({ error: "Too many requests. Wait a minute and try again.", code: "rate" }, { status: 429, headers: { "Retry-After": String(rl.retryAfter) } });
   const u = new URL(req.url).searchParams;
   const zip = u.get("zip") ?? "";
   const term = cleanTerm(u.get("q") ?? "");
