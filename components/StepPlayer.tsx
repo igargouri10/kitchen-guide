@@ -7,6 +7,7 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { Heading, Text } from "@astryxdesign/core/Text";
 import { HStack, VStack } from "@astryxdesign/core/Stack";
 import { ChevronLeft, ChevronRight, Timer as TimerIcon, Volume2, VolumeX, Play } from "lucide-react";
+import SlideSwitch from "@/components/motion/SlideSwitch";
 import type { RecipeStep } from "@/lib/recipes";
 
 const noopSubscribe = () => () => {};
@@ -75,6 +76,7 @@ export default function StepPlayer({
   allowVideo: boolean;
 }) {
   const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState<1 | -1>(1);
   const [showVideo, setShowVideo] = useState(false);
   const { supported, speaking, speak, stop } = useSpeech();
   const regionRef = useRef<HTMLElement>(null);
@@ -83,6 +85,7 @@ export default function StepPlayer({
   const go = useCallback((delta: number) => {
     stop();
     setShowVideo(false);
+    if (delta !== 0) setDirection(delta < 0 ? -1 : 1);
     setIndex((i) => Math.min(steps.length - 1, Math.max(0, i + delta)));
   }, [steps.length, stop]);
 
@@ -122,6 +125,7 @@ export default function StepPlayer({
             ))}
           </HStack>
 
+          <SlideSwitch id={String(step.step_no)} direction={direction}>
           <VStack gap={2} aria-live="polite">
             <Text type="supporting" color="secondary" weight="semibold">Step {step.step_no} of {steps.length}</Text>
             <Text as="p" type="large">{step.body}</Text>
@@ -130,6 +134,7 @@ export default function StepPlayer({
               <img src={step.photo_url} alt={step.photo_alt} style={{ maxWidth: "100%", height: "auto", borderRadius: "var(--radius-element)" }} />
             )}
           </VStack>
+          </SlideSwitch>
 
           <HStack gap={2} wrap="wrap" vAlign="center">
             {supported && (

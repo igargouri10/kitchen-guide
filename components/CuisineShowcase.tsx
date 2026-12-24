@@ -9,6 +9,8 @@ import { Grid } from "@astryxdesign/core/Grid";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Theme } from "@astryxdesign/core/theme";
 import { kitchenTheme } from "@/themes/built/kitchen.js";
+import SlideSwitch from "@/components/motion/SlideSwitch";
+import { Spotlight, useSpotlight } from "@/components/motion/useSpotlight";
 
 export interface ShowcaseDish {
   cuisine: string;
@@ -32,14 +34,22 @@ export interface ShowcaseDish {
 export default function CuisineShowcase({ dishes }: { dishes: ShowcaseDish[] }) {
   const [i, setI] = useState(0);
   const d = dishes[i];
-  const go = (n: number) => setI((n + dishes.length) % dishes.length);
+  const [direction, setDirection] = useState<1 | -1>(1);
+  const { light, area } = useSpotlight();
+  const go = (n: number) => {
+    setDirection(n < i ? -1 : 1);
+    setI((n + dishes.length) % dishes.length);
+  };
 
   // The panel keeps the dark theme in both color modes: its buttons sit on a deep cuisine color.
   return (
     <Theme theme={kitchenTheme} mode="dark">
-    <VStack as="section" aria-roledescription="carousel" aria-label="Signature dishes" gap={0}
+    <VStack as="section" aria-roledescription="carousel" aria-label="Signature dishes" gap={0} className="mo-lit" {...area}
       style={{ background: d.bg, color: d.ink, borderRadius: "var(--radius-page)", overflow: "hidden", transition: "background 400ms ease" }}>
+      <Spotlight ref={light} />
       <VStack gap={6} padding={8}>
+        <SlideSwitch id={d.slug} direction={direction}>
+        <VStack gap={6}>
         <Text as="p" type="display-1" color="inherit" aria-hidden
           style={{ fontFamily: "var(--font-family-heading)", textTransform: "uppercase", fontSize: "clamp(4rem, 14vw, 11rem)", lineHeight: 0.85, opacity: 0.9, letterSpacing: "-0.01em" }}>
           {d.word}
@@ -59,11 +69,13 @@ export default function CuisineShowcase({ dishes }: { dishes: ShowcaseDish[] }) 
           </VStack>
           <Plate dish={d} />
         </Grid>
+        </VStack>
+        </SlideSwitch>
         <HStack gap={2} vAlign="center" wrap="wrap">
           <IconButton label="Previous cuisine" icon={<ChevronLeft />} variant="secondary" onClick={() => go(i - 1)} />
           {dishes.map((x, n) => (
             <Button key={x.cuisine} label={`0${n + 1} ${x.cuisine}`} size="sm"
-              variant={n === i ? "primary" : "ghost"} aria-current={n === i ? "true" : undefined} onClick={() => setI(n)} />
+              variant={n === i ? "primary" : "ghost"} aria-current={n === i ? "true" : undefined} onClick={() => go(n)} />
           ))}
           <IconButton label="Next cuisine" icon={<ChevronRight />} variant="secondary" onClick={() => go(i + 1)} />
         </HStack>

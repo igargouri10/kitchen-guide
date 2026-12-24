@@ -1,7 +1,7 @@
 "use client";
 
 import { isObj, useLocal } from "./localStore";
-import { MOODS, type Mood, type PlanStore, type Prefs } from "./plan";
+import { GROCERY_SORTS, MOODS, type GrocerySort, type Mood, type PlanStore, type Prefs } from "./plan";
 import type { Diet } from "./pantry";
 
 /* What the planner keeps in this browser: the answers, the week, the shopping ticks, cooking notes. */
@@ -86,6 +86,9 @@ const NO_PANTRY: string[] = [];
 
 export const usePlan = () => useLocal<SavedPlan | null>("kg.plan", parsePlan, null);
 export const useGroceries = () => useLocal<GroceryState>("kg.groceries", parseGroceries, NO_GROCERIES);
+const parseSort = (x: unknown): GrocerySort | null => GROCERY_SORTS.find((s) => s.value === x)?.value ?? null;
+/** How the shopper likes each aisle sorted. */
+export const useGrocerySort = () => useLocal<GrocerySort>("kg.grocerySort", parseSort, "name");
 export const useCooked = () => useLocal<Record<string, CookedNote>>("kg.cooked", parseCooked, NO_COOKED);
 /** The "Cook from what I have" pantry: those items are left off the shopping list. */
 export const usePantry = () => useLocal<string[]>("kg.pantry", (x) => strings(x, 60), NO_PANTRY);

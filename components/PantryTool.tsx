@@ -1,7 +1,7 @@
 "use client";
 
 import IngredientIcon from "@/components/IngredientIcon";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Tokenizer } from "@astryxdesign/core/Tokenizer";
 import type { SearchableItem, SearchSource } from "@astryxdesign/core/Typeahead";
 import { Switch } from "@astryxdesign/core/Switch";
@@ -13,6 +13,7 @@ import { Card } from "@astryxdesign/core/Card";
 import { Heading, Text } from "@astryxdesign/core/Text";
 import { HStack, VStack } from "@astryxdesign/core/Stack";
 import BarcodeScanner from "@/components/BarcodeScanner";
+import Flip from "@/components/motion/Flip";
 import { QTY_KEY, addQty, parseQty, type Qty } from "@/lib/pantryQty";
 import { BASICS, ingredientVocabulary, rankRecipes, type Diet, type PantryRecipe } from "@/lib/pantry";
 
@@ -109,6 +110,7 @@ export default function PantryTool({ recipes }: { recipes: PantryRecipe[] }) {
     () => rankRecipes(recipes, pantry.map((p) => p.id), { assumeBasics, diet }).slice(0, 12),
     [recipes, pantry, assumeBasics, diet],
   );
+  const results = useRef<HTMLDivElement>(null);
 
   return (
     <VStack gap={6}>
@@ -145,7 +147,8 @@ export default function PantryTool({ recipes }: { recipes: PantryRecipe[] }) {
         </VStack>
       </Card>
 
-      <VStack gap={3} aria-live="polite">
+      <VStack gap={3} aria-live="polite" ref={results} className="mo-list">
+        <Flip root={results} token={ranked.map((r) => r.recipe.slug).join()} hasExits={false} />
         {pantry.length === 0 ? (
           <Text color="secondary">Add a few ingredients to see what you can cook.</Text>
         ) : ranked.length === 0 ? (
@@ -161,6 +164,7 @@ export default function PantryTool({ recipes }: { recipes: PantryRecipe[] }) {
               {ranked.map((r) => (
                 <ListItem
                   key={r.recipe.slug}
+                  data-flip={r.recipe.slug}
                   href={`/recipes/${r.recipe.slug}`}
                   label={<Text weight="semibold">{r.recipe.title}</Text>}
                   description={

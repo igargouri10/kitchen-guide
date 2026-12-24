@@ -91,6 +91,8 @@ Optional secret-scan pre-commit hook:
 ln -sf ../../scripts/pre-commit .git/hooks/pre-commit
 ```
 
+Interface animations live in `components/motion` and `app/motion.css`, and are off with `prefers-reduced-motion`. To measure them in a browser without a database, run `node scripts/mock-db.mjs`, build and start the app with `NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54999 NEXT_PUBLIC_SUPABASE_ANON_KEY=mock`, then `npm run motion`.
+
 Checks that run in CI: lint, typecheck, unit tests, build, axe accessibility scan (`web`); database tests (`db`); pipeline tests (`python`); gitleaks (`secrets`).
 
 ## Security model

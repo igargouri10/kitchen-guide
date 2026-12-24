@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  buildGroceryList, generatePlan, listTotal, mealCost, recipeMoods, resolvePrice, swapMeal, toProductUnit,
-  zipToState, type GroceryMap, type PlanRecipe, type Prefs, type PriceTable,
+  buildGroceryList, generatePlan, listTotal, mealCost, recipeMoods, reorderWeek, resolvePrice, sortGroceries, swapMeal, toProductUnit,
+  zipToState, type GroceryItem, type GroceryMap, type PlanRecipe, type Prefs, type PriceTable,
 } from "./plan";
 
 const ing = (name: string, qty_base: number, base_unit: "g" | "ml" | "each", density: number | null = null) =>
@@ -192,5 +192,27 @@ describe("labels", () => {
     expect(needLabel({ ml: 355 })).toBe("1½ cups");
     expect(needLabel({ each: 0.5 })).toBe("½");
     expect(needLabel({ g: 450, each: 2 })).toBe("450 g + 2");
+  });
+});
+
+describe("sortGroceries", () => {
+  const it_ = (name: string, cost?: number): GroceryItem => ({ name, aisle: "produce", status: cost ? "buy" : "untracked", need: {}, usedIn: [], cost });
+  const items = [it_("onion", 2), it_("apple"), it_("garlic", 5), it_("basil", 2)];
+  const names = (x: GroceryItem[]) => x.map((i) => i.name);
+  it("sorts by name", () => expect(names(sortGroceries(items, "name"))).toEqual(["apple", "basil", "garlic", "onion"]));
+  it("sorts by price, dearest first and untracked items last", () =>
+    expect(names(sortGroceries(items, "price"))).toEqual(["garlic", "basil", "onion", "apple"]));
+  it("puts ticked items last", () =>
+    expect(names(sortGroceries(items, "left", ["apple", "garlic"]))).toEqual(["basil", "onion", "apple", "garlic"]));
+  it("leaves the input alone", () => expect(names(items)).toEqual(["onion", "apple", "garlic", "basil"]));
+});
+
+describe("reorderWeek", () => {
+  it("moves dinners with their swap counts and keeps the rest of the plan", () => {
+    const plan = { slugs: ["a", "b", "c"], swaps: [1, 0, 2], seed: 9 };
+    expect(reorderWeek(plan, [2, 0, 1])).toEqual({ slugs: ["c", "a", "b"], swaps: [2, 1, 0], seed: 9 });
+  });
+  it("keeps dinners it was not told about", () => {
+    expect(reorderWeek({ slugs: ["a", "gone", "c"], swaps: [] }, [2, 0])).toEqual({ slugs: ["c", "a", "gone"], swaps: [0, 0, 0] });
   });
 });
