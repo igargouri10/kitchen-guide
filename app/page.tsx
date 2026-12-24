@@ -4,6 +4,7 @@ import { Card } from "@astryxdesign/core/Card";
 import { Grid } from "@astryxdesign/core/Grid";
 import { HStack, VStack } from "@astryxdesign/core/Stack";
 import { List, ListItem } from "@astryxdesign/core/List";
+import Magnetic from "@/components/motion/Magnetic";
 import CuisineShowcase, { type ShowcaseDish } from "@/components/CuisineShowcase";
 import { GROCERY, getPlanRecipes, getPriceTable } from "@/lib/planData";
 import { mealCost } from "@/lib/plan";
@@ -73,7 +74,7 @@ export default async function Home() {
           ))}
         </Grid>
         <HStack gap={3} wrap="wrap">
-          <Button label="Plan my week" variant="primary" size="lg" href="/plan/setup" />
+          <Magnetic><Button label="Plan my week" variant="primary" size="lg" href="/plan/setup" /></Magnetic>
           <Button label="Cook from what I have" size="lg" href="/pantry" />
         </HStack>
       </VStack>

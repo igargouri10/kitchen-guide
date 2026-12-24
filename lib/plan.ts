@@ -319,6 +319,34 @@ export function listTotal(items: GroceryItem[]): number {
   return round2(items.reduce((s, i) => s + (i.status === "buy" ? i.cost ?? 0 : 0), 0));
 }
 
+export type GrocerySort = "name" | "price" | "left";
+
+export const GROCERY_SORTS: Array<{ value: GrocerySort; label: string }> = [
+  { value: "name", label: "A to Z" },
+  { value: "price", label: "Price" },
+  { value: "left", label: "Still to buy" },
+];
+
+/** One aisle's items in the shopper's order. Ties, and items without a price, stay A to Z at the end. */
+export function sortGroceries(items: GroceryItem[], sort: GrocerySort, checked: readonly string[] = []): GroceryItem[] {
+  const byName = (a: GroceryItem, b: GroceryItem) => a.name.localeCompare(b.name);
+  const done = new Set(checked);
+  return [...items].sort((a, b) =>
+    sort === "price" ? (b.cost ?? -1) - (a.cost ?? -1) || byName(a, b)
+      : sort === "left" ? Number(done.has(a.name)) - Number(done.has(b.name)) || byName(a, b)
+        : byName(a, b));
+}
+
+/**
+ * The week with its dinners in another order. `order` lists places in the old week; the nights
+ * stay as they are, and each dinner keeps its count of swaps.
+ */
+export function reorderWeek<P extends { slugs: string[]; swaps: number[] }>(plan: P, order: readonly number[]): P {
+  const rest = plan.slugs.map((_, i) => i).filter((i) => !order.includes(i));
+  const all = [...order, ...rest];
+  return { ...plan, slugs: all.map((i) => plan.slugs[i]), swaps: all.map((i) => plan.swaps[i] ?? 0) };
+}
+
 /**
  * What one meal's ingredients cost, counting only the share of each pack it uses
  * (the week's list buys whole packs, which other meals may share). Returns the cost and

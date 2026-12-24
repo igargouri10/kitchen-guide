@@ -10,7 +10,9 @@ import { TopNav, TopNavHeading, TopNavItem } from "@astryxdesign/core/TopNav";
 import { VStack, HStack } from "@astryxdesign/core/Stack";
 import { Text } from "@astryxdesign/core/Text";
 import { IconButton } from "@astryxdesign/core/IconButton";
-import { Moon, Sun } from "lucide-react";
+import NavIndicator from "@/components/motion/NavIndicator";
+import PressKeys from "@/components/motion/PressKeys";
+import ThemeIcon from "@/components/motion/ThemeIcon";
 import { useColorMode } from "@/lib/colorMode";
 import { useUser } from "@/lib/useUser";
 import "@astryxdesign/theme-neutral/fonts.css";
@@ -33,6 +35,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
   return (
     <Theme theme={kitchenTheme} mode={themeMode}>
       <LinkProvider component={NextLink}>
+        <PressKeys />
         <a className="skip-link" href="#main">Skip to main content</a>
         <Layout
           height="auto"
@@ -42,15 +45,19 @@ export default function AppShell({ children }: { children: ReactNode }) {
             <TopNav
               label="Main"
               heading={<TopNavHeading heading="Kitchen Guide" headingHref="/" />}
-              startContent={NAV.map((n) => (
-                <TopNavItem key={n.href} label={n.label} href={n.href}
-                  isSelected={path === n.href || path.startsWith(`${n.href}/`)} />
-              ))}
+              startContent={
+                <NavIndicator current={path}>
+                  {NAV.map((n) => (
+                    <TopNavItem key={n.href} label={n.label} href={n.href}
+                      isSelected={path === n.href || path.startsWith(`${n.href}/`)} />
+                  ))}
+                </NavIndicator>
+              }
               endContent={
                 <HStack gap={2} vAlign="center">
                   <TopNavItem label={user ? "Account" : "Sign in"} href={user ? "/account" : "/signin"}
                     isSelected={path === "/account" || path === "/signin"} />
-                  <IconButton label={`Switch to ${next} mode`} icon={mode === "dark" ? <Sun /> : <Moon />}
+                  <IconButton label={`Switch to ${next} mode`} icon={<ThemeIcon shape={mode === "dark" ? "sun" : "moon"} />}
                   variant="ghost" size="sm" onClick={() => setMode(next)} />
                 </HStack>
               }

@@ -16,6 +16,7 @@ import { Heading, Text } from "@astryxdesign/core/Text";
 import { HStack, VStack } from "@astryxdesign/core/Stack";
 import { ArrowLeft, Check, Flame, Leaf, Soup, Store, Timer, Users, Wallet } from "lucide-react";
 import CountField from "@/components/CountField";
+import SlideSwitch from "@/components/motion/SlideSwitch";
 import { DAYS, MOODS, generatePlan, withStorePrices, zipToState, type GroceryMap, type Mood, type PlanRecipe, type PlanStore, type Prefs, type PriceTable } from "@/lib/plan";
 import { loadShelf } from "@/lib/useStorePrices";
 import type { LocalStore } from "@/lib/krogerParse";
@@ -53,13 +54,18 @@ export default function PlanSetup({ recipes, table, map, stores }: Props) {
   const [saved, setPlan] = usePlan();
   const [pantry] = usePantry();
   const [step, setStep] = useState<Step>("zip");
+  const [direction, setDirection] = useState<1 | -1>(1);
   const [draft, setDraft] = useState<Prefs | null>(null);
   const prefs = draft ?? saved?.prefs ?? DEFAULTS;
   const set = (patch: Partial<Prefs>) => setDraft({ ...prefs, ...patch });
 
   const i = STEPS.indexOf(step);
-  const next = () => setStep(STEPS[Math.min(i + 1, STEPS.length - 1)]);
-  const back = () => (i === 0 ? router.push("/plan") : setStep(STEPS[i - 1]));
+  const next = () => { setDirection(1); setStep(STEPS[Math.min(i + 1, STEPS.length - 1)]); };
+  const back = () => {
+    if (i === 0) return router.push("/plan");
+    setDirection(-1);
+    setStep(STEPS[i - 1]);
+  };
 
   const zipState = zipToState(prefs.zip);
   const canContinue: Record<Step, boolean> = {
@@ -99,6 +105,7 @@ export default function PlanSetup({ recipes, table, map, stores }: Props) {
           <Text type="supporting" color="secondary">{i + 1}/{STEPS.length - 1}</Text>
         </HStack>
 
+        <SlideSwitch id={step} direction={direction}>
         {step === "zip" && (
           <Question title="What’s your ZIP code?" hint="We use it to find the supermarkets near you, so prices are local. It stays in this browser.">
             <TextInput label="ZIP code" value={prefs.zip} placeholder="e.g. 45202" onEnter={() => canContinue.zip && next()}
@@ -192,6 +199,7 @@ export default function PlanSetup({ recipes, table, map, stores }: Props) {
             </Grid>
           </Question>
         )}
+        </SlideSwitch>
 
         <Button label={step === "kitchen" ? "Build my week" : "Continue"} variant="primary" size="lg" width="100%"
           isDisabled={!canContinue[step]} onClick={next} />
